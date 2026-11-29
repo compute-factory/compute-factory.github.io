@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620">
+  <defs>
+    <filter id="soft-shadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="10" flood-color="#222018" flood-opacity="0.05" />
+    </filter>
+    <marker id="arr-teal" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#0d9488" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+  </defs>
+
+  <!-- 外圈暖黄光晕底板 + 白色大圆角主卡片 -->
+  <rect width="1120" height="620" fill="#fffdf7" />
+  <rect x="18" y="18" width="1084" height="584" rx="22" fill="#ffffff" stroke="#ebe3d0" stroke-width="1.5" filter="url(#soft-shadow)" />
+
+  <!-- 顶部标题区 -->
+  <text x="52" y="54" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="400" fill="#925b00" letter-spacing="0.3">Compute Factory Roadmap · Prerequisite Graph &amp; Bottleneck Mapping</text>
+  <text x="52" y="86" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#222018" letter-spacing="-0.3">「算力工地」五大板块的能力依赖链与工程问题映射</text>
+
+  <!-- 左栏：第一阶段 认知与工具底座 -->
+  <rect x="48" y="116" width="310" height="448" rx="18" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.4" />
+  <rect x="66" y="134" width="274" height="32" rx="10" fill="#fff8dc" />
+  <text x="203" y="155" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#925b00">第一阶：系统直觉与工程底座</text>
+
+  <!-- 板块 1：入门导读 -->
+  <rect x="68" y="184" width="270" height="164" rx="14" fill="#fff8dc" stroke="#e6c665" stroke-width="1.4" />
+  <text x="203" y="210" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#5c430d">板块 01 · 入门导读</text>
+  <text x="203" y="236" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#5c430d">大模型概览 / AI Infra 概览</text>
+  <text x="203" y="258" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#5c430d">模型基础知识 / GPU 架构 / 第一次实验</text>
+  <text x="203" y="290" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#925b00">解决盲区：立住张量形状、SM 存储层级</text>
+  <text x="203" y="312" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#925b00">与「参数字节账本」的最小直觉</text>
+
+  <!-- 向下承接小箭头 -->
+  <path d="M 203 350 L 203 372" fill="none" stroke="#0d9488" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr-teal)" />
+
+  <!-- 板块 2：编程前置 -->
+  <rect x="68" y="378" width="270" height="168" rx="14" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4" />
+  <text x="203" y="404" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#166534">板块 02 · 编程前置</text>
+  <text x="203" y="430" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#15803d">Python 语言与工程规范 / PyTorch 张量</text>
+  <text x="203" y="452" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#15803d">C++ 与编译工具链 / Linux 与 Docker</text>
+  <text x="203" y="484" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#0f766e">解决盲区：读懂引擎异步循环、内存视图</text>
+  <text x="203" y="506" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#0f766e">与 C++ 算子编译扩展链路</text>
+
+  <!-- 左 -> 中 跨栏箭头 -->
+  <path d="M 358 268 C 382 268, 392 268, 412 268" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" marker-end="url(#arr-blue)" />
+  <path d="M 358 462 C 382 462, 392 462, 412 462" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" marker-end="url(#arr-purple)" />
+
+  <!-- 中栏：第二阶段 单机引擎与硬件算子双支柱 -->
+  <rect x="418" y="116" width="324" height="448" rx="18" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.4" />
+  <rect x="436" y="134" width="288" height="32" rx="10" fill="#eff6ff" />
+  <text x="580" y="155" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#1d4ed8">第二阶：引擎调度与硬件内核突破</text>
+
+  <!-- 板块 3：推理与服务 -->
+  <rect x="438" y="184" width="284" height="164" rx="14" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4" />
+  <text x="580" y="210" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#1e3a8a">板块 03 · 推理与服务</text>
+  <text x="580" y="236" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#1d4ed8">推理原理 / 引擎 / 压测定位 / 分页缓存</text>
+  <text x="580" y="258" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#1d4ed8">量化评估 / 解码加速 / 多卡与生产运维</text>
+  <text x="580" y="290" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#1e3a8a">对口岗位：推理系统 / AI 平台工程师</text>
+  <text x="580" y="312" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#334155">攻克显存碎片、解码带宽墙与并发尾延迟</text>
+
+  <!-- 上下互哺箭头 -->
+  <path d="M 556 350 L 556 372" fill="none" stroke="#7c3aed" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arr-purple)" />
+  <path d="M 604 374 L 604 352" fill="none" stroke="#2563eb" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arr-blue)" />
+  <text x="656" y="366" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#5b21b6">算子支撑引擎</text>
+
+  <!-- 板块 4：GPU 与算子 -->
+  <rect x="438" y="378" width="284" height="168" rx="14" fill="#f8f5ff" stroke="#c4b5fd" stroke-width="1.4" />
+  <text x="580" y="404" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#5b21b6">板块 04 · GPU 与算子</text>
+  <text x="580" y="430" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#6d28d9">Roofline 模型 / CUDA C++ / Triton</text>
+  <text x="580" y="452" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#6d28d9">CUTLASS 与 Tensor Core / CuTe / Nsight</text>
+  <text x="580" y="484" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#5b21b6">对口岗位：高性能算子 / 编译器工程师</text>
+  <text x="580" y="506" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#334155">跨越 HBM 到 SRAM 访存墙，压榨峰值算力</text>
+
+  <!-- 中 -> 右 跨栏箭头 -->
+  <path d="M 742 340 C 768 340, 778 340, 796 340" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" marker-end="url(#arr-teal)" />
+
+  <!-- 右栏：第三阶段 规模化集群扩展 -->
+  <rect x="802" y="116" width="270" height="448" rx="18" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.4" />
+  <rect x="820" y="134" width="234" height="32" rx="10" fill="#f0fdfa" />
+  <text x="937" y="155" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#0f766e">第三阶：多机多卡规模扩展</text>
+
+  <!-- 板块 5：分布式训练 -->
+  <rect x="820" y="184" width="234" height="236" rx="14" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4" />
+  <text x="937" y="212" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#166534">板块 05 · 分布式训练</text>
+  <text x="937" y="240" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#15803d">单卡训练账本 / 集合通信与拓扑</text>
+  <text x="937" y="262" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#15803d">DDP、ZeRO 与 FSDP 状态分片</text>
+  <text x="937" y="284" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#15803d">张量并行 / 流水线并行 / 专家并行</text>
+  <text x="937" y="306" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#15803d">激活重计算 / 通信重叠 / 断点续训</text>
+  <text x="937" y="344" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#0f766e">对口岗位：训练系统 / 集群工程师</text>
+  <text x="937" y="368" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#334155">突破单卡容量上限与跨机通信墙</text>
+  <text x="937" y="390" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#334155">与多卡推理共享底层并行原语</text>
+
+  <!-- 相邻延伸卡片 -->
+  <rect x="820" y="438" width="234" height="108" rx="13" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+  <text x="937" y="464" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#334155">横向拓展 · 编译器与论文精读</text>
+  <text x="937" y="488" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#475569">图编译自动融合 · 端侧本地推理</text>
+  <text x="937" y="510" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#475569">FlashAttention / ZeRO 一手论文拆解</text>
+</svg>

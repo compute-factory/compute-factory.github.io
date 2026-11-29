@@ -25,9 +25,9 @@ export const curriculum: Record<string, Chapter[]> = {
     {
       slug: 'ai-infra-overview',
       title: 'AI Infra 概览',
-      summary: '一次请求经过哪些系统，瓶颈为什么总落在显存和带宽上。',
-      status: 'planned',
-      items: ['AI Infra 的定义与职责范围', '一次推理请求的完整链路', '模型、推理引擎与 API 服务的职责划分', '训练系统与推理系统的优化目标差异', 'CPU、内存、GPU 与显存的分工', '瓶颈集中于显存与带宽的原因'],
+      summary: '用轻松的视角看懂 AI Infra 在忙什么、2026 年为什么高薪抢人、有哪些细分岗位，以及全站章节为什么值得学。',
+      status: 'published',
+      items: ['演示脚本与真实生产的差距', 'AI Infra 到底在干什么', '2026 年的行业热度与薪资行情', '五类常见岗位与入行选向', '算力工地的章节导览与学习路线'],
     },
     {
       slug: 'model-basics',
