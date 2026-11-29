@@ -246,8 +246,8 @@ export const curriculum: Record<string, Chapter[]> = {
       slug: 'communication-topology',
       title: '通信原语与硬件拓扑',
       summary: '多卡协同的物理与通信底座，把集合通信和数据搬运路径看懂、测准。',
-      status: 'planned',
-      items: ['Rank、World Size 与进程组（ProcessGroup）', '点对点与集合通信：AllReduce、AllGather、ReduceScatter 与 AllToAll', 'NCCL 工作机制与 Ring / Tree 通信路径', 'PCIe、NVLink、NVSwitch 与跨机 RDMA 网络', '实测单机多卡集合通信带宽（busbw）并与硬件峰值对照'],
+      status: 'published',
+      items: ['分布式通信域与进程组', '点对点与集合通信原语', 'NCCL 架构与 Ring / Tree 拓扑算法', '节点内外物理互联：PCIe、NVLink 与 RDMA', 'nvidia-smi topo -m 拓扑诊断', '集合通信性能建模与带宽核算'],
     },
     {
       slug: 'data-parallel',

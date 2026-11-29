@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620">
+  <defs>
+    <filter id="soft-shadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="10" flood-color="#222018" flood-opacity="0.05" />
+    </filter>
+    <pattern id="soft-hatch-red" width="10" height="10" patternTransform="rotate(38)" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#fef2f2" />
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#fecaca" stroke-width="2.2" />
+    </pattern>
+    <marker id="arr-teal" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#0d9488" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arr-red" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#dc2626" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#2563eb" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+  </defs>
+
+  <!-- 外圈暖黄光晕底板 + 18px 留白白色大圆角主卡 -->
+  <rect width="1120" height="620" fill="#fffdf7" />
+  <rect x="18" y="18" width="1084" height="584" rx="22" fill="#ffffff" stroke="#ebe3d0" stroke-width="1.5" filter="url(#soft-shadow)" />
+
+  <!-- 顶部标题 -->
+  <text x="48" y="52" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="400" fill="#925b00" letter-spacing="0.3">Dual-Socket NUMA Motherboard Reconstruction · From nvidia-smi topo -m to Physical Hardware Graph</text>
+  <text x="48" y="82" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#222018">从 nvidia-smi topo -m 实测矩阵还原双路服务器主板物理拓扑（NV8 / PIX / NODE / SYS）</text>
+
+  <!-- 左半部：NUMA Node 0 (CPU Socket 0) -->
+  <rect x="48" y="104" width="440" height="364" rx="18" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.4" />
+  <rect x="66" y="118" width="404" height="32" rx="10" fill="#fff8dc" />
+  <text x="268" y="139" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" fill="#925b00">NUMA Node 0（第 0 颗物理 CPU 插槽 Socket 0）</text>
+
+  <!-- CPU 0 详情框 -->
+  <rect x="74" y="162" width="388" height="106" rx="12" fill="#ffffff" stroke="#e6c665" stroke-width="1.4" />
+  <text x="92" y="185" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#5c430d">CPU Socket 0（本地 DDR 内存 + 36 物理核 / 72 逻辑核）</text>
+  <text x="92" y="207" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="400" fill="#334155">• CPU Affinity: 0-35 (主核), 72-107 (超线程兄弟核)</text>
+  <rect x="136" y="220" width="264" height="36" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.2" />
+  <text x="268" y="243" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#925b00">CPU 0 PCIe Root Complex</text>
+
+  <!-- PCIe 线到 GPU0 -->
+  <line x1="268" y1="256" x2="268" y2="334" stroke="#64748b" stroke-width="2" />
+
+  <!-- GPU 0 卡片 -->
+  <rect x="138" y="334" width="260" height="86" rx="12" fill="#fff8dc" stroke="#d97706" stroke-width="1.8" />
+  <text x="268" y="360" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="14" font-weight="700" fill="#925b00">GPU 0 (NUMA Affinity = 0)</text>
+  <text x="268" y="382" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#5c430d">直连 Socket 0 · 距 NIC0/NIC1 为跨路 SYS</text>
+  <text x="268" y="403" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="400" fill="#64748b">GPU NUMA ID = N/A</text>
+
+  <!-- 中间跨 CPU 插槽 QPI / UPI 总线 (SYS) -->
+  <rect x="494" y="182" width="132" height="58" rx="10" fill="url(#soft-hatch-red)" stroke="#ef4444" stroke-width="1.5" />
+  <text x="560" y="204" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#b91c1c">UPI / QPI 总线</text>
+  <text x="560" y="224" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#b91c1c">跨 NUMA = SYS</text>
+  <line x1="462" y1="211" x2="494" y2="211" stroke="#dc2626" stroke-width="2.2" />
+  <line x1="626" y1="211" x2="658" y2="211" stroke="#dc2626" stroke-width="2.2" />
+
+  <!-- 右半部：NUMA Node 1 (CPU Socket 1) -->
+  <rect x="632" y="104" width="440" height="364" rx="18" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.4" />
+  <rect x="650" y="118" width="404" height="32" rx="10" fill="#eff6ff" />
+  <text x="852" y="139" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" fill="#1d4ed8">NUMA Node 1（第 1 颗物理 CPU 插槽 Socket 1）</text>
+
+  <!-- CPU 1 详情框 -->
+  <rect x="658" y="162" width="388" height="106" rx="12" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4" />
+  <text x="676" y="185" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#1e3a8a">CPU Socket 1（本地 DDR 内存 + 36 物理核 / 72 逻辑核）</text>
+  <text x="676" y="207" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="400" fill="#334155">• CPU Affinity: 36-71 (主核), 108-143 (超线程兄弟核)</text>
+
+  <!-- 两个 Root Port：解释 NODE -->
+  <rect x="674" y="220" width="166" height="36" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2" />
+  <text x="757" y="243" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#1d4ed8">PCIe Root Port A</text>
+
+  <rect x="864" y="220" width="166" height="36" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2" />
+  <text x="947" y="243" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#1d4ed8">PCIe Root Port B</text>
+
+  <!-- 同 CPU 内跨 Root Port 标注 NODE -->
+  <line x1="840" y1="238" x2="864" y2="238" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="3 2" />
+  <rect x="822" y="262" width="60" height="20" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1" />
+  <text x="852" y="276" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="700" fill="#1d4ed8">NODE</text>
+
+  <!-- Root Port A 下挂 GPU 1 -->
+  <line x1="757" y1="256" x2="757" y2="334" stroke="#64748b" stroke-width="2" />
+  <rect x="658" y="334" width="198" height="86" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" />
+  <text x="757" y="360" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="13.5" font-weight="700" fill="#1d4ed8">GPU 1 (NUMA = 1)</text>
+  <text x="757" y="382" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="400" fill="#1e3a8a">距 NIC0/NIC1 为同路 NODE</text>
+  <text x="757" y="403" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="400" fill="#64748b">GPU NUMA ID = N/A</text>
+
+  <!-- Root Port B 下挂 PCIe Switch -> NIC0 & NIC1 (PIX) -->
+  <line x1="947" y1="256" x2="947" y2="294" stroke="#64748b" stroke-width="2" />
+  <rect x="876" y="294" width="152" height="36" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5" />
+  <text x="952" y="316" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0f766e">PCIe Switch (PIX)</text>
+
+  <line x1="914" y1="330" x2="906" y2="354" stroke="#0d9488" stroke-width="1.8" />
+  <line x1="990" y1="330" x2="998" y2="354" stroke="#0d9488" stroke-width="1.8" />
+
+  <rect x="868" y="354" width="80" height="66" rx="9" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.4" />
+  <text x="908" y="378" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#166534">NIC0</text>
+  <text x="908" y="396" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="400" fill="#14532d">mlx5_0</text>
+  <text x="908" y="412" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0f766e">↔NIC1: PIX</text>
+
+  <rect x="960" y="354" width="80" height="66" rx="9" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.4" />
+  <text x="1000" y="378" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#166534">NIC1</text>
+  <text x="1000" y="396" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="400" fill="#14532d">mlx5_1</text>
+  <text x="1000" y="412" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0f766e">↔NIC0: PIX</text>
+
+  <!-- 底部跨 NUMA 的 GPU0 <-> GPU1 NV8 高速直连通道 -->
+  <rect x="190" y="486" width="632" height="52" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" />
+  <text x="506" y="509" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="13.5" font-weight="700" fill="#166534">GPU0 ⇄ GPU1：8 × NVLink 3.0 高速直连（矩阵显示为 NV8，完全绕开 PCIe 与双路 CPU）</text>
+  <text x="506" y="529" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#14532d">单条 NVLink 3.0 双向 50 GB/s × 8 条 = 双向 400 GB/s（单向 200 GB/s）；若禁用 P2P 则退化为顶部红色 SYS 路径</text>
+
+  <line x1="268" y1="420" x2="268" y2="486" stroke="#16a34a" stroke-width="3" />
+  <line x1="757" y1="420" x2="757" y2="486" stroke="#16a34a" stroke-width="3" />
+
+  <!-- 右下角四级标识速查 -->
+  <rect x="838" y="486" width="234" height="84" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="852" y="507" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#334155">矩阵 4 类距离由快到慢：</text>
+  <text x="852" y="526" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="700" fill="#166534">1. NV8 : GPU0 ↔ GPU1 (NVLink)</text>
+  <text x="852" y="544" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0f766e">2. PIX : NIC0 ↔ NIC1 (同Switch)</text>
+  <text x="852" y="562" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="700" fill="#1d4ed8">3. NODE: GPU1 ↔ NIC  | 4. SYS: 跨CPU</text>
+</svg>

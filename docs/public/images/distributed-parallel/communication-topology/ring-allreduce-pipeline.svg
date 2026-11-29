@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620">
+  <defs>
+    <filter id="soft-shadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="10" flood-color="#222018" flood-opacity="0.05" />
+    </filter>
+    <marker id="arr-teal" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#0d9488" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+  </defs>
+
+  <!-- 外圈暖黄光晕底板 + 18px 留白白色大圆角主卡 -->
+  <rect width="1120" height="620" fill="#fffdf7" />
+  <rect x="18" y="18" width="1084" height="584" rx="22" fill="#ffffff" stroke="#ebe3d0" stroke-width="1.5" filter="url(#soft-shadow)" />
+
+  <!-- 顶部标题 -->
+  <text x="48" y="52" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="400" fill="#925b00" letter-spacing="0.3">NCCL Ring AllReduce · General Step Equations &amp; 4-Rank 6-Step Concrete Numerical Trace</text>
+  <text x="48" y="82" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#222018">Ring 环状步进算法：标准索引公式与 4 卡 6 步（3 步 ReduceScatter + 3 步 AllGather）全状态数值追踪</text>
+
+  <!-- 左侧：逻辑单向环与标准步进公式 -->
+  <rect x="48" y="102" width="320" height="474" rx="18" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.4" />
+  <rect x="66" y="116" width="284" height="30" rx="9" fill="#fff8dc" />
+  <text x="208" y="136" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#925b00">区域 A：单向逻辑环与通用步进公式</text>
+
+  <!-- 环上的 4 个 GPU 节点 -->
+  <rect x="160" y="158" width="96" height="42" rx="10" fill="#fff8dc" stroke="#d97706" stroke-width="1.5" />
+  <text x="208" y="177" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12.5" font-weight="700" fill="#925b00">Rank 0</text>
+  <text x="208" y="192" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="400" fill="#5c430d">[1, 2, 3, 4]</text>
+
+  <rect x="252" y="232" width="96" height="42" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5" />
+  <text x="300" y="251" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12.5" font-weight="700" fill="#1d4ed8">Rank 1</text>
+  <text x="300" y="266" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="400" fill="#1e3a8a">[10..40]</text>
+
+  <rect x="160" y="306" width="96" height="42" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5" />
+  <text x="208" y="325" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12.5" font-weight="700" fill="#166534">Rank 2</text>
+  <text x="208" y="340" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="400" fill="#14532d">[100..400]</text>
+
+  <rect x="68" y="232" width="96" height="42" rx="10" fill="#f8f5ff" stroke="#7c3aed" stroke-width="1.5" />
+  <text x="116" y="251" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12.5" font-weight="700" fill="#6d28d9">Rank 3</text>
+  <text x="116" y="266" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="400" fill="#581c87">[1000..4000]</text>
+
+  <!-- 顺时针环连接箭头 -->
+  <path d="M 256 179 C 290 179, 300 202, 300 226" fill="none" stroke="#0d9488" stroke-width="1.9" stroke-linecap="round" marker-end="url(#arr-teal)" />
+  <path d="M 300 274 C 300 302, 288 327, 262 327" fill="none" stroke="#0d9488" stroke-width="1.9" stroke-linecap="round" marker-end="url(#arr-teal)" />
+  <path d="M 160 327 C 126 327, 116 302, 116 279" fill="none" stroke="#0d9488" stroke-width="1.9" stroke-linecap="round" marker-end="url(#arr-teal)" />
+  <path d="M 116 232 C 116 202, 126 179, 154 179" fill="none" stroke="#0d9488" stroke-width="1.9" stroke-linecap="round" marker-end="url(#arr-teal)" />
+
+  <rect x="172" y="241" width="72" height="22" rx="6" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1" />
+  <text x="208" y="256" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0f766e">ΔS = S/N</text>
+
+  <!-- 左下标准公式框 -->
+  <rect x="66" y="362" width="284" height="198" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="80" y="384" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700" fill="#334155">通用标准公式（进程 r ∈ [0, N-1]）：</text>
+  <text x="80" y="405" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="400" fill="#475569">• 邻居：p_prev = (r-1)%N, p_next = (r+1)%N</text>
+  <text x="80" y="426" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#0f766e">• 阶段一（t = 1..N-1，ReduceScatter）：</text>
+  <text x="86" y="445" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="400" fill="#134e4a">发 k_s = (r-t+1)%N，收 k_r = (r-t)%N</text>
+  <text x="86" y="463" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="400" fill="#134e4a">B_r[k_r] &lt;- B_r[k_r] + B_prev[k_r]</text>
+  <text x="80" y="484" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#1d4ed8">• 阶段二（t = 1..N-1，AllGather）：</text>
+  <text x="86" y="503" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="400" fill="#1e3a8a">发 k'_s = (r-t+2)%N，收 k'_r = (r-t+1)%N</text>
+  <text x="86" y="521" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="400" fill="#1e3a8a">B_r[k'_r] &lt;- B_prev[k'_r] (直接覆盖)</text>
+  <text x="80" y="544" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="700" fill="#925b00">总步数 H = 2(N-1) | 单卡流量 V = 2(N-1)S/N</text>
+
+  <!-- 右侧：两阶段 6 步完整数值演进矩阵 -->
+  <rect x="386" y="102" width="686" height="474" rx="18" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.4" />
+  <rect x="404" y="116" width="650" height="30" rx="9" fill="#f0fdfa" />
+  <text x="729" y="136" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#0f766e">区域 B：4 卡算例 6 步全状态演进（彩色高亮项为该步刚更新的分块）</text>
+
+  <!-- 阶段一：Ring ReduceScatter (Step 1 ~ Step 3) -->
+  <rect x="404" y="156" width="650" height="198" rx="13" fill="#ffffff" stroke="#0d9488" stroke-width="1.4" />
+  <text x="420" y="178" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#0f766e">阶段一：Ring ReduceScatter（t = 1..3，边传边加，每步每卡传 1 块 = 4 MB）</text>
+
+  <!-- Step 1 Card -->
+  <rect x="420" y="190" width="200" height="150" rx="9" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.2" />
+  <text x="520" y="210" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0f766e">Step 1 (t=1): 发 k=r, 加 k=r-1</text>
+  <text x="432" y="234" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="400" fill="#334155">R0: [1, 2, 3, <tspan font-weight="700" fill="#d97706">4004</tspan>]</text>
+  <text x="432" y="258" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="400" fill="#334155">R1: [<tspan font-weight="700" fill="#d97706">11</tspan>, 20, 30, 40]</text>
+  <text x="432" y="282" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="400" fill="#334155">R2: [100, <tspan font-weight="700" fill="#d97706">220</tspan>, 300, 400]</text>
+  <text x="432" y="306" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="400" fill="#334155">R3: [1000, 2000, <tspan font-weight="700" fill="#d97706">3300</tspan>, 4000]</text>
+  <text x="520" y="328" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="400" fill="#0f766e">各卡完成 2 卡局部和</text>
+
+  <!-- Step 2 Card -->
+  <rect x="629" y="190" width="200" height="150" rx="9" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.2" />
+  <text x="729" y="210" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0f766e">Step 2 (t=2): 发 r-1, 加 r-2</text>
+  <text x="641" y="234" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="400" fill="#334155">R0: [1, 2, <tspan font-weight="700" fill="#d97706">3303</tspan>, 4004]</text>
+  <text x="641" y="258" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="400" fill="#334155">R1: [11, 20, 30, <tspan font-weight="700" fill="#d97706">4044</tspan>]</text>
+  <text x="641" y="282" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="400" fill="#334155">R2: [<tspan font-weight="700" fill="#d97706">111</tspan>, 220, 300, 400]</text>
+  <text x="641" y="306" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="400" fill="#334155">R3: [1000, <tspan font-weight="700" fill="#d97706">2220</tspan>, 3300, 4000]</text>
+  <text x="729" y="328" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="400" fill="#0f766e">各卡完成 3 卡局部和</text>
+
+  <!-- Step 3 Card -->
+  <rect x="838" y="190" width="200" height="150" rx="9" fill="#fff8dc" stroke="#d97706" stroke-width="1.5" />
+  <text x="938" y="210" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700" fill="#925b00">Step 3 (t=3): 攒齐 (r+1)%4 块</text>
+  <text x="850" y="234" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="400" fill="#334155">R0: [1, <tspan font-weight="700" fill="#b91c1c">2222</tspan>, 3303, 4004]</text>
+  <text x="850" y="258" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="400" fill="#334155">R1: [11, 20, <tspan font-weight="700" fill="#b91c1c">3333</tspan>, 4044]</text>
+  <text x="850" y="282" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="400" fill="#334155">R2: [111, 220, 300, <tspan font-weight="700" fill="#b91c1c">4444</tspan>]</text>
+  <text x="850" y="306" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="400" fill="#334155">R3: [<tspan font-weight="700" fill="#b91c1c">1111</tspan>, 2220, 3300, 4000]</text>
+  <text x="938" y="328" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="700" fill="#925b00">ReduceScatter 完成 (每卡1块全和)</text>
+
+  <!-- 阶段二：Ring AllGather (Step 4 ~ Step 6) -->
+  <rect x="404" y="366" width="650" height="196" rx="13" fill="#ffffff" stroke="#2563eb" stroke-width="1.4" />
+  <text x="420" y="388" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#1d4ed8">阶段二：Ring AllGather（t = 1..3，只覆盖不相加，把红字完整和沿环广播到全组）</text>
+
+  <!-- Step 4 Card -->
+  <rect x="420" y="400" width="200" height="148" rx="9" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" />
+  <text x="520" y="420" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1d4ed8">Step 4 (t=1): 发 r+1, 写 k=r</text>
+  <text x="432" y="444" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="400" fill="#334155">R0: [<tspan font-weight="700" fill="#1d4ed8">1111</tspan>, 2222, 3303, 4004]</text>
+  <text x="432" y="468" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="400" fill="#334155">R1: [11, <tspan font-weight="700" fill="#1d4ed8">2222</tspan>, 3333, 4044]</text>
+  <text x="432" y="492" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="400" fill="#334155">R2: [111, 220, <tspan font-weight="700" fill="#1d4ed8">3333</tspan>, 4444]</text>
+  <text x="432" y="516" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="400" fill="#334155">R3: [1111, 2220, 3300, <tspan font-weight="700" fill="#1d4ed8">4444</tspan>]</text>
+  <text x="520" y="537" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="400" fill="#1d4ed8">每卡持有 2 块完整归约和</text>
+
+  <!-- Step 5 Card -->
+  <rect x="629" y="400" width="200" height="148" rx="9" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" />
+  <text x="729" y="420" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1d4ed8">Step 5 (t=2): 发 k=r, 写 r-1</text>
+  <text x="641" y="444" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="400" fill="#334155">R0: [1111, 2222, 3303, <tspan font-weight="700" fill="#1d4ed8">4444</tspan>]</text>
+  <text x="641" y="468" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="400" fill="#334155">R1: [<tspan font-weight="700" fill="#1d4ed8">1111</tspan>, 2222, 3333, 4044]</text>
+  <text x="641" y="492" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="400" fill="#334155">R2: [111, <tspan font-weight="700" fill="#1d4ed8">2222</tspan>, 3333, 4444]</text>
+  <text x="641" y="516" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="400" fill="#334155">R3: [1111, 2220, <tspan font-weight="700" fill="#1d4ed8">3333</tspan>, 4444]</text>
+  <text x="729" y="537" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="400" fill="#1d4ed8">每卡持有 3 块完整归约和</text>
+
+  <!-- Step 6 Card -->
+  <rect x="838" y="400" width="200" height="148" rx="9" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5" />
+  <text x="938" y="420" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700" fill="#166534">Step 6 (t=3): 全部 4 块拼齐</text>
+  <text x="850" y="444" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="700" fill="#166534">R0: [1111, 2222, 3333, 4444]</text>
+  <text x="850" y="468" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="700" fill="#166534">R1: [1111, 2222, 3333, 4444]</text>
+  <text x="850" y="492" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="700" fill="#166534">R2: [1111, 2222, 3333, 4444]</text>
+  <text x="850" y="516" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="700" fill="#166534">R3: [1111, 2222, 3333, 4444]</text>
+  <text x="938" y="537" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="700" fill="#166534">AllReduce 完成 (单卡共发 24 MB)</text>
+</svg>
