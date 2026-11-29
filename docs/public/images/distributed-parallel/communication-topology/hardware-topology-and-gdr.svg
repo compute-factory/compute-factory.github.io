@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620">
+  <defs>
+    <filter id="soft-shadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="10" flood-color="#222018" flood-opacity="0.05" />
+    </filter>
+    <pattern id="soft-hatch-red" width="10" height="10" patternTransform="rotate(38)" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#fef2f2" />
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#fecaca" stroke-width="2.2" />
+    </pattern>
+    <marker id="arr-teal" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#0d9488" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arr-red" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#dc2626" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#2563eb" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+  </defs>
+
+  <!-- 暖象牙黄外框光晕底板 + 18px 留白白色大圆角主卡 -->
+  <rect width="1120" height="620" fill="#fffdf7" />
+  <rect x="18" y="18" width="1084" height="584" rx="22" fill="#ffffff" stroke="#ebe3d0" stroke-width="1.5" filter="url(#soft-shadow)" />
+
+  <!-- 顶部标题 -->
+  <text x="48" y="54" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="400" fill="#925b00" letter-spacing="0.3">Hardware Interconnect &amp; GPUDirect RDMA · Intra-Node vs Inter-Node Data Paths</text>
+  <text x="48" y="84" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#222018">节点内互联（PCIe 树 vs NVSwitch 全互联）与跨机通信路径（主机内存中转 vs GPUDirect RDMA）</text>
+
+  <!-- 左栏：节点内互联拓扑对比 -->
+  <rect x="48" y="106" width="500" height="466" rx="18" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.4" />
+  <rect x="68" y="122" width="460" height="32" rx="10" fill="#fff8dc" />
+  <text x="298" y="143" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#925b00">区域 A：节点内多卡互联（PCIe 层级树 vs NVSwitch 全互联）</text>
+
+  <!-- 左上子卡：PCIe 树 -->
+  <rect x="68" y="168" width="460" height="184" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3" />
+  <text x="86" y="191" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#334155">1. PCIe 层级树拓扑（跨 NUMA 走 CPU Root Complex 易成瓶颈）</text>
+
+  <rect x="208" y="204" width="180" height="32" rx="8" fill="url(#soft-hatch-red)" stroke="#fca5a5" stroke-width="1.3" />
+  <text x="298" y="225" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#b91c1c">CPU Root Complex / QPI</text>
+
+  <rect x="96" y="252" width="150" height="28" rx="7" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" />
+  <text x="171" y="270" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#475569">PCIe Switch 0</text>
+
+  <rect x="350" y="252" width="150" height="28" rx="7" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" />
+  <text x="425" y="270" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#475569">PCIe Switch 1</text>
+
+  <line x1="250" y1="236" x2="185" y2="252" stroke="#dc2626" stroke-width="1.6" />
+  <line x1="346" y1="236" x2="411" y2="252" stroke="#dc2626" stroke-width="1.6" />
+
+  <rect x="86" y="298" width="76" height="36" rx="7" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" />
+  <text x="124" y="320" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#1e3a8a">GPU 0</text>
+  <rect x="178" y="298" width="76" height="36" rx="7" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" />
+  <text x="216" y="320" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#1e3a8a">GPU 1</text>
+
+  <rect x="342" y="298" width="76" height="36" rx="7" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" />
+  <text x="380" y="320" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#1e3a8a">GPU 2</text>
+  <rect x="434" y="298" width="76" height="36" rx="7" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" />
+  <text x="472" y="320" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#1e3a8a">GPU 3</text>
+
+  <line x1="145" y1="280" x2="124" y2="298" stroke="#64748b" stroke-width="1.5" />
+  <line x1="195" y1="280" x2="216" y2="298" stroke="#64748b" stroke-width="1.5" />
+  <line x1="400" y1="280" x2="380" y2="298" stroke="#64748b" stroke-width="1.5" />
+  <line x1="450" y1="280" x2="472" y2="298" stroke="#64748b" stroke-width="1.5" />
+
+  <!-- 左下子卡：NVLink + NVSwitch -->
+  <rect x="68" y="366" width="460" height="186" rx="14" fill="#ffffff" stroke="#86efac" stroke-width="1.4" />
+  <text x="86" y="389" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#166534">2. NVLink + NVSwitch 全互联（任意两卡无阻塞点对点直通）</text>
+
+  <rect x="118" y="404" width="360" height="36" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5" />
+  <text x="298" y="427" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="700" fill="#166534">NVSwitch Non-Blocking Crossbar Fabric</text>
+
+  <rect x="86" y="472" width="82" height="38" rx="8" fill="#fff8dc" stroke="#d97706" stroke-width="1.4" />
+  <text x="127" y="496" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#925b00">GPU 0</text>
+  <rect x="198" y="472" width="82" height="38" rx="8" fill="#fff8dc" stroke="#d97706" stroke-width="1.4" />
+  <text x="239" y="496" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#925b00">GPU 1</text>
+  <rect x="310" y="472" width="82" height="38" rx="8" fill="#fff8dc" stroke="#d97706" stroke-width="1.4" />
+  <text x="351" y="496" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#925b00">GPU 2</text>
+  <rect x="422" y="472" width="82" height="38" rx="8" fill="#fff8dc" stroke="#d97706" stroke-width="1.4" />
+  <text x="463" y="496" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#925b00">GPU 3</text>
+
+  <line x1="127" y1="440" x2="127" y2="472" stroke="#0d9488" stroke-width="2.4" />
+  <line x1="239" y1="440" x2="239" y2="472" stroke="#0d9488" stroke-width="2.4" />
+  <line x1="351" y1="440" x2="351" y2="472" stroke="#0d9488" stroke-width="2.4" />
+  <line x1="463" y1="440" x2="463" y2="472" stroke="#0d9488" stroke-width="2.4" />
+
+  <text x="298" y="535" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#0f766e">全部 GPU 共享全双工交换背板，单卡双向带宽可达数百 GB/s 至 1.8 TB/s</text>
+
+  <!-- 右栏：跨机 RDMA 数据路径对比 -->
+  <rect x="572" y="106" width="500" height="466" rx="18" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.4" />
+  <rect x="592" y="122" width="460" height="32" rx="10" fill="#eff6ff" />
+  <text x="822" y="143" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#1d4ed8">区域 B：跨节点通信数据路径（传统中转 vs GPUDirect RDMA）</text>
+
+  <!-- 右上：传统 Host Bounce Buffer 路径 -->
+  <rect x="592" y="168" width="460" height="176" rx="14" fill="#ffffff" stroke="#fca5a5" stroke-width="1.3" />
+  <text x="610" y="191" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#b91c1c">1. 未开启 GPUDirect RDMA：显存需经主机内存（Host RAM）多次拷贝</text>
+
+  <rect x="612" y="214" width="112" height="46" rx="9" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3" />
+  <text x="668" y="235" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#1e3a8a">Node 0 GPU</text>
+  <text x="668" y="251" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#3b82f6">HBM 显存</text>
+
+  <rect x="766" y="214" width="112" height="46" rx="9" fill="url(#soft-hatch-red)" stroke="#fca5a5" stroke-width="1.3" />
+  <text x="822" y="235" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#b91c1c">Host RAM</text>
+  <text x="822" y="251" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#dc2626">CPU 锁页缓冲</text>
+
+  <rect x="920" y="214" width="112" height="46" rx="9" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3" />
+  <text x="976" y="235" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#334155">RDMA NIC</text>
+  <text x="976" y="251" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#475569">IB / RoCE 网卡</text>
+
+  <path d="M 724 237 L 760 237" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr-red)" />
+  <path d="M 878 237 L 914 237" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr-red)" />
+
+  <text x="610" y="294" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#7f1d1d">• 路径：GPU HBM → PCIe → Host Bounce Buffer → PCIe → NIC → 跨机网络</text>
+  <text x="610" y="318" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#7f1d1d">• 代价：同一份数据穿越两次 PCIe 总线，受 CPU 内存带宽与调度延迟拖累</text>
+
+  <!-- 右下：GPUDirect RDMA 零拷贝路径 -->
+  <rect x="592" y="358" width="460" height="194" rx="14" fill="#ffffff" stroke="#0d9488" stroke-width="1.5" />
+  <text x="610" y="381" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700" fill="#0f766e">2. 开启 GPUDirect RDMA：网卡经 PCIe Switch 直读显存 BAR 空间</text>
+
+  <rect x="612" y="404" width="118" height="52" rx="9" fill="#fff8dc" stroke="#d97706" stroke-width="1.4" />
+  <text x="671" y="427" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#925b00">Node 0 GPU</text>
+  <text x="671" y="445" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#b45309">HBM 显存直出</text>
+
+  <rect x="763" y="404" width="118" height="52" rx="9" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.4" />
+  <text x="822" y="427" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#0f766e">PCIe Switch</text>
+  <text x="822" y="445" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#0d9488">同子树 P2P 直通</text>
+
+  <rect x="914" y="404" width="118" height="52" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4" />
+  <text x="973" y="427" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#1d4ed8">RDMA NIC</text>
+  <text x="973" y="445" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#2563eb">零拷贝直发远端</text>
+
+  <path d="M 730 430 L 757 430" fill="none" stroke="#0d9488" stroke-width="2.1" stroke-linecap="round" marker-end="url(#arr-teal)" />
+  <path d="M 881 430 L 908 430" fill="none" stroke="#0d9488" stroke-width="2.1" stroke-linecap="round" marker-end="url(#arr-teal)" />
+
+  <text x="610" y="486" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="400" fill="#134e4a">• 路径：Node 0 HBM → 同级 PCIe Switch → 本机网卡 → 远端网卡 → Node 1 HBM</text>
+  <text x="610" y="510" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="400" fill="#134e4a">• 收益：彻底旁路 Host RAM 与 CPU 拷贝（Zero-Copy），打满 200G/400G 线速</text>
+  <text x="610" y="534" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#0f766e">• 前提：GPU 与网卡挂载在同一 PCIe Switch 下（拓扑距离为 PIX 或 PXB）</text>
+</svg>

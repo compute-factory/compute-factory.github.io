@@ -1,0 +1,261 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620">
+  <defs>
+    <filter id="soft-shadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="10" flood-color="#222018" flood-opacity="0.05" />
+    </filter>
+    <marker id="arr-teal" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#0d9488" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#d97706" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arr-green" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#16a34a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+  </defs>
+
+  <!-- 外圈暖黄光晕底板 + 18px 白色圆角主卡 -->
+  <rect width="1120" height="620" fill="#fffdf7" />
+  <rect x="18" y="18" width="1084" height="584" rx="22" fill="#ffffff" stroke="#ebe3d0" stroke-width="1.5" filter="url(#soft-shadow)" />
+
+  <!-- 顶部标题 -->
+  <text x="44" y="52" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="400" fill="#925b00" letter-spacing="0.3">Collective Primitive 03 · AllGather Step-by-Step Execution (N = 4 Ranks, Shard S/N = 4 MB → Full S = 16 MB)</text>
+  <text x="44" y="82" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#222018">AllGather（全收集）全步进拆解：从初始 4 MB 分片经 N-1 = 3 步顺时针接力拼齐 16 MB 全量</text>
+
+  <!-- ================= 面板 0：初始状态 (Step 0) ================= -->
+  <rect x="44" y="102" width="236" height="338" rx="16" fill="#fffefb" stroke="#cbd5e1" stroke-width="1.4" />
+  <rect x="56" y="114" width="212" height="28" rx="8" fill="#f1f5f9" />
+  <text x="162" y="133" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#334155">① 初始状态 (Step 0)</text>
+
+  <text x="84" y="160" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#925b00">R0</text>
+  <text x="136" y="160" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#1d4ed8">R1</text>
+  <text x="188" y="160" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#166534">R2</text>
+  <text x="240" y="160" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#6d28d9">R3</text>
+
+  <!-- Row 0 -->
+  <rect x="62" y="170" width="44" height="36" rx="6" fill="#fff8dc" stroke="#d97706" stroke-width="1.8" />
+  <text x="84" y="193" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12.5" font-weight="700" fill="#925b00">10</text>
+  <rect x="114" y="170" width="44" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 2" />
+  <rect x="166" y="170" width="44" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 2" />
+  <rect x="218" y="170" width="44" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 2" />
+
+  <!-- Row 1 -->
+  <rect x="62" y="216" width="44" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 2" />
+  <rect x="114" y="216" width="44" height="36" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" />
+  <text x="136" y="239" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12.5" font-weight="700" fill="#1d4ed8">20</text>
+  <rect x="166" y="216" width="44" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 2" />
+  <rect x="218" y="216" width="44" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 2" />
+
+  <!-- Row 2 -->
+  <rect x="62" y="262" width="44" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 2" />
+  <rect x="114" y="262" width="44" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 2" />
+  <rect x="166" y="262" width="44" height="36" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8" />
+  <text x="188" y="285" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12.5" font-weight="700" fill="#166534">30</text>
+  <rect x="218" y="262" width="44" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 2" />
+
+  <!-- Row 3 -->
+  <rect x="62" y="308" width="44" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 2" />
+  <rect x="114" y="308" width="44" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 2" />
+  <rect x="166" y="308" width="44" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 2" />
+  <rect x="218" y="308" width="44" height="36" rx="6" fill="#f8f5ff" stroke="#7c3aed" stroke-width="1.8" />
+  <text x="240" y="331" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12.5" font-weight="700" fill="#6d28d9">40</text>
+
+  <!-- 底部说明 -->
+  <rect x="56" y="356" width="212" height="72" rx="9" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" />
+  <text x="162" y="376" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#334155">每卡仅持本地 1 块 (4 MB)</text>
+  <text x="162" y="396" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#64748b">准备把本地块发给右邻 (r+1)%4</text>
+  <text x="162" y="416" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="700" fill="#475569">累计发出: 0 MB / 卡</text>
+
+  <!-- 箭头 0 -> 1 -->
+  <path d="M 282 260 L 304 260" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" marker-end="url(#arr-teal)" />
+
+  <!-- ================= 面板 1：第 1 步 (Step 1) ================= -->
+  <rect x="310" y="102" width="236" height="338" rx="16" fill="#fffefb" stroke="#0d9488" stroke-width="1.5" />
+  <rect x="322" y="114" width="212" height="28" rx="8" fill="#f0fdfa" />
+  <text x="428" y="133" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#0f766e">② 第 1 步 (Step 1, +4 MB)</text>
+
+  <text x="350" y="160" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#925b00">R0</text>
+  <text x="402" y="160" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#1d4ed8">R1</text>
+  <text x="454" y="160" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#166534">R2</text>
+  <text x="506" y="160" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#6d28d9">R3</text>
+
+  <!-- Row 0: R0 has 10, R1 newly receives 10! -->
+  <rect x="328" y="170" width="44" height="36" rx="6" fill="#fff8dc" fill-opacity="0.55" stroke="#e6c665" stroke-width="1.2" />
+  <text x="350" y="193" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="400" fill="#925b00">10</text>
+  <rect x="380" y="170" width="44" height="36" rx="6" fill="#fff8dc" stroke="#d97706" stroke-width="2.2" />
+  <text x="402" y="193" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12.5" font-weight="700" fill="#925b00">+10</text>
+  <path d="M 372 188 L 378 188" fill="none" stroke="#d97706" stroke-width="1.8" marker-end="url(#arr-amber)" />
+  <rect x="432" y="170" width="44" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 2" />
+  <rect x="484" y="170" width="44" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 2" />
+
+  <!-- Row 1: R1 has 20, R2 newly receives 20! -->
+  <rect x="328" y="216" width="44" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 2" />
+  <rect x="380" y="216" width="44" height="36" rx="6" fill="#eff6ff" fill-opacity="0.55" stroke="#93c5fd" stroke-width="1.2" />
+  <text x="402" y="239" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="400" fill="#1d4ed8">20</text>
+  <rect x="432" y="216" width="44" height="36" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2" />
+  <text x="454" y="239" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12.5" font-weight="700" fill="#1d4ed8">+20</text>
+  <path d="M 424 234 L 430 234" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-blue)" />
+  <rect x="484" y="216" width="44" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 2" />
+
+  <!-- Row 2: R2 has 30, R3 newly receives 30! -->
+  <rect x="328" y="262" width="44" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 2" />
+  <rect x="380" y="262" width="44" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 2" />
+  <rect x="432" y="262" width="44" height="36" rx="6" fill="#f0fdf4" fill-opacity="0.55" stroke="#86efac" stroke-width="1.2" />
+  <text x="454" y="285" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="400" fill="#166534">30</text>
+  <rect x="484" y="262" width="44" height="36" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.2" />
+  <text x="506" y="285" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12.5" font-weight="700" fill="#166534">+30</text>
+  <path d="M 476 280 L 482 280" fill="none" stroke="#16a34a" stroke-width="1.8" marker-end="url(#arr-green)" />
+
+  <!-- Row 3: R3 has 40, R0 newly receives 40 (wrap around)! -->
+  <rect x="328" y="308" width="44" height="36" rx="6" fill="#f8f5ff" stroke="#7c3aed" stroke-width="2.2" />
+  <text x="350" y="331" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12.5" font-weight="700" fill="#6d28d9">+40</text>
+  <rect x="380" y="308" width="44" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 2" />
+  <rect x="432" y="308" width="44" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 2" />
+  <rect x="484" y="308" width="44" height="36" rx="6" fill="#f8f5ff" fill-opacity="0.55" stroke="#c4b5fd" stroke-width="1.2" />
+  <text x="506" y="331" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="400" fill="#6d28d9">40</text>
+
+  <!-- 底部说明 -->
+  <rect x="322" y="356" width="212" height="72" rx="9" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1" />
+  <text x="428" y="376" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#0f766e">顺时针发本地块：各持 2 块</text>
+  <text x="428" y="396" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="9" font-weight="400" fill="#134e4a">R0→R1:10 R1→R2:20 R2→R3:30 R3→R0:40</text>
+  <text x="428" y="416" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0f766e">累计发出: 4 MB / 卡</text>
+
+  <!-- 箭头 1 -> 2 -->
+  <path d="M 548 260 L 570 260" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" marker-end="url(#arr-teal)" />
+
+  <!-- ================= 面板 2：第 2 步 (Step 2) ================= -->
+  <rect x="576" y="102" width="236" height="338" rx="16" fill="#fffefb" stroke="#2563eb" stroke-width="1.5" />
+  <rect x="588" y="114" width="212" height="28" rx="8" fill="#eff6ff" />
+  <text x="694" y="133" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#1d4ed8">③ 第 2 步 (Step 2, +4 MB)</text>
+
+  <text x="616" y="160" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#925b00">R0</text>
+  <text x="668" y="160" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#1d4ed8">R1</text>
+  <text x="720" y="160" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#166534">R2</text>
+  <text x="772" y="160" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#6d28d9">R3</text>
+
+  <!-- Row 0: R0, R1 have 10; R2 newly receives 10 from R1! -->
+  <rect x="594" y="170" width="44" height="36" rx="6" fill="#fff8dc" fill-opacity="0.55" stroke="#e6c665" stroke-width="1.2" />
+  <text x="616" y="193" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="400" fill="#925b00">10</text>
+  <rect x="646" y="170" width="44" height="36" rx="6" fill="#fff8dc" fill-opacity="0.55" stroke="#e6c665" stroke-width="1.2" />
+  <text x="668" y="193" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="400" fill="#925b00">10</text>
+  <rect x="698" y="170" width="44" height="36" rx="6" fill="#fff8dc" stroke="#d97706" stroke-width="2.2" />
+  <text x="720" y="193" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12.5" font-weight="700" fill="#925b00">+10</text>
+  <path d="M 690 188 L 696 188" fill="none" stroke="#d97706" stroke-width="1.8" marker-end="url(#arr-amber)" />
+  <rect x="750" y="170" width="44" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 2" />
+
+  <!-- Row 1: R1, R2 have 20; R3 newly receives 20 from R2! -->
+  <rect x="594" y="216" width="44" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 2" />
+  <rect x="646" y="216" width="44" height="36" rx="6" fill="#eff6ff" fill-opacity="0.55" stroke="#93c5fd" stroke-width="1.2" />
+  <text x="668" y="239" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="400" fill="#1d4ed8">20</text>
+  <rect x="698" y="216" width="44" height="36" rx="6" fill="#eff6ff" fill-opacity="0.55" stroke="#93c5fd" stroke-width="1.2" />
+  <text x="720" y="239" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="400" fill="#1d4ed8">20</text>
+  <rect x="750" y="216" width="44" height="36" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2" />
+  <text x="772" y="239" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12.5" font-weight="700" fill="#1d4ed8">+20</text>
+  <path d="M 742 234 L 748 234" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-blue)" />
+
+  <!-- Row 2: R2, R3 have 30; R0 newly receives 30 from R3! -->
+  <rect x="594" y="262" width="44" height="36" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.2" />
+  <text x="616" y="285" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12.5" font-weight="700" fill="#166534">+30</text>
+  <rect x="646" y="262" width="44" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 2" />
+  <rect x="698" y="262" width="44" height="36" rx="6" fill="#f0fdf4" fill-opacity="0.55" stroke="#86efac" stroke-width="1.2" />
+  <text x="720" y="285" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="400" fill="#166534">30</text>
+  <rect x="750" y="262" width="44" height="36" rx="6" fill="#f0fdf4" fill-opacity="0.55" stroke="#86efac" stroke-width="1.2" />
+  <text x="772" y="285" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="400" fill="#166534">30</text>
+
+  <!-- Row 3: R3, R0 have 40; R1 newly receives 40 from R0! -->
+  <rect x="594" y="308" width="44" height="36" rx="6" fill="#f8f5ff" fill-opacity="0.55" stroke="#c4b5fd" stroke-width="1.2" />
+  <text x="616" y="331" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="400" fill="#6d28d9">40</text>
+  <rect x="646" y="308" width="44" height="36" rx="6" fill="#f8f5ff" stroke="#7c3aed" stroke-width="2.2" />
+  <text x="668" y="331" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12.5" font-weight="700" fill="#6d28d9">+40</text>
+  <path d="M 638 326 L 644 326" fill="none" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#arr-purple)" />
+  <rect x="698" y="308" width="44" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 2" />
+  <rect x="750" y="308" width="44" height="36" rx="6" fill="#f8f5ff" fill-opacity="0.55" stroke="#c4b5fd" stroke-width="1.2" />
+  <text x="772" y="331" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="400" fill="#6d28d9">40</text>
+
+  <!-- 底部说明 -->
+  <rect x="588" y="356" width="212" height="72" rx="9" fill="#eff6ff" stroke="#93c5fd" stroke-width="1" />
+  <text x="694" y="376" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#1d4ed8">接力转发上步新块：各持 3 块</text>
+  <text x="694" y="396" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="9" font-weight="400" fill="#1e3a8a">R0→R1:40 R1→R2:10 R2→R3:20 R3→R0:30</text>
+  <text x="694" y="416" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="700" fill="#1d4ed8">累计发出: 8 MB / 卡</text>
+
+  <!-- 箭头 2 -> 3 -->
+  <path d="M 814 260 L 836 260" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" marker-end="url(#arr-teal)" />
+
+  <!-- ================= 面板 3：第 3 步完成 (Step 3) ================= -->
+  <rect x="842" y="102" width="236" height="338" rx="16" fill="#fffefb" stroke="#16a34a" stroke-width="1.6" />
+  <rect x="854" y="114" width="212" height="28" rx="8" fill="#f0fdf4" />
+  <text x="960" y="133" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#166534">④ 第 3 步完成 (Step 3, +4 MB)</text>
+
+  <text x="882" y="160" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#166534">R0</text>
+  <text x="934" y="160" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#166534">R1</text>
+  <text x="986" y="160" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#166534">R2</text>
+  <text x="1038" y="160" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#166534">R3</text>
+
+  <!-- Row 0: R3 newly receives +10 from R2! -->
+  <rect x="860" y="170" width="44" height="36" rx="6" fill="#fff8dc" stroke="#d97706" stroke-width="1.4" />
+  <text x="882" y="193" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#925b00">10</text>
+  <rect x="912" y="170" width="44" height="36" rx="6" fill="#fff8dc" stroke="#d97706" stroke-width="1.4" />
+  <text x="934" y="193" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#925b00">10</text>
+  <rect x="964" y="170" width="44" height="36" rx="6" fill="#fff8dc" stroke="#d97706" stroke-width="1.4" />
+  <text x="986" y="193" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#925b00">10</text>
+  <rect x="1016" y="170" width="44" height="36" rx="6" fill="#fff8dc" stroke="#d97706" stroke-width="2.2" />
+  <text x="1038" y="193" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12.5" font-weight="700" fill="#925b00">+10</text>
+  <path d="M 1008 188 L 1014 188" fill="none" stroke="#d97706" stroke-width="1.8" marker-end="url(#arr-amber)" />
+
+  <!-- Row 1: R0 newly receives +20 from R3! -->
+  <rect x="860" y="216" width="44" height="36" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2" />
+  <text x="882" y="239" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12.5" font-weight="700" fill="#1d4ed8">+20</text>
+  <rect x="912" y="216" width="44" height="36" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4" />
+  <text x="934" y="239" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#1d4ed8">20</text>
+  <rect x="964" y="216" width="44" height="36" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4" />
+  <text x="986" y="239" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#1d4ed8">20</text>
+  <rect x="1016" y="216" width="44" height="36" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4" />
+  <text x="1038" y="239" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#1d4ed8">20</text>
+
+  <!-- Row 2: R1 newly receives +30 from R0! -->
+  <rect x="860" y="262" width="44" height="36" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.4" />
+  <text x="882" y="285" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#166534">30</text>
+  <rect x="912" y="262" width="44" height="36" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.2" />
+  <text x="934" y="285" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12.5" font-weight="700" fill="#166534">+30</text>
+  <path d="M 904 280 L 910 280" fill="none" stroke="#16a34a" stroke-width="1.8" marker-end="url(#arr-green)" />
+  <rect x="964" y="262" width="44" height="36" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.4" />
+  <text x="986" y="285" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#166534">30</text>
+  <rect x="1016" y="262" width="44" height="36" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.4" />
+  <text x="1038" y="285" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#166534">30</text>
+
+  <!-- Row 3: R2 newly receives +40 from R1! -->
+  <rect x="860" y="308" width="44" height="36" rx="6" fill="#f8f5ff" stroke="#7c3aed" stroke-width="1.4" />
+  <text x="882" y="331" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#6d28d9">40</text>
+  <rect x="912" y="308" width="44" height="36" rx="6" fill="#f8f5ff" stroke="#7c3aed" stroke-width="1.4" />
+  <text x="934" y="331" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#6d28d9">40</text>
+  <rect x="964" y="308" width="44" height="36" rx="6" fill="#f8f5ff" stroke="#7c3aed" stroke-width="2.2" />
+  <text x="986" y="331" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12.5" font-weight="700" fill="#6d28d9">+40</text>
+  <path d="M 956 326 L 962 326" fill="none" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#arr-purple)" />
+  <rect x="1016" y="308" width="44" height="36" rx="6" fill="#f8f5ff" stroke="#7c3aed" stroke-width="1.4" />
+  <text x="1038" y="331" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#6d28d9">40</text>
+
+  <!-- 底部说明 -->
+  <rect x="854" y="356" width="212" height="72" rx="9" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2" />
+  <text x="960" y="376" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#166534">最后一块就位：全组拼齐 4 块</text>
+  <text x="960" y="396" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="9" font-weight="400" fill="#14532d">R0→R1:30 R1→R2:40 R2→R3:10 R3→R0:20</text>
+  <text x="960" y="416" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="700" fill="#166534">累计发出: 12 MB / 卡 (完成)</text>
+
+  <!-- ================= 底部通栏：单分块接力轨迹与通信量精确核算 ================= -->
+  <rect x="44" y="454" width="502" height="122" rx="14" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.4" />
+  <text x="64" y="479" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13.5" font-weight="700" fill="#925b00">1. 追踪任意单个分块的 3 步顺时针接力轨迹（带 + 号粗框为当步新收块）</text>
+  <text x="64" y="504" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#5c430d">• 黄色块 [10]：初始在 R0 → Step 1 传至 R1 → Step 2 传至 R2 → Step 3 传至 R3</text>
+  <text x="64" y="527" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#5c430d">• 蓝色块 [20]：初始在 R1 → Step 1 传至 R2 → Step 2 传至 R3 → Step 3 绕回 R0</text>
+  <text x="64" y="550" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#0f766e">• 通用规律：第 t 步（t = 1..N-1），Rank r 发送块 (r-t+1)%N，接收块 (r-t)%N</text>
+
+  <rect x="562" y="454" width="516" height="122" rx="14" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4" />
+  <text x="582" y="479" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13.5" font-weight="700" fill="#166534">2. AllGather 通信量精确核算（N = 4 卡，完整输出 S = 16 MB，单块 S/N = 4 MB）</text>
+  <text x="582" y="504" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#0f766e">• 单卡发出流量：<tspan font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11.5">V_send = (N-1) × (S/N) = 3 × 4 MB = 12 MB = 0.75 × S</tspan></text>
+  <text x="582" y="527" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#0f766e">• 单卡接收流量：<tspan font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11.5">V_recv = (N-1) × (S/N) = 3 × 4 MB = 12 MB = 0.75 × S</tspan></text>
+  <text x="582" y="550" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#925b00">• 全网总流量：<tspan font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11.5">V_total = N × 12 MB = (N-1)S = 48 MB | busbw = 0.75 × algbw</tspan></text>
+</svg>
