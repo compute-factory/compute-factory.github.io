@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620">
+  <defs>
+    <filter id="soft-shadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="10" flood-color="#222018" flood-opacity="0.05" />
+    </filter>
+    <marker id="arr-teal" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#0d9488" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#2563eb" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arr-warm" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#8c8270" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+  </defs>
+
+  <!-- 外圈暖黄光晕底板 + 18px 留白白色大圆角主卡 -->
+  <rect width="1120" height="620" fill="#fffdf7" />
+  <rect x="18" y="18" width="1084" height="584" rx="22" fill="#ffffff" stroke="#ebe3d0" stroke-width="1.5" filter="url(#soft-shadow)" />
+
+  <!-- 顶部标题区 -->
+  <text x="52" y="54" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="400" fill="#925b00" letter-spacing="0.3">Data Parallelism (DP) · Batch Dimension Partitioning &amp; Intact Computation Graph</text>
+  <text x="52" y="86" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#222018" letter-spacing="-0.3">数据并行基本原理：沿批次（Batch）维度均分输入数据，各设备独立执行完整模型计算图</text>
+
+  <!-- 左侧：全局输入批次按 Batch 维度切分 -->
+  <rect x="52" y="114" width="234" height="366" rx="18" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.4" />
+  <rect x="70" y="130" width="198" height="30" rx="8" fill="#fef3c7" />
+  <text x="169" y="150" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#92400e">① 全局输入批次 (Batch B)</text>
+  <text x="169" y="176" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#78716c">沿第 0 维（样本/请求维）均分 N 份</text>
+
+  <!-- 3 个微批次示意块 -->
+  <rect x="74" y="196" width="190" height="72" rx="11" fill="#fff8dc" stroke="#e6c665" stroke-width="1.4" />
+  <text x="169" y="224" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#5c430d">微批次 X<tspan dy="3" font-size="9">0</tspan><tspan dy="-3" font-size="13">（b = B / N 条）</tspan></text>
+  <text x="169" y="248" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="400" fill="#78716c">Shape: [b, S, d_model]</text>
+
+  <rect x="74" y="284" width="190" height="72" rx="11" fill="#fff8dc" stroke="#e6c665" stroke-width="1.4" />
+  <text x="169" y="312" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#5c430d">微批次 X<tspan dy="3" font-size="9">1</tspan><tspan dy="-3" font-size="13">（b = B / N 条）</tspan></text>
+  <text x="169" y="336" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="400" fill="#78716c">Shape: [b, S, d_model]</text>
+
+  <rect x="74" y="384" width="190" height="72" rx="11" fill="#fff8dc" stroke="#e6c665" stroke-width="1.4" />
+  <text x="169" y="412" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#5c430d">微批次 X<tspan dy="3" font-size="9">N-1</tspan><tspan dy="-3" font-size="13">（b = B / N 条）</tspan></text>
+  <text x="169" y="436" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="400" fill="#78716c">Shape: [b, S, d_model]</text>
+
+  <text x="169" y="374" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="14" font-weight="700" fill="#a8a29e">···</text>
+
+  <!-- 分发箭头 -->
+  <path d="M 264 232 L 328 232" fill="none" stroke="#0d9488" stroke-width="1.9" stroke-linecap="round" marker-end="url(#arr-teal)" />
+  <path d="M 264 320 L 328 320" fill="none" stroke="#0d9488" stroke-width="1.9" stroke-linecap="round" marker-end="url(#arr-teal)" />
+  <path d="M 264 420 L 328 420" fill="none" stroke="#0d9488" stroke-width="1.9" stroke-linecap="round" marker-end="url(#arr-teal)" />
+
+  <!-- 中间主区：N 个工作设备，每个设备运行完整的模型算子计算图 -->
+  <rect x="334" y="114" width="504" height="366" rx="18" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.4" />
+  <rect x="354" y="130" width="464" height="30" rx="8" fill="#f0fdfa" />
+  <text x="586" y="150" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#0f766e">② N 个工作设备并行：不切分算子内部计算图，独立走完所有模型层</text>
+
+  <!-- 设备 0 (Rank 0) -->
+  <rect x="354" y="184" width="464" height="86" rx="13" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4" />
+  <text x="372" y="206" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#0f766e">工作设备 0（GPU 0 / Rank 0）—— 完整模型计算图 F(X<tspan dy="3" font-size="9">0</tspan><tspan dy="-3" font-size="13">; θ)</tspan></text>
+  <rect x="372" y="218" width="114" height="38" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.2" />
+  <text x="429" y="242" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#115e59">Layer 1 算子图</text>
+  <path d="M 486 237 L 522 237" fill="none" stroke="#0d9488" stroke-width="1.6" stroke-linecap="round" marker-end="url(#arr-teal)" />
+  <rect x="528" y="218" width="114" height="38" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.2" />
+  <text x="585" y="242" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#115e59">Layer 2 算子图</text>
+  <path d="M 642 237 L 678 237" fill="none" stroke="#0d9488" stroke-width="1.6" stroke-linecap="round" marker-end="url(#arr-teal)" />
+  <rect x="684" y="218" width="114" height="38" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.2" />
+  <text x="741" y="242" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#115e59">Layer L 算子图</text>
+
+  <!-- 设备 1 (Rank 1) -->
+  <rect x="354" y="278" width="464" height="86" rx="13" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4" />
+  <text x="372" y="300" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#0f766e">工作设备 1（GPU 1 / Rank 1）—— 完整模型计算图 F(X<tspan dy="3" font-size="9">1</tspan><tspan dy="-3" font-size="13">; θ)</tspan></text>
+  <rect x="372" y="312" width="114" height="38" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.2" />
+  <text x="429" y="336" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#115e59">Layer 1 算子图</text>
+  <path d="M 486 331 L 522 331" fill="none" stroke="#0d9488" stroke-width="1.6" stroke-linecap="round" marker-end="url(#arr-teal)" />
+  <rect x="528" y="312" width="114" height="38" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.2" />
+  <text x="585" y="336" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#115e59">Layer 2 算子图</text>
+  <path d="M 642 331 L 678 331" fill="none" stroke="#0d9488" stroke-width="1.6" stroke-linecap="round" marker-end="url(#arr-teal)" />
+  <rect x="684" y="312" width="114" height="38" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.2" />
+  <text x="741" y="336" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#115e59">Layer L 算子图</text>
+
+  <text x="586" y="376" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="14" font-weight="700" fill="#a8a29e">···</text>
+
+  <!-- 设备 N-1 (Rank N-1) -->
+  <rect x="354" y="382" width="464" height="86" rx="13" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4" />
+  <text x="372" y="404" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#0f766e">工作设备 N-1（GPU N-1 / Rank N-1）—— 完整模型计算图 F(X<tspan dy="3" font-size="9">N-1</tspan><tspan dy="-3" font-size="13">; θ)</tspan></text>
+  <rect x="372" y="416" width="114" height="38" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.2" />
+  <text x="429" y="440" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#115e59">Layer 1 算子图</text>
+  <path d="M 486 435 L 522 435" fill="none" stroke="#0d9488" stroke-width="1.6" stroke-linecap="round" marker-end="url(#arr-teal)" />
+  <rect x="528" y="416" width="114" height="38" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.2" />
+  <text x="585" y="440" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#115e59">Layer 2 算子图</text>
+  <path d="M 642 435 L 678 435" fill="none" stroke="#0d9488" stroke-width="1.6" stroke-linecap="round" marker-end="url(#arr-teal)" />
+  <rect x="684" y="416" width="114" height="38" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.2" />
+  <text x="741" y="440" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#115e59">Layer L 算子图</text>
+
+  <!-- 输出箭头 -->
+  <path d="M 818 232 L 876 232" fill="none" stroke="#2563eb" stroke-width="1.9" stroke-linecap="round" marker-end="url(#arr-blue)" />
+  <path d="M 818 320 L 876 320" fill="none" stroke="#2563eb" stroke-width="1.9" stroke-linecap="round" marker-end="url(#arr-blue)" />
+  <path d="M 818 420 L 876 420" fill="none" stroke="#2563eb" stroke-width="1.9" stroke-linecap="round" marker-end="url(#arr-blue)" />
+
+  <!-- 右侧：各微批次独立输出 -->
+  <rect x="882" y="114" width="186" height="366" rx="18" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.4" />
+  <rect x="898" y="130" width="154" height="30" rx="8" fill="#eff6ff" />
+  <text x="975" y="150" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#1d4ed8">③ 微批次输出</text>
+
+  <rect x="900" y="196" width="150" height="72" rx="11" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4" />
+  <text x="975" y="224" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#1e3a8a">输出 Y<tspan dy="3" font-size="9">0</tspan><tspan dy="-3" font-size="13">（b 条）</tspan></text>
+  <text x="975" y="248" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#1d4ed8">对应微批次 X<tspan dy="3" font-size="9">0</tspan></text>
+
+  <rect x="900" y="284" width="150" height="72" rx="11" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4" />
+  <text x="975" y="312" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#1e3a8a">输出 Y<tspan dy="3" font-size="9">1</tspan><tspan dy="-3" font-size="13">（b 条）</tspan></text>
+  <text x="975" y="336" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#1d4ed8">对应微批次 X<tspan dy="3" font-size="9">1</tspan></text>
+
+  <text x="975" y="374" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="14" font-weight="700" fill="#a8a29e">···</text>
+
+  <rect x="900" y="384" width="150" height="72" rx="11" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4" />
+  <text x="975" y="412" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#1e3a8a">输出 Y<tspan dy="3" font-size="9">N-1</tspan><tspan dy="-3" font-size="13">（b 条）</tspan></text>
+  <text x="975" y="436" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#1d4ed8">对应微批次 X<tspan dy="3" font-size="9">N-1</tspan></text>
+
+  <!-- 底部核心定义总结条 -->
+  <rect x="52" y="496" width="1016" height="74" rx="14" fill="#f8f5ff" stroke="#c4b5fd" stroke-width="1.4" />
+  <text x="560" y="525" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#5b21b6">数据并行（DP）的核心特征：切数据批次（B = b × N），不切单层算子内部计算图</text>
+  <text x="560" y="550" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#6d28d9">对比模型并行：张量并行（TP）切分单层矩阵权重；流水线并行（PP）按层深度切分阶段；而数据并行让每台设备独立算完自己那 b 条样本的全部层</text>
+</svg>

@@ -253,8 +253,8 @@ export const curriculum: Record<string, Chapter[]> = {
       slug: 'data-parallel',
       title: '数据并行',
       summary: '按样本或请求切分，再用 ZeRO 与 FSDP 把每张卡的状态副本摊薄。',
-      status: 'planned',
-      items: ['DDP 的梯度同步与通信-计算重叠', 'ZeRO-1/2/3 与 FSDP：从参数复制到分片重组', '推理中的 DP：多副本横向扩展与 Attention DP', '数据分片、随机种子对齐与通信量分析', 'DDP、ZeRO-2 与 ZeRO-3 的显存占用与吞吐差异'],
+      status: 'published',
+      items: ['数据并行的切分维度与梯度等价', 'DDP 的梯度同步与通信-计算重叠', 'ZeRO-1/2/3 与 FSDP：状态分片与重组', '推理 DP：多副本扩展、前缀亲和路由与工程边界', 'DDP、ZeRO-2 与 ZeRO-3 的显存占用与吞吐差异'],
     },
     {
       slug: 'tensor-parallel',

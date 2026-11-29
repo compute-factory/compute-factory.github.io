@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620">
+  <defs>
+    <filter id="soft-shadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="10" flood-color="#222018" flood-opacity="0.05" />
+    </filter>
+    <pattern id="soft-hatch-red" width="10" height="10" patternTransform="rotate(38)" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#fef2f2" />
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#fecaca" stroke-width="2.2" />
+    </pattern>
+    <marker id="arr-warm" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#8c8270" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#0d9488" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#2563eb" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#d97706" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+  </defs>
+
+  <!-- 外圈暖黄光晕底板 + 18px 留白白色大圆角主卡 -->
+  <rect width="1120" height="620" fill="#fffdf7" />
+  <rect x="18" y="18" width="1084" height="584" rx="22" fill="#ffffff" stroke="#ebe3d0" stroke-width="1.5" filter="url(#soft-shadow)" />
+
+  <!-- 顶部标题区 -->
+  <text x="52" y="54" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="400" fill="#925b00" letter-spacing="0.3">PyTorch DDP · Bucketing &amp; Compute-Communication Overlap</text>
+  <text x="52" y="86" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#222018" letter-spacing="-0.3">DDP 逆序分桶（Bucketing）触发机制与双流重叠时间线</text>
+
+  <!-- 上半部容器：朴素串行 vs DDP 分桶重叠的时间线对比 -->
+  <rect x="52" y="108" width="1016" height="218" rx="18" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.4" />
+  <rect x="74" y="122" width="350" height="28" rx="8" fill="#fef3c7" />
+  <text x="249" y="141" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#92400e">区域 A：朴素全量同步与 DDP 双流重叠的时间线对比</text>
+  <text x="1044" y="141" text-anchor="end" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="400" fill="#78716c">Time Axis (t) ---&gt;</text>
+
+  <!-- 1. 朴素无重叠模式 -->
+  <text x="76" y="176" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#57534e">朴素串行同步</text>
+  <text x="76" y="194" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#78716c">（算完再通信）</text>
+
+  <rect x="190" y="160" width="90" height="36" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3" />
+  <text x="235" y="183" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#1e3a8a">前向传播</text>
+
+  <rect x="288" y="160" width="132" height="36" rx="8" fill="#fff8dc" stroke="#e6c665" stroke-width="1.3" />
+  <text x="354" y="183" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#5c430d">反向 L4 → L3</text>
+
+  <rect x="428" y="160" width="132" height="36" rx="8" fill="#fff8dc" stroke="#e6c665" stroke-width="1.3" />
+  <text x="494" y="183" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#5c430d">反向 L2 → L1</text>
+
+  <rect x="568" y="160" width="320" height="36" rx="8" fill="url(#soft-hatch-red)" stroke="#fca5a5" stroke-width="1.4" />
+  <text x="728" y="183" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#991b1b">全量梯度 AllReduce（GPU 计算单元空转等待）</text>
+
+  <rect x="896" y="160" width="148" height="36" rx="8" fill="#f8f5ff" stroke="#c4b5fd" stroke-width="1.3" />
+  <text x="970" y="183" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#5b21b6">Optimizer 更新</text>
+
+  <!-- 分隔虚线 -->
+  <line x1="74" y1="210" x2="1044" y2="210" stroke="#e7e0d0" stroke-width="1.2" stroke-dasharray="5 5" />
+
+  <!-- 2. DDP 双流重叠模式 -->
+  <text x="76" y="242" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#0f766e">DDP 计算流</text>
+  <text x="76" y="259" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="400" fill="#78716c">(Compute Stream)</text>
+
+  <rect x="190" y="224" width="90" height="36" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3" />
+  <text x="235" y="247" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#1e3a8a">前向传播</text>
+
+  <rect x="288" y="224" width="132" height="36" rx="8" fill="#fff8dc" stroke="#e6c665" stroke-width="1.3" />
+  <text x="354" y="247" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#5c430d">① 反向 L4 → L3</text>
+
+  <rect x="428" y="224" width="132" height="36" rx="8" fill="#fff8dc" stroke="#e6c665" stroke-width="1.3" />
+  <text x="494" y="247" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#5c430d">② 反向 L2 → L1</text>
+
+  <rect x="742" y="224" width="146" height="36" rx="8" fill="#f8f5ff" stroke="#c4b5fd" stroke-width="1.3" />
+  <text x="815" y="247" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#5b21b6">④ Optimizer 更新</text>
+
+  <!-- DDP 通信流 -->
+  <text x="76" y="292" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#0f766e">DDP 通信流</text>
+  <text x="76" y="309" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="400" fill="#78716c">(NCCL Stream)</text>
+
+  <rect x="428" y="274" width="166" height="36" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4" />
+  <text x="511" y="297" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#0f766e">Bucket 1 AllReduce (L4, L3)</text>
+
+  <rect x="602" y="274" width="132" height="36" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4" />
+  <text x="668" y="297" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#0f766e">③ Bucket 2 AllReduce</text>
+
+  <!-- 触发箭头：L4->L3 结束触发 Bucket 1，L2->L1 结束触发 Bucket 2 -->
+  <path d="M 416 260 L 428 274" fill="none" stroke="#0d9488" stroke-width="1.6" stroke-linecap="round" marker-end="url(#arr-teal)" />
+  <path d="M 556 260 L 602 274" fill="none" stroke="#0d9488" stroke-width="1.6" stroke-linecap="round" marker-end="url(#arr-teal)" />
+
+  <!-- 节省时间标注胶囊 -->
+  <rect x="896" y="274" width="148" height="36" rx="8" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.3" />
+  <text x="970" y="297" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#0f766e">隐藏通信耗时 Δt</text>
+
+  <!-- 下半部左栏：逆序梯度分桶与 Autograd 钩子状态机 -->
+  <rect x="52" y="344" width="530" height="236" rx="18" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.4" />
+  <rect x="74" y="358" width="330" height="28" rx="8" fill="#f0fdfa" />
+  <text x="239" y="377" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#0f766e">区域 B：逆序分桶（bucket_cap_mb = 25 MB）</text>
+
+  <!-- 参数梯度节点：逆序 L4, L3 -> Bucket 1 -->
+  <rect x="76" y="402" width="108" height="44" rx="10" fill="#fff8dc" stroke="#e6c665" stroke-width="1.3" />
+  <text x="130" y="422" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#5c430d">Layer 4 梯度 g<tspan dy="3" font-size="9">4</tspan></text>
+  <text x="130" y="438" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#78716c">最先算完就绪</text>
+
+  <rect x="76" y="458" width="108" height="44" rx="10" fill="#fff8dc" stroke="#e6c665" stroke-width="1.3" />
+  <text x="130" y="478" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#5c430d">Layer 3 梯度 g<tspan dy="3" font-size="9">3</tspan></text>
+  <text x="130" y="494" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#78716c">次先算完就绪</text>
+
+  <rect x="76" y="518" width="108" height="44" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3" />
+  <text x="130" y="538" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#1e3a8a">Layer 2/1 梯度</text>
+  <text x="130" y="554" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#1d4ed8">后续继续反向</text>
+
+  <!-- 箭头指向 Bucket 1 / Bucket 2 -->
+  <path d="M 184 424 C 210 424, 220 438, 244 442" fill="none" stroke="#d97706" stroke-width="1.6" stroke-linecap="round" marker-end="url(#arr-amber)" />
+  <path d="M 184 480 C 210 480, 220 462, 244 456" fill="none" stroke="#d97706" stroke-width="1.6" stroke-linecap="round" marker-end="url(#arr-amber)" />
+  <path d="M 184 540 L 244 540" fill="none" stroke="#2563eb" stroke-width="1.6" stroke-linecap="round" marker-end="url(#arr-blue)" />
+
+  <!-- Bucket 1 卡片 -->
+  <rect x="250" y="406" width="308" height="90" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4" />
+  <text x="404" y="430" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#0f766e">Bucket 1 连续缓冲（25 MB 桶满即触发）</text>
+  <text x="404" y="452" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#115e59">Autograd Hook 计数归零 → 异步发射 AllReduce</text>
+  <text x="404" y="474" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#047857">注：若某参数未参与前向导致计数器不归零，整桶将永久阻塞</text>
+
+  <!-- Bucket 2 卡片 -->
+  <rect x="250" y="514" width="308" height="50" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4" />
+  <text x="404" y="536" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#1e3a8a">Bucket 2 连续缓冲（收集 g<tspan dy="3" font-size="9">2</tspan><tspan dy="-3" font-size="13">, g</tspan><tspan dy="3" font-size="9">1</tspan><tspan dy="-3" font-size="13">）</tspan></text>
+  <text x="404" y="554" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#1d4ed8">计算流在算 g<tspan dy="3" font-size="9">2</tspan><tspan dy="-3" font-size="11">, g</tspan><tspan dy="3" font-size="9">1</tspan><tspan dy="-3" font-size="11"> 时，网卡同时在传 Bucket 1</tspan></text>
+
+  <!-- 下半部右栏：DDP 单卡显存与通信账本边界 -->
+  <rect x="606" y="344" width="462" height="236" rx="18" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.4" />
+  <rect x="628" y="358" width="340" height="28" rx="8" fill="#f8f5ff" />
+  <text x="798" y="377" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#5b21b6">区域 C：DDP 的系统账本与 16Ψ 显存冗余</text>
+
+  <!-- 三个账本指标卡 -->
+  <rect x="628" y="400" width="418" height="48" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3" />
+  <text x="646" y="421" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#0f766e">单步单卡通信量：2Ψ · (N - 1) / N ≈ 2Ψ（BF16 下为 4Ψ B）</text>
+  <text x="646" y="439" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#115e59">Ring AllReduce = ReduceScatter (Ψ) + AllGather (Ψ)，与卡数 N 无关</text>
+
+  <rect x="628" y="458" width="418" height="52" rx="10" fill="#fff8dc" stroke="#e6c665" stroke-width="1.3" />
+  <text x="646" y="479" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#92400e">单卡模型状态显存：2Ψ(参数) + 2Ψ(梯度) + 12Ψ(AdamW) = 16Ψ</text>
+  <text x="646" y="499" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#5c430d">7B 模型单卡固定占用 112 GB（104.31 GiB），加卡只摊薄计算、不减显存</text>
+
+  <rect x="628" y="520" width="418" height="44" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3" />
+  <text x="646" y="539" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#1e3a8a">no_sync() 梯度累积优化：连续 K - 1 步跳过 Hook 同步</text>
+  <text x="646" y="556" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#1d4ed8">仅在第 K 个微步触发 AllReduce，跨机通信频率直接降低至 1 / K</text>
+</svg>
