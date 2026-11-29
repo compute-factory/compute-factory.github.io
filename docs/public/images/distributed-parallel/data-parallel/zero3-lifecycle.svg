@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620">
+  <defs>
+    <filter id="soft-shadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="10" flood-color="#222018" flood-opacity="0.05" />
+    </filter>
+    <pattern id="soft-hatch-red" width="10" height="10" patternTransform="rotate(38)" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#fef2f2" />
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#fecaca" stroke-width="2.2" />
+    </pattern>
+    <marker id="arr-teal" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#0d9488" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#2563eb" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#7c3aed" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arr-warm" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#8c8270" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+  </defs>
+
+  <!-- 外圈暖黄光晕底板 + 18px 留白白色大圆角主卡 -->
+  <rect width="1120" height="620" fill="#fffdf7" />
+  <rect x="18" y="18" width="1084" height="584" rx="22" fill="#ffffff" stroke="#ebe3d0" stroke-width="1.5" filter="url(#soft-shadow)" />
+
+  <!-- 顶部标题区 -->
+  <text x="52" y="54" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="400" fill="#925b00" letter-spacing="0.3">ZeRO Stage 3 (P_os+g+p) · Parameter, Gradient &amp; Optimizer State Partitioning</text>
+  <text x="52" y="86" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#222018" letter-spacing="-0.3">ZeRO-3（全状态分片）：参数亦按 1/N 分片，前向与反向逐层「按需 AllGather 拼装、用完即弃」</text>
+
+  <!-- 左栏：阶段 1 前向传播 (Forward) -->
+  <rect x="52" y="114" width="318" height="456" rx="18" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.4" />
+  <rect x="72" y="130" width="278" height="32" rx="10" fill="#f0fdfa" />
+  <text x="211" y="151" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#0f766e">阶段 1：前向传播（通信量 Ψ）</text>
+
+  <rect x="72" y="180" width="278" height="64" rx="12" fill="#fff8dc" stroke="#e6c665" stroke-width="1.3" />
+  <text x="211" y="205" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#5c430d">① 常驻显存：仅 1/N 参数分片</text>
+  <text x="211" y="227" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#78716c">每卡仅持久保存 2Ψ / N Bytes (BF16)</text>
+
+  <path d="M 211 244 L 211 272" fill="none" stroke="#0d9488" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr-teal)" />
+
+  <rect x="72" y="278" width="278" height="68" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4" />
+  <text x="211" y="303" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#0f766e">② 逐层前向 AllGather（通信量 +Ψ）</text>
+  <text x="211" y="325" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#115e59">收集其余 N-1 卡分片，拼出当前层完整权重</text>
+
+  <path d="M 211 346 L 211 374" fill="none" stroke="#0d9488" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr-teal)" />
+
+  <rect x="72" y="380" width="278" height="64" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3" />
+  <text x="211" y="405" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#1e3a8a">③ 执行当前层前向计算</text>
+  <text x="211" y="427" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#1d4ed8">同时异步预取（Prefetch）下一层参数分片</text>
+
+  <path d="M 211 444 L 211 472" fill="none" stroke="#0d9488" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr-teal)" />
+
+  <rect x="72" y="478" width="278" height="72" rx="12" fill="url(#soft-hatch-red)" stroke="#fca5a5" stroke-width="1.3" />
+  <text x="211" y="505" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#991b1b">④ 算完立即释放非本地参数分片</text>
+  <text x="211" y="527" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#7f1d1d">当前层权重显存瞬间回落至 2Ψ / N</text>
+
+  <!-- 中栏：阶段 2 反向传播 (Backward) -->
+  <rect x="401" y="114" width="318" height="456" rx="18" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.4" />
+  <rect x="421" y="130" width="278" height="32" rx="10" fill="#eff6ff" />
+  <text x="560" y="151" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#1d4ed8">阶段 2：反向传播（通信量 2Ψ）</text>
+
+  <rect x="421" y="180" width="278" height="64" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4" />
+  <text x="560" y="205" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#0f766e">⑤ 逐层反向 AllGather（通信量 +Ψ）</text>
+  <text x="560" y="227" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#115e59">因前向后已释放，反向需重新拼出完整权重</text>
+
+  <path d="M 560 244 L 560 272" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr-blue)" />
+
+  <rect x="421" y="278" width="278" height="68" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3" />
+  <text x="560" y="303" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#1e3a8a">⑥ 计算当前层本地完整梯度</text>
+  <text x="560" y="325" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#1d4ed8">根据本地微批次激活值算出当前层梯度 G</text>
+
+  <path d="M 560 346 L 560 374" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr-blue)" />
+
+  <rect x="421" y="380" width="278" height="64" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4" />
+  <text x="560" y="405" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#0f766e">⑦ 梯度 ReduceScatter（通信量 +Ψ）</text>
+  <text x="560" y="427" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#115e59">跨卡求和取平均，每卡只收回所属 1/N 梯度</text>
+
+  <path d="M 560 444 L 560 472" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr-blue)" />
+
+  <rect x="421" y="478" width="278" height="72" rx="12" fill="url(#soft-hatch-red)" stroke="#fca5a5" stroke-width="1.3" />
+  <text x="560" y="505" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#991b1b">⑧ 释放完整权重与非本地梯度</text>
+  <text x="560" y="527" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#7f1d1d">每卡仅保留 2Ψ / N 参数与 2Ψ / N 梯度</text>
+
+  <!-- 右栏：阶段 3 优化器分片更新与收益账本 -->
+  <rect x="750" y="114" width="318" height="456" rx="18" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.4" />
+  <rect x="770" y="130" width="278" height="32" rx="10" fill="#f8f5ff" />
+  <text x="909" y="151" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#5b21b6">阶段 3：分片更新与总账对账</text>
+
+  <rect x="770" y="180" width="278" height="94" rx="12" fill="#f8f5ff" stroke="#c4b5fd" stroke-width="1.4" />
+  <text x="909" y="205" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#5b21b6">⑨ 本地更新 1/N 优化器状态（无通信）</text>
+  <text x="909" y="229" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#4c1d95">仅维护本卡 1/N 的 FP32 主权重、m、v</text>
+  <text x="909" y="251" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#6d28d9">优化器步末尾无需广播（下步前向自会收集）</text>
+
+  <path d="M 909 274 L 909 302" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr-purple)" />
+
+  <rect x="770" y="308" width="278" height="114" rx="12" fill="#fff8dc" stroke="#e6c665" stroke-width="1.4" />
+  <text x="909" y="333" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#92400e">ZeRO-3 单卡模型状态显存（7B, N = 8）</text>
+  <text x="909" y="357" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#5c430d">参数 2Ψ/N + 梯度 2Ψ/N + 优化器 12Ψ/N</text>
+  <text x="909" y="381" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#b45309">合计 16Ψ / N = 14.0 GB (13.04 GiB)</text>
+  <text x="909" y="403" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#78716c">对比 DDP 的 112.0 GB 线性缩减至 1/8</text>
+
+  <rect x="770" y="438" width="278" height="112" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4" />
+  <text x="909" y="463" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#0f766e">ZeRO-3 单步单卡通信总账</text>
+  <text x="909" y="487" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#115e59">前向 AG (Ψ) + 反向 AG (Ψ) + 反向 RS (Ψ)</text>
+  <text x="909" y="511" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#047857">合计 3Ψ（BF16 下 6Ψ B，比 ZeRO-1/2 多 50%）</text>
+  <text x="909" y="533" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#0f766e">多出的 1Ψ 来自前向释放权重后反向需再次收集</text>
+
+  <!-- 跨栏连接箭头 -->
+  <path d="M 370 514 C 386 514, 386 212, 401 212" fill="none" stroke="#8c8270" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arr-warm)" />
+  <path d="M 719 514 C 735 514, 735 225, 750 225" fill="none" stroke="#8c8270" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arr-warm)" />
+</svg>

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620">
+  <defs>
+    <filter id="soft-shadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="10" flood-color="#222018" flood-opacity="0.05" />
+    </filter>
+    <marker id="arr-teal" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#0d9488" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#2563eb" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#7c3aed" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+  </defs>
+
+  <!-- 外圈暖黄光晕底板 + 18px 留白白色大圆角主卡 -->
+  <rect width="1120" height="620" fill="#fffdf7" />
+  <rect x="18" y="18" width="1084" height="584" rx="22" fill="#ffffff" stroke="#ebe3d0" stroke-width="1.5" filter="url(#soft-shadow)" />
+
+  <!-- 顶部标题区 -->
+  <text x="52" y="54" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="400" fill="#925b00" letter-spacing="0.3">ZeRO Stage 1 (P_os) · Optimizer State Partitioning</text>
+  <text x="52" y="86" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#222018" letter-spacing="-0.3">ZeRO-1（优化器状态分片）：仅切分 12Ψ 优化器状态，拆解 AllReduce 实现零通信增量</text>
+
+  <!-- 左栏：单卡显存分布对比 -->
+  <rect x="52" y="114" width="340" height="456" rx="18" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.4" />
+  <rect x="72" y="130" width="300" height="32" rx="10" fill="#fef3c7" />
+  <text x="222" y="151" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#92400e">区域 A：ZeRO-1 单卡显存构成</text>
+
+  <!-- 参数条：完整 2Ψ -->
+  <rect x="72" y="180" width="300" height="72" rx="11" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4" />
+  <text x="222" y="206" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#1e3a8a">BF16 模型参数：完整保留 (2Ψ)</text>
+  <text x="222" y="230" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#1d4ed8">7B 模型占 14.0 GB（前向/反向直接读取）</text>
+
+  <!-- 梯度条：反向期间完整 2Ψ -->
+  <rect x="72" y="268" width="300" height="72" rx="11" fill="#fff8dc" stroke="#e6c665" stroke-width="1.4" />
+  <text x="222" y="294" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#92400e">BF16 参数梯度：完整保留 (2Ψ)</text>
+  <text x="222" y="318" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#5c430d">7B 模型占 14.0 GB（反向结束后再归约）</text>
+
+  <!-- 优化器状态条：仅保留 1/N 分片 -->
+  <rect x="72" y="356" width="300" height="106" rx="11" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4" />
+  <text x="222" y="382" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#0f766e">FP32 优化器状态：仅存 1/N 分片 (12Ψ / N)</text>
+  <rect x="92" y="396" width="70" height="26" rx="6" fill="#10b981" />
+  <text x="127" y="414" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#ffffff">本卡 1/N</text>
+  <rect x="168" y="396" width="184" height="26" rx="6" fill="#ffffff" stroke="#86efac" stroke-width="1.2" stroke-dasharray="4 3" />
+  <text x="260" y="414" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#047857">其余 (N-1)/N 分摊至其他卡（已省去）</text>
+  <text x="222" y="446" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#115e59">7B 8 卡从 84.0 GB 骤降至 10.5 GB</text>
+
+  <!-- 左栏底部合计 -->
+  <rect x="72" y="478" width="300" height="72" rx="11" fill="#f8f5ff" stroke="#c4b5fd" stroke-width="1.4" />
+  <text x="222" y="505" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#5b21b6">单卡总计：4Ψ + 12Ψ / N</text>
+  <text x="222" y="530" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#6d28d9">7B (N=8)：112.0 GB → 38.5 GB（省 65.6%）</text>
+
+  <!-- 右栏：ZeRO-1 单步 4 阶段执行与通信流程 -->
+  <rect x="416" y="114" width="652" height="456" rx="18" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.4" />
+  <rect x="438" y="130" width="608" height="32" rx="10" fill="#f0fdfa" />
+  <text x="742" y="151" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#0f766e">区域 B：ZeRO-1 单步四阶段执行链路（总通信量 Ψ + Ψ = 2Ψ）</text>
+
+  <!-- 步骤 1 -->
+  <rect x="438" y="178" width="608" height="68" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3" />
+  <text x="458" y="204" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#1e3a8a">步骤 ①：前向传播与反向求导（跨卡通信量 = 0）</text>
+  <text x="458" y="228" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#1d4ed8">每卡均持有完整 BF16 参数 (2Ψ)，独立对本地微批次算完前向与反向，产出完整梯度 G (2Ψ)</text>
+
+  <path d="M 742 246 L 742 268" fill="none" stroke="#0d9488" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr-teal)" />
+
+  <!-- 步骤 2 -->
+  <rect x="438" y="274" width="608" height="68" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4" />
+  <text x="458" y="300" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#0f766e">步骤 ②：反向结束时对梯度执行 ReduceScatter（单卡通信量 = +Ψ）</text>
+  <text x="458" y="324" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#115e59">不做完整 AllReduce，仅执行 ReduceScatter：跨卡求平均后，Rank k 只收回第 k 片梯度 (2Ψ/N)</text>
+
+  <path d="M 742 342 L 742 364" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr-purple)" />
+
+  <!-- 步骤 3 -->
+  <rect x="438" y="370" width="608" height="68" rx="12" fill="#f8f5ff" stroke="#c4b5fd" stroke-width="1.4" />
+  <text x="458" y="396" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#5b21b6">步骤 ③：本地分片优化器更新（跨卡通信量 = 0）</text>
+  <text x="458" y="420" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#6d28d9">Rank k 用第 k 片梯度更新本地第 k 片 FP32 主权重与动量 (12Ψ/N)，并转为第 k 片 BF16 参数</text>
+
+  <path d="M 742 438 L 742 460" fill="none" stroke="#0d9488" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr-teal)" />
+
+  <!-- 步骤 4 -->
+  <rect x="438" y="466" width="608" height="84" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4" />
+  <text x="458" y="492" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#0f766e">步骤 ④：优化器步末尾对参数执行 AllGather（单卡通信量 = +Ψ）</text>
+  <text x="458" y="516" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#115e59">各卡将更新后的第 k 片 BF16 参数 (2Ψ/N) 广播收集给所有卡，拼回完整参数 (2Ψ)</text>
+  <text x="458" y="537" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#047857">结论：把一次 AllReduce (2Ψ) 拆为「梯度 ReduceScatter (Ψ) + 参数 AllGather (Ψ)」，通信零增长</text>
+</svg>
