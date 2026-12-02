@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620">
+  <defs>
+    <filter id="soft-shadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="10" flood-color="#222018" flood-opacity="0.05" />
+    </filter>
+  </defs>
+
+  <!-- 外圈暖黄光晕底板 + 圆角白卡片 -->
+  <rect width="1120" height="620" fill="#fffdf7" />
+  <rect x="18" y="18" width="1084" height="584" rx="22" fill="#ffffff" stroke="#ebe3d0" stroke-width="1.5" filter="url(#soft-shadow)" />
+
+  <!-- 顶部标题区 -->
+  <text x="52" y="54" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="400" fill="#925b00" letter-spacing="0.3">Attention Heads · MHA vs. GQA vs. MQA</text>
+  <text x="52" y="86" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#222018" letter-spacing="-0.3">减少 KV 头数直接压缩 KV Cache 容量，GQA 在精度与带宽间取得平衡</text>
+
+  <!-- 左栏：MHA -->
+  <rect x="52" y="114" width="320" height="456" rx="18" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.4" />
+  <rect x="70" y="132" width="284" height="34" rx="10" fill="#eff6ff" />
+  <text x="212" y="154" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#1d4ed8">MHA（多头注意力）</text>
+
+  <!-- MHA 标签 -->
+  <text x="212" y="188" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="400" fill="#475569">H_q = 8, H_kv = 8 (1:1)</text>
+
+  <!-- MHA Value 行 (8 个小块) -->
+  <text x="74" y="220" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#925b00">V 头</text>
+  <rect x="108" y="204" width="24" height="24" rx="5" fill="#fff8dc" stroke="#e6c665" stroke-width="1.2" />
+  <rect x="138" y="204" width="24" height="24" rx="5" fill="#fff8dc" stroke="#e6c665" stroke-width="1.2" />
+  <rect x="168" y="204" width="24" height="24" rx="5" fill="#fff8dc" stroke="#e6c665" stroke-width="1.2" />
+  <rect x="198" y="204" width="24" height="24" rx="5" fill="#fff8dc" stroke="#e6c665" stroke-width="1.2" />
+  <rect x="228" y="204" width="24" height="24" rx="5" fill="#fff8dc" stroke="#e6c665" stroke-width="1.2" />
+  <rect x="258" y="204" width="24" height="24" rx="5" fill="#fff8dc" stroke="#e6c665" stroke-width="1.2" />
+  <rect x="288" y="204" width="24" height="24" rx="5" fill="#fff8dc" stroke="#e6c665" stroke-width="1.2" />
+  <rect x="318" y="204" width="24" height="24" rx="5" fill="#fff8dc" stroke="#e6c665" stroke-width="1.2" />
+
+  <!-- MHA Key 行 (8 个小块) -->
+  <text x="74" y="266" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#166534">K 头</text>
+  <rect x="108" y="250" width="24" height="24" rx="5" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2" />
+  <rect x="138" y="250" width="24" height="24" rx="5" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2" />
+  <rect x="168" y="250" width="24" height="24" rx="5" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2" />
+  <rect x="198" y="250" width="24" height="24" rx="5" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2" />
+  <rect x="228" y="250" width="24" height="24" rx="5" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2" />
+  <rect x="258" y="250" width="24" height="24" rx="5" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2" />
+  <rect x="288" y="250" width="24" height="24" rx="5" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2" />
+  <rect x="318" y="250" width="24" height="24" rx="5" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2" />
+
+  <!-- MHA 虚线 1:1 映射 -->
+  <line x1="120" y1="274" x2="120" y2="334" stroke="#64748b" stroke-width="1.3" stroke-dasharray="3 3" />
+  <line x1="150" y1="274" x2="150" y2="334" stroke="#64748b" stroke-width="1.3" stroke-dasharray="3 3" />
+  <line x1="180" y1="274" x2="180" y2="334" stroke="#64748b" stroke-width="1.3" stroke-dasharray="3 3" />
+  <line x1="210" y1="274" x2="210" y2="334" stroke="#64748b" stroke-width="1.3" stroke-dasharray="3 3" />
+  <line x1="240" y1="274" x2="240" y2="334" stroke="#64748b" stroke-width="1.3" stroke-dasharray="3 3" />
+  <line x1="270" y1="274" x2="270" y2="334" stroke="#64748b" stroke-width="1.3" stroke-dasharray="3 3" />
+  <line x1="300" y1="274" x2="300" y2="334" stroke="#64748b" stroke-width="1.3" stroke-dasharray="3 3" />
+  <line x1="330" y1="274" x2="330" y2="334" stroke="#64748b" stroke-width="1.3" stroke-dasharray="3 3" />
+
+  <!-- MHA Query 行 (8 个小块) -->
+  <text x="74" y="352" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#1d4ed8">Q 头</text>
+  <rect x="108" y="336" width="24" height="24" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" />
+  <rect x="138" y="336" width="24" height="24" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" />
+  <rect x="168" y="336" width="24" height="24" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" />
+  <rect x="198" y="336" width="24" height="24" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" />
+  <rect x="228" y="336" width="24" height="24" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" />
+  <rect x="258" y="336" width="24" height="24" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" />
+  <rect x="288" y="336" width="24" height="24" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" />
+  <rect x="318" y="336" width="24" height="24" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" />
+
+  <!-- MHA 结论卡 -->
+  <rect x="70" y="394" width="284" height="154" rx="13" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="212" y="422" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#1e293b">8B 示例（H_q = 32, H_kv = 32）</text>
+  <text x="212" y="448" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#475569">单 Token KV Cache：512 KB（1x 基线）</text>
+  <text x="212" y="474" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#475569">每个 Q 头独占一对 K、V 投影</text>
+  <text x="212" y="500" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#475569">表征能力强，但长上下文显存</text>
+  <text x="212" y="520" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#b91c1c">与 Decode 带宽开销最大</text>
+
+  <!-- 中栏：GQA -->
+  <rect x="400" y="114" width="320" height="456" rx="18" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.4" />
+  <rect x="418" y="132" width="284" height="34" rx="10" fill="#f0fdf4" />
+  <text x="560" y="154" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#166534">GQA（分组查询注意力）</text>
+
+  <!-- GQA 标签 -->
+  <text x="560" y="188" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="400" fill="#475569">H_q = 8, H_kv = 2 (4:1)</text>
+
+  <!-- GQA Value 行 (2 个小块居中在两半) -->
+  <text x="422" y="220" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#925b00">V 头</text>
+  <rect x="501" y="204" width="24" height="24" rx="5" fill="#fff8dc" stroke="#e6c665" stroke-width="1.2" />
+  <rect x="621" y="204" width="24" height="24" rx="5" fill="#fff8dc" stroke="#e6c665" stroke-width="1.2" />
+
+  <!-- GQA Key 行 (2 个小块) -->
+  <text x="422" y="266" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#166534">K 头</text>
+  <rect x="501" y="250" width="24" height="24" rx="5" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2" />
+  <rect x="621" y="250" width="24" height="24" rx="5" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2" />
+
+  <!-- GQA 虚线 4:1 分组映射 -->
+  <!-- 组 1 (K 中心 x=513) -> Q1(468), Q2(498), Q3(528), Q4(558) -->
+  <line x1="513" y1="274" x2="468" y2="334" stroke="#0d9488" stroke-width="1.3" stroke-dasharray="3 3" />
+  <line x1="513" y1="274" x2="498" y2="334" stroke="#0d9488" stroke-width="1.3" stroke-dasharray="3 3" />
+  <line x1="513" y1="274" x2="528" y2="334" stroke="#0d9488" stroke-width="1.3" stroke-dasharray="3 3" />
+  <line x1="513" y1="274" x2="558" y2="334" stroke="#0d9488" stroke-width="1.3" stroke-dasharray="3 3" />
+  <!-- 组 2 (K 中心 x=633) -> Q5(588), Q6(618), Q7(648), Q8(678) -->
+  <line x1="633" y1="274" x2="588" y2="334" stroke="#0d9488" stroke-width="1.3" stroke-dasharray="3 3" />
+  <line x1="633" y1="274" x2="618" y2="334" stroke="#0d9488" stroke-width="1.3" stroke-dasharray="3 3" />
+  <line x1="633" y1="274" x2="648" y2="334" stroke="#0d9488" stroke-width="1.3" stroke-dasharray="3 3" />
+  <line x1="633" y1="274" x2="678" y2="334" stroke="#0d9488" stroke-width="1.3" stroke-dasharray="3 3" />
+
+  <!-- GQA Query 行 (8 个小块) -->
+  <text x="422" y="352" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#1d4ed8">Q 头</text>
+  <rect x="456" y="336" width="24" height="24" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" />
+  <rect x="486" y="336" width="24" height="24" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" />
+  <rect x="516" y="336" width="24" height="24" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" />
+  <rect x="546" y="336" width="24" height="24" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" />
+  <rect x="576" y="336" width="24" height="24" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" />
+  <rect x="606" y="336" width="24" height="24" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" />
+  <rect x="636" y="336" width="24" height="24" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" />
+  <rect x="666" y="336" width="24" height="24" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" />
+
+  <!-- GQA 结论卡 -->
+  <rect x="418" y="394" width="284" height="154" rx="13" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2" />
+  <text x="560" y="422" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#166534">8B 示例（H_q = 32, H_kv = 8）</text>
+  <text x="560" y="448" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#15803d">单 Token KV Cache：128 KB（压缩 4 倍）</text>
+  <text x="560" y="474" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#166534">每组 4 个 Q 头共享 1 对 K、V</text>
+  <text x="560" y="500" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#166534">精度接近 MHA，兼顾带宽与容量</text>
+  <text x="560" y="520" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#166534">主流开源模型的默认选型</text>
+
+  <!-- 右栏：MQA -->
+  <rect x="748" y="114" width="320" height="456" rx="18" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.4" />
+  <rect x="766" y="132" width="284" height="34" rx="10" fill="#fff8dc" />
+  <text x="908" y="154" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#925b00">MQA（多查询注意力）</text>
+
+  <!-- MQA 标签 -->
+  <text x="908" y="188" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="400" fill="#475569">H_q = 8, H_kv = 1 (8:1)</text>
+
+  <!-- MQA Value 行 (1 个全局小块) -->
+  <text x="770" y="220" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#925b00">V 头</text>
+  <rect x="909" y="204" width="24" height="24" rx="5" fill="#fff8dc" stroke="#e6c665" stroke-width="1.2" />
+
+  <!-- MQA Key 行 (1 个全局小块) -->
+  <text x="770" y="266" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#166534">K 头</text>
+  <rect x="909" y="250" width="24" height="24" rx="5" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2" />
+
+  <!-- MQA 虚线 8:1 全局映射 (K 中心 x=921) -->
+  <line x1="921" y1="274" x2="816" y2="334" stroke="#d97706" stroke-width="1.3" stroke-dasharray="3 3" />
+  <line x1="921" y1="274" x2="846" y2="334" stroke="#d97706" stroke-width="1.3" stroke-dasharray="3 3" />
+  <line x1="921" y1="274" x2="876" y2="334" stroke="#d97706" stroke-width="1.3" stroke-dasharray="3 3" />
+  <line x1="921" y1="274" x2="906" y2="334" stroke="#d97706" stroke-width="1.3" stroke-dasharray="3 3" />
+  <line x1="921" y1="274" x2="936" y2="334" stroke="#d97706" stroke-width="1.3" stroke-dasharray="3 3" />
+  <line x1="921" y1="274" x2="966" y2="334" stroke="#d97706" stroke-width="1.3" stroke-dasharray="3 3" />
+  <line x1="921" y1="274" x2="996" y2="334" stroke="#d97706" stroke-width="1.3" stroke-dasharray="3 3" />
+  <line x1="921" y1="274" x2="1026" y2="334" stroke="#d97706" stroke-width="1.3" stroke-dasharray="3 3" />
+
+  <!-- MQA Query 行 (8 个小块) -->
+  <text x="770" y="352" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#1d4ed8">Q 头</text>
+  <rect x="804" y="336" width="24" height="24" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" />
+  <rect x="834" y="336" width="24" height="24" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" />
+  <rect x="864" y="336" width="24" height="24" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" />
+  <rect x="894" y="336" width="24" height="24" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" />
+  <rect x="924" y="336" width="24" height="24" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" />
+  <rect x="954" y="336" width="24" height="24" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" />
+  <rect x="984" y="336" width="24" height="24" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" />
+  <rect x="1014" y="336" width="24" height="24" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" />
+
+  <!-- MQA 结论卡 -->
+  <rect x="766" y="394" width="284" height="154" rx="13" fill="#fff8dc" stroke="#e6c665" stroke-width="1.2" />
+  <text x="908" y="422" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#5c430d">8B 示例（H_q = 32, H_kv = 1）</text>
+  <text x="908" y="448" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#925b00">单 Token KV Cache：16 KB（压缩 32 倍）</text>
+  <text x="908" y="474" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#5c430d">全部 Q 头共享唯一一对 K、V</text>
+  <text x="908" y="500" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#5c430d">缓存压缩极限，但易引发训练</text>
+  <text x="908" y="520" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#b91c1c">不稳定或质量退化</text>
+</svg>
