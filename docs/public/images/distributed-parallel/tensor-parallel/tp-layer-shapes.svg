@@ -1,0 +1,232 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620">
+  <defs>
+    <filter id="soft-shadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="10" flood-color="#222018" flood-opacity="0.05" />
+    </filter>
+    <marker id="arr-warm" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#8c8270" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#0d9488" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#2563eb" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#7c3aed" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+  </defs>
+
+  <!-- 外圈暖黄底板 + 白卡 -->
+  <rect width="1120" height="620" fill="#fffdf7" />
+  <rect x="18" y="18" width="1084" height="584" rx="22" fill="#ffffff" stroke="#ebe3d0" stroke-width="1.5" filter="url(#soft-shadow)" />
+
+  <!-- 顶部标题 -->
+  <text x="48" y="52" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="400" fill="#925b00" letter-spacing="0.3">Step-by-Step Tensor Computation Graph · Column-Parallel &amp; Row-Parallel Pairing (2-GPU View)</text>
+  <text x="48" y="82" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#222018">SwiGLU MLP（上）与多头自注意力（下）的分步矩阵切分计算图</text>
+
+  <!-- ==================== 上半区：SwiGLU MLP ==================== -->
+  <rect x="44" y="100" width="1032" height="236" rx="18" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.4" />
+  <rect x="60" y="112" width="210" height="26" rx="8" fill="#f0fdf4" />
+  <text x="165" y="129" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#166534">(a) SwiGLU MLP 计算流</text>
+
+  <!-- 输入 X -->
+  <rect x="56" y="176" width="68" height="54" rx="10" fill="#fff8dc" stroke="#e6c665" stroke-width="1.4" />
+  <text x="90" y="200" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="15" font-weight="700" fill="#5c430d">X</text>
+  <text x="90" y="218" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="400" fill="#785810">[N, H]</text>
+
+  <!-- 算子 f (纯通信包装: Fwd Identity / Bwd AllReduce) -->
+  <path d="M 124 203 L 148 203" fill="none" stroke="#8c8270" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arr-warm)" />
+  <rect x="152" y="152" width="54" height="102" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4" />
+  <text x="179" y="186" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="16" font-weight="700" fill="#166534">f</text>
+  <text x="179" y="210" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="700" fill="#0f766e">Fwd: I</text>
+  <text x="179" y="230" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="700" fill="#6d28d9">Bwd: AR</text>
+
+  <!-- 分叉到 GPU 0 (y=168) 和 GPU 1 (y=248) -->
+  <path d="M 206 174 L 242 174" fill="none" stroke="#0d9488" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arr-teal)" />
+  <path d="M 206 246 L 242 246" fill="none" stroke="#0d9488" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arr-teal)" />
+  <text x="224" y="162" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#0f766e">GPU 0</text>
+  <text x="224" y="266" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#0f766e">GPU 1</text>
+
+  <!-- Step 1: 列切分投影 W_gate,i & W_up,i -->
+  <!-- GPU 0 -->
+  <rect x="246" y="146" width="128" height="56" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4" />
+  <text x="310" y="168" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#166534">X·W<tspan dy="3" font-size="9">gate,1</tspan><tspan dy="-3" font-size="12"> , X·W</tspan><tspan dy="3" font-size="9">up,1</tspan></text>
+  <text x="310" y="191" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="400" fill="#15803d">W: [H, D<tspan dy="2" font-size="9">ff</tspan><tspan dy="-2" font-size="11">/P] (列块)</tspan></text>
+
+  <!-- GPU 1 -->
+  <rect x="246" y="220" width="128" height="56" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4" />
+  <text x="310" y="242" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#166534">X·W<tspan dy="3" font-size="9">gate,2</tspan><tspan dy="-3" font-size="12"> , X·W</tspan><tspan dy="3" font-size="9">up,2</tspan></text>
+  <text x="310" y="265" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="400" fill="#15803d">W: [H, D<tspan dy="2" font-size="9">ff</tspan><tspan dy="-2" font-size="11">/P] (列块)</tspan></text>
+
+  <path d="M 374 174 L 404 174" fill="none" stroke="#0d9488" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arr-teal)" />
+  <path d="M 374 248 L 404 248" fill="none" stroke="#0d9488" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arr-teal)" />
+
+  <!-- Step 2: 逐元素门控 SiLU(G_i) ⊙ U_i -->
+  <rect x="408" y="146" width="118" height="56" rx="10" fill="#fff8dc" stroke="#e6c665" stroke-width="1.4" />
+  <text x="467" y="169" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#5c430d">SiLU(G<tspan dy="3" font-size="9">1</tspan><tspan dy="-3" font-size="12">) ⊙ U</tspan><tspan dy="3" font-size="9">1</tspan></text>
+  <text x="467" y="191" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="400" fill="#785810">([N, D<tspan dy="2" font-size="9">ff</tspan><tspan dy="-2" font-size="11">/P])</tspan></text>
+
+  <rect x="408" y="220" width="118" height="56" rx="10" fill="#fff8dc" stroke="#e6c665" stroke-width="1.4" />
+  <text x="467" y="243" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#5c430d">SiLU(G<tspan dy="3" font-size="9">2</tspan><tspan dy="-3" font-size="12">) ⊙ U</tspan><tspan dy="3" font-size="9">2</tspan></text>
+  <text x="467" y="265" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="400" fill="#785810">([N, D<tspan dy="2" font-size="9">ff</tspan><tspan dy="-2" font-size="11">/P])</tspan></text>
+
+  <path d="M 526 174 L 556 174" fill="none" stroke="#0d9488" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arr-teal)" />
+  <path d="M 526 248 L 556 248" fill="none" stroke="#0d9488" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arr-teal)" />
+
+  <!-- 中间分片激活 Y_1, Y_2 -->
+  <rect x="560" y="150" width="76" height="48" rx="9" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4" />
+  <text x="598" y="171" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="14" font-weight="700" fill="#166534">Y<tspan dy="3" font-size="10">1</tspan></text>
+  <text x="598" y="189" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="400" fill="#15803d">[N, D<tspan dy="2" font-size="8">ff</tspan><tspan dy="-2" font-size="10">/P]</tspan></text>
+
+  <rect x="560" y="224" width="76" height="48" rx="9" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4" />
+  <text x="598" y="245" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="14" font-weight="700" fill="#166534">Y<tspan dy="3" font-size="10">2</tspan></text>
+  <text x="598" y="263" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="400" fill="#15803d">[N, D<tspan dy="2" font-size="8">ff</tspan><tspan dy="-2" font-size="10">/P]</tspan></text>
+
+  <path d="M 636 174 L 666 174" fill="none" stroke="#2563eb" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arr-blue)" />
+  <path d="M 636 248 L 666 248" fill="none" stroke="#2563eb" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arr-blue)" />
+
+  <!-- Step 3: 行切分下投影 Y_i · W_down,i -->
+  <rect x="670" y="146" width="124" height="56" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4" />
+  <text x="732" y="168" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#1e40af">Y<tspan dy="3" font-size="9">1</tspan><tspan dy="-3" font-size="12"> · W</tspan><tspan dy="3" font-size="9">down,1</tspan></text>
+  <text x="732" y="191" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="400" fill="#1d4ed8">W: [D<tspan dy="2" font-size="9">ff</tspan><tspan dy="-2" font-size="11">/P, H] (行块)</tspan></text>
+
+  <rect x="670" y="220" width="124" height="56" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4" />
+  <text x="732" y="242" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#1e40af">Y<tspan dy="3" font-size="9">2</tspan><tspan dy="-3" font-size="12"> · W</tspan><tspan dy="3" font-size="9">down,2</tspan></text>
+  <text x="732" y="265" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="400" fill="#1d4ed8">W: [D<tspan dy="2" font-size="9">ff</tspan><tspan dy="-2" font-size="11">/P, H] (行块)</tspan></text>
+
+  <path d="M 794 174 L 824 174" fill="none" stroke="#2563eb" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arr-blue)" />
+  <path d="M 794 248 L 824 248" fill="none" stroke="#2563eb" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arr-blue)" />
+
+  <!-- 部分和 Z_1, Z_2 -->
+  <rect x="828" y="150" width="68" height="48" rx="9" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4" />
+  <text x="862" y="171" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="14" font-weight="700" fill="#1e40af">Z<tspan dy="3" font-size="10">1</tspan></text>
+  <text x="862" y="189" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="400" fill="#1d4ed8">[N, H]</text>
+
+  <rect x="828" y="224" width="68" height="48" rx="9" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4" />
+  <text x="862" y="245" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="14" font-weight="700" fill="#1e40af">Z<tspan dy="3" font-size="10">2</tspan></text>
+  <text x="862" y="263" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="400" fill="#1d4ed8">[N, H]</text>
+
+  <path d="M 896 174 L 916 190" fill="none" stroke="#7c3aed" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arr-purple)" />
+  <path d="M 896 248 L 916 224" fill="none" stroke="#7c3aed" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arr-purple)" />
+
+  <!-- 算子 g (AllReduce Sum / Bwd Identity) -->
+  <rect x="920" y="152" width="56" height="114" rx="10" fill="#f8f5ff" stroke="#c4b5fd" stroke-width="1.4" />
+  <text x="948" y="186" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="16" font-weight="700" fill="#5b21b6">g</text>
+  <text x="948" y="210" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="700" fill="#0f766e">Fwd: AR</text>
+  <text x="948" y="230" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="700" fill="#6d28d9">Bwd: I</text>
+
+  <path d="M 976 208 L 998 208" fill="none" stroke="#7c3aed" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arr-purple)" />
+
+  <!-- 输出 Z -->
+  <rect x="1002" y="180" width="60" height="54" rx="10" fill="#f8f5ff" stroke="#c4b5fd" stroke-width="1.4" />
+  <text x="1032" y="204" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="15" font-weight="700" fill="#5b21b6">Z</text>
+  <text x="1032" y="222" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="400" fill="#6d28d9">[N, H]</text>
+
+  <!-- 上半区底部步骤标尺 -->
+  <text x="310" y="314" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#166534">① 列切分 GEMM</text>
+  <text x="467" y="314" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#925b00">② 本地逐元素门控（零通信）</text>
+  <text x="732" y="314" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#1e40af">③ 行切分 GEMM（产出部分和）</text>
+  <text x="950" y="314" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#5b21b6">④ AllReduce 求和</text>
+
+  <!-- ==================== 下半区：Multi-Head Self-Attention ==================== -->
+  <rect x="44" y="352" width="1032" height="236" rx="18" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.4" />
+  <rect x="60" y="364" width="234" height="26" rx="8" fill="#eff6ff" />
+  <text x="177" y="381" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#1d4ed8">(b) 多头自注意力（MHA）计算流</text>
+
+  <!-- 输入 X -->
+  <rect x="56" y="428" width="68" height="54" rx="10" fill="#fff8dc" stroke="#e6c665" stroke-width="1.4" />
+  <text x="90" y="452" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="15" font-weight="700" fill="#5c430d">X</text>
+  <text x="90" y="470" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="400" fill="#785810">[B, S, H]</text>
+
+  <!-- 算子 f -->
+  <path d="M 124 455 L 148 455" fill="none" stroke="#8c8270" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arr-warm)" />
+  <rect x="152" y="404" width="54" height="102" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4" />
+  <text x="179" y="438" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="16" font-weight="700" fill="#166534">f</text>
+  <text x="179" y="462" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="700" fill="#0f766e">Fwd: I</text>
+  <text x="179" y="482" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="700" fill="#6d28d9">Bwd: AR</text>
+
+  <path d="M 206 426 L 242 426" fill="none" stroke="#0d9488" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arr-teal)" />
+  <path d="M 206 498 L 242 498" fill="none" stroke="#0d9488" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arr-teal)" />
+  <text x="224" y="414" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#0f766e">GPU 0</text>
+  <text x="224" y="518" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#0f766e">GPU 1</text>
+
+  <!-- Step 1: 按头列切分 Q_i, K_i, V_i -->
+  <rect x="246" y="398" width="128" height="56" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4" />
+  <text x="310" y="420" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#166534">Q<tspan dy="3" font-size="9">1</tspan><tspan dy="-3" font-size="12">, K</tspan><tspan dy="3" font-size="9">1</tspan><tspan dy="-3" font-size="12">, V</tspan><tspan dy="3" font-size="9">1</tspan></text>
+  <text x="310" y="443" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="400" fill="#15803d">[B, N<tspan dy="2" font-size="8">h</tspan><tspan dy="-2" font-size="10">/P, S, d</tspan><tspan dy="2" font-size="8">k</tspan><tspan dy="-2" font-size="10">]</tspan></text>
+
+  <rect x="246" y="472" width="128" height="56" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4" />
+  <text x="310" y="494" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#166534">Q<tspan dy="3" font-size="9">2</tspan><tspan dy="-3" font-size="12">, K</tspan><tspan dy="3" font-size="9">2</tspan><tspan dy="-3" font-size="12">, V</tspan><tspan dy="3" font-size="9">2</tspan></text>
+  <text x="310" y="517" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="400" fill="#15803d">[B, N<tspan dy="2" font-size="8">h</tspan><tspan dy="-2" font-size="10">/P, S, d</tspan><tspan dy="2" font-size="8">k</tspan><tspan dy="-2" font-size="10">]</tspan></text>
+
+  <path d="M 374 426 L 404 426" fill="none" stroke="#0d9488" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arr-teal)" />
+  <path d="M 374 500 L 404 500" fill="none" stroke="#0d9488" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arr-teal)" />
+
+  <!-- Step 2: 本地注意力 Softmax(Q_i K_i^T / √d_k) V_i -->
+  <rect x="408" y="398" width="118" height="56" rx="10" fill="#fff8dc" stroke="#e6c665" stroke-width="1.4" />
+  <text x="467" y="420" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#5c430d">Softmax(Q<tspan dy="3" font-size="8">1</tspan><tspan dy="-3" font-size="11">K</tspan><tspan dy="3" font-size="8">1</tspan><tspan dy="-6" font-size="8">T</tspan><tspan dy="3" font-size="11">)V</tspan><tspan dy="3" font-size="8">1</tspan></text>
+  <text x="467" y="443" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="400" fill="#785810">N<tspan dy="2" font-size="8">h</tspan><tspan dy="-2" font-size="10">/P 头本地闭环</tspan></text>
+
+  <rect x="408" y="472" width="118" height="56" rx="10" fill="#fff8dc" stroke="#e6c665" stroke-width="1.4" />
+  <text x="467" y="494" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#5c430d">Softmax(Q<tspan dy="3" font-size="8">2</tspan><tspan dy="-3" font-size="11">K</tspan><tspan dy="3" font-size="8">2</tspan><tspan dy="-6" font-size="8">T</tspan><tspan dy="3" font-size="11">)V</tspan><tspan dy="3" font-size="8">2</tspan></text>
+  <text x="467" y="517" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="400" fill="#785810">N<tspan dy="2" font-size="8">h</tspan><tspan dy="-2" font-size="10">/P 头本地闭环</tspan></text>
+
+  <path d="M 526 426 L 556 426" fill="none" stroke="#0d9488" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arr-teal)" />
+  <path d="M 526 500 L 556 500" fill="none" stroke="#0d9488" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arr-teal)" />
+
+  <!-- 本地头拼接 O_1, O_2 -->
+  <rect x="560" y="402" width="76" height="48" rx="9" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4" />
+  <text x="598" y="423" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="14" font-weight="700" fill="#166534">O<tspan dy="3" font-size="10">1</tspan></text>
+  <text x="598" y="441" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="400" fill="#15803d">[B, S, H/P]</text>
+
+  <rect x="560" y="476" width="76" height="48" rx="9" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4" />
+  <text x="598" y="497" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="14" font-weight="700" fill="#166534">O<tspan dy="3" font-size="10">2</tspan></text>
+  <text x="598" y="515" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="400" fill="#15803d">[B, S, H/P]</text>
+
+  <path d="M 636 426 L 666 426" fill="none" stroke="#2563eb" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arr-blue)" />
+  <path d="M 636 500 L 666 500" fill="none" stroke="#2563eb" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arr-blue)" />
+
+  <!-- Step 3: 行切分输出投影 O_i · W_O,i -->
+  <rect x="670" y="398" width="124" height="56" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4" />
+  <text x="732" y="420" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#1e40af">O<tspan dy="3" font-size="9">1</tspan><tspan dy="-3" font-size="12"> · W</tspan><tspan dy="3" font-size="9">O,1</tspan></text>
+  <text x="732" y="443" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="400" fill="#1d4ed8">W: [H/P, H] (行块)</text>
+
+  <rect x="670" y="472" width="124" height="56" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4" />
+  <text x="732" y="494" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#1e40af">O<tspan dy="3" font-size="9">2</tspan><tspan dy="-3" font-size="12"> · W</tspan><tspan dy="3" font-size="9">O,2</tspan></text>
+  <text x="732" y="517" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="400" fill="#1d4ed8">W: [H/P, H] (行块)</text>
+
+  <path d="M 794 426 L 824 426" fill="none" stroke="#2563eb" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arr-blue)" />
+  <path d="M 794 500 L 824 500" fill="none" stroke="#2563eb" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arr-blue)" />
+
+  <!-- 部分和 Z_1, Z_2 -->
+  <rect x="828" y="402" width="68" height="48" rx="9" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4" />
+  <text x="862" y="423" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="14" font-weight="700" fill="#1e40af">Z<tspan dy="3" font-size="10">1</tspan></text>
+  <text x="862" y="441" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="400" fill="#1d4ed8">[B, S, H]</text>
+
+  <rect x="828" y="476" width="68" height="48" rx="9" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4" />
+  <text x="862" y="497" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="14" font-weight="700" fill="#1e40af">Z<tspan dy="3" font-size="10">2</tspan></text>
+  <text x="862" y="515" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="400" fill="#1d4ed8">[B, S, H]</text>
+
+  <path d="M 896 426 L 916 442" fill="none" stroke="#7c3aed" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arr-purple)" />
+  <path d="M 896 500 L 916 476" fill="none" stroke="#7c3aed" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arr-purple)" />
+
+  <!-- 算子 g -->
+  <rect x="920" y="404" width="56" height="114" rx="10" fill="#f8f5ff" stroke="#c4b5fd" stroke-width="1.4" />
+  <text x="948" y="438" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="16" font-weight="700" fill="#5b21b6">g</text>
+  <text x="948" y="462" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="700" fill="#0f766e">Fwd: AR</text>
+  <text x="948" y="482" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="700" fill="#6d28d9">Bwd: I</text>
+
+  <path d="M 976 460 L 998 460" fill="none" stroke="#7c3aed" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arr-purple)" />
+
+  <!-- 输出 Z -->
+  <rect x="1002" y="432" width="60" height="54" rx="10" fill="#f8f5ff" stroke="#c4b5fd" stroke-width="1.4" />
+  <text x="1032" y="456" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="15" font-weight="700" fill="#5b21b6">Z</text>
+  <text x="1032" y="474" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="400" fill="#6d28d9">[B, S, H]</text>
+
+  <!-- 下半区底部步骤标尺 -->
+  <text x="310" y="566" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#166534">① 按头列切分 QKV</text>
+  <text x="467" y="566" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#925b00">② 分头独立注意力（零通信）</text>
+  <text x="732" y="566" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#1e40af">③ 行切分 W_O 投影</text>
+  <text x="950" y="566" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#5b21b6">④ AllReduce 求和</text>
+</svg>
