@@ -92,9 +92,9 @@ export const curriculum: Record<string, Chapter[]> = {
     {
       slug: 'inference-principles',
       title: '推理原理',
-      summary: '一次生成里发生了什么：采样、两个阶段与 KV Cache 的结构。',
-      status: 'planned',
-      items: ['自回归生成机制', '采样策略：temperature、top-k 与 top-p', 'Prefill 与 Decode 两阶段的划分', 'KV Cache 的组成与容量', 'MHA、GQA 与 MQA 的结构差异'],
+      summary: '拆解大语言模型单次生成的底层流程：自回归采样策略、Prefill 与 Decode 两阶段特征、KV Cache 容量核算，以及 MHA、MQA 与 GQA 的结构演进。',
+      status: 'published',
+      items: ['自回归生成与采样策略', 'Prefill 与 Decode 两阶段', 'KV Cache 的组成与容量', '注意力头结构演进：MHA、MQA 与 GQA', '入门动手实战'],
     },
     {
       slug: 'inference-engine',

@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620">
+  <defs>
+    <filter id="soft-shadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="10" flood-color="#222018" flood-opacity="0.05" />
+    </filter>
+    <marker id="arr-warm" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#8c8270" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#0d9488" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#2563eb" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#d97706" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+  </defs>
+
+  <!-- 外圈暖黄光晕底板 + 圆角白卡片 -->
+  <rect width="1120" height="620" fill="#fffdf7" />
+  <rect x="18" y="18" width="1084" height="584" rx="22" fill="#ffffff" stroke="#ebe3d0" stroke-width="1.5" filter="url(#soft-shadow)" />
+
+  <!-- 顶部标题区 -->
+  <text x="52" y="54" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="400" fill="#925b00" letter-spacing="0.3">Inference Lifecycle · Prefill vs. Decode</text>
+  <text x="52" y="86" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#222018" letter-spacing="-0.3">Prefill 并行算完提示词，Decode 复用 KV Cache 逐个生成</text>
+
+  <!-- 左栏：Prefill 阶段 -->
+  <rect x="52" y="114" width="466" height="456" rx="18" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.4" />
+  <rect x="74" y="132" width="422" height="34" rx="10" fill="#eff6ff" />
+  <text x="285" y="154" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#1d4ed8">阶段 1：Prefill（预填充 · 决定 TTFT）</text>
+
+  <!-- 左栏节点 1：提示词并行输入 -->
+  <rect x="86" y="186" width="398" height="62" rx="13" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4" />
+  <text x="285" y="212" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#1e3a8a">输入全部提示词 [t<tspan dy="3" font-size="10">1</tspan><tspan dy="-3" font-size="14">, t</tspan><tspan dy="3" font-size="10">2</tspan><tspan dy="-3" font-size="14">, t</tspan><tspan dy="3" font-size="10">3</tspan><tspan dy="-3" font-size="14">, t</tspan><tspan dy="3" font-size="10">4</tspan><tspan dy="-3" font-size="14">]</tspan></text>
+  <text x="285" y="234" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#3b82f6">一次 GEMM 矩阵-矩阵乘法并行计算</text>
+
+  <!-- 左栏箭头 1 -> 2 -->
+  <path d="M 285 248 L 285 276" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr-blue)" />
+
+  <!-- 左栏节点 2：计算并写入 KV Cache -->
+  <rect x="86" y="282" width="398" height="74" rx="13" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4" />
+  <text x="285" y="308" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#166534">生成并写入初始 KV Cache</text>
+  <text x="285" y="330" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#15803d">将历史键值 K<tspan dy="3" font-size="9">1..4</tspan><tspan dy="-3" font-size="12">, V</tspan><tspan dy="3" font-size="9">1..4</tspan><tspan dy="-3" font-size="12"> 存入显存 HBM</tspan></text>
+  <text x="285" y="346" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#16a34a">因果掩码保证后续历史 K、V 永不改变</text>
+
+  <!-- 左栏箭头 2 -> 3 -->
+  <path d="M 285 356 L 285 384" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr-blue)" />
+
+  <!-- 左栏节点 3：输出首词元 -->
+  <rect x="86" y="390" width="398" height="58" rx="13" fill="#f8f5ff" stroke="#c4b5fd" stroke-width="1.4" />
+  <text x="285" y="415" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#5b21b6">取末位 Logits 采样输出 t<tspan dy="3" font-size="10">5</tspan></text>
+  <text x="285" y="435" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#6d28d9">前 3 个位置的预测结果仅用于对齐掩码，直接丢弃</text>
+
+  <!-- 左栏底部特征卡 -->
+  <rect x="86" y="470" width="398" height="76" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="285" y="496" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#334155">硬件特征：计算受限（Compute-Bound）</text>
+  <text x="285" y="518" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#475569">权重被 S 个词元共同复用，算术强度高</text>
+  <text x="285" y="536" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#475569">GPU 计算核心利用率接近上限</text>
+
+  <!-- 右栏：Decode 阶段 -->
+  <rect x="602" y="114" width="466" height="456" rx="18" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.4" />
+  <rect x="624" y="132" width="422" height="34" rx="10" fill="#fff8dc" />
+  <text x="835" y="154" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#925b00">阶段 2：Decode（逐词元解码 · 决定 TPOT）</text>
+
+  <!-- 右栏节点 1：单词元输入 -->
+  <rect x="636" y="186" width="398" height="62" rx="13" fill="#fff8dc" stroke="#e6c665" stroke-width="1.4" />
+  <text x="835" y="212" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#5c430d">仅输入最新生成的 1 个词元 [t<tspan dy="3" font-size="10">5</tspan><tspan dy="-3" font-size="14">]</tspan></text>
+  <text x="835" y="234" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#925b00">线性层退化为 GEMV 矩阵-向量乘法</text>
+
+  <!-- 右栏箭头 1 -> 2 -->
+  <path d="M 835 248 L 835 276" fill="none" stroke="#d97706" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr-amber)" />
+
+  <!-- 右栏节点 2：读取并追加 KV Cache -->
+  <rect x="636" y="282" width="398" height="74" rx="13" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4" />
+  <text x="835" y="308" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#166534">追加 k<tspan dy="3" font-size="10">5</tspan><tspan dy="-3" font-size="14">, v</tspan><tspan dy="3" font-size="10">5</tspan><tspan dy="-3" font-size="14"> 并重读全量 KV Cache</tspan></text>
+  <text x="835" y="330" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#15803d">仅算当前步 q<tspan dy="3" font-size="9">5</tspan><tspan dy="-3" font-size="12">, k</tspan><tspan dy="3" font-size="9">5</tspan><tspan dy="-3" font-size="12">, v</tspan><tspan dy="3" font-size="9">5</tspan><tspan dy="-3" font-size="12">，与 K</tspan><tspan dy="3" font-size="9">1..5</tspan><tspan dy="-3" font-size="12">, V</tspan><tspan dy="3" font-size="9">1..5</tspan><tspan dy="-3" font-size="12"> 计算注意力</tspan></text>
+  <text x="835" y="346" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#16a34a">单步计算量从 O(S²) 降至 O(S)</text>
+
+  <!-- 右栏箭头 2 -> 3 -->
+  <path d="M 835 356 L 835 384" fill="none" stroke="#d97706" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr-amber)" />
+
+  <!-- 右栏节点 3：循环生成下一个词元 -->
+  <rect x="636" y="390" width="398" height="58" rx="13" fill="#f8f5ff" stroke="#c4b5fd" stroke-width="1.4" />
+  <text x="835" y="415" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#5b21b6">采样输出 t<tspan dy="3" font-size="10">6</tspan><tspan dy="-3" font-size="14">，循环直至 EOS</tspan></text>
+  <text x="835" y="435" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#6d28d9">每生成 1 个词元都需重读全部模型权重与历史缓存</text>
+
+  <!-- 右栏回环小箭头：从节点 3 回到节点 1（右侧绕行，不穿过任何文字） -->
+  <path d="M 1034 419 C 1054 419, 1054 217, 1038 217" fill="none" stroke="#8c8270" stroke-width="1.6" stroke-dasharray="4 3" stroke-linecap="round" marker-end="url(#arr-warm)" />
+
+  <!-- 右栏底部特征卡 -->
+  <rect x="636" y="470" width="398" height="76" rx="12" fill="#fef2f2" stroke="#fecaca" stroke-width="1.2" />
+  <text x="835" y="496" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#991b1b">硬件特征：访存带宽受限（Memory-Bound）</text>
+  <text x="835" y="518" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#b91c1c">单并发权重复用率仅为 1，且上下文越长读写 KV 越多</text>
+  <text x="835" y="536" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#b91c1c">生成速度主要受限于 HBM 显存带宽而非算力</text>
+
+  <!-- 跨栏连线：KV Cache 从左栏持久化到右栏复用 -->
+  <path d="M 484 319 C 530 319, 586 319, 630 319" fill="none" stroke="#0d9488" stroke-width="2.0" stroke-linecap="round" marker-end="url(#arr-teal)" />
+  <rect x="524" y="286" width="72" height="24" rx="7" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.1" />
+  <text x="560" y="302" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#0f766e">缓存复用</text>
+
+  <!-- 跨栏连线：t5 从左栏产出传递给右栏输入 -->
+  <path d="M 484 419 C 548 419, 558 217, 630 217" fill="none" stroke="#8c8270" stroke-width="1.6" stroke-linecap="round" marker-end="url(#arr-warm)" />
+  <rect x="528" y="366" width="64" height="24" rx="7" fill="#fff8dc" stroke="#e6c665" stroke-width="1" />
+  <text x="560" y="382" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#925b00">首词元 t<tspan dy="2" font-size="9">5</tspan></text>
+</svg>
