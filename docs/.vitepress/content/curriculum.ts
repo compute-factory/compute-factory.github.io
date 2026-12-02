@@ -260,8 +260,8 @@ export const curriculum: Record<string, Chapter[]> = {
       slug: 'tensor-parallel',
       title: '张量与序列并行',
       summary: '层内切分，以及训练与推理在反向同步和前向延迟上的区别。',
-      status: 'planned',
-      items: ['层内切分原理：MLP 与 Attention 的列并行和行并行', '序列并行（SP）：把 TP 区域外的激活按序列切分', '通信量推导：TP 为什么强依赖高带宽 NVLink', '训练 TP 与推理 TP 的实现差异', '手写两卡 TP 线性层并验证前向输出与梯度一致性'],
+      status: 'published',
+      items: ['张量并行：MLP 与 Attention 的列并行和行并行', '序列并行：TP 区外的激活按序列切分', '通信成本与硬件拓扑约束', '训练与推理的张量并行差异'],
     },
     {
       slug: 'pipeline-parallel',
