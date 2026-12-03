@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620">
+  <defs>
+    <filter id="soft-shadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="10" flood-color="#222018" flood-opacity="0.05" />
+    </filter>
+    <marker id="arr-purple" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#6d28d9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#0d9488" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arr-teal-rev" viewBox="0 0 12 12" refX="3" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 10 2.5 L 2.5 6 L 10 9.5" fill="none" stroke="#0d9488" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+  </defs>
+
+  <!-- 必选外圈：暖象牙黄外框光晕底板 + 18px 留白白色大圆角主卡 -->
+  <rect width="1120" height="620" fill="#fffdf7" />
+  <rect x="18" y="18" width="1084" height="584" rx="22" fill="#ffffff" stroke="#ebe3d0" stroke-width="1.5" filter="url(#soft-shadow)" />
+
+  <!-- 顶部标题区 -->
+  <text x="52" y="54" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="400" fill="#925b00" letter-spacing="0.3">2D HYBRID CONTEXT PARALLELISM (USP) · CP = U × R = 4 × 2 = 8 GPUS</text>
+  <text x="52" y="84" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#222018">二维混合上下文并行（USP）：节点内 Ulysses 与跨节点 Ring 协同</text>
+
+  <!-- 左栏：阶段 1（节点内 NVLink 执行 Ulysses All-to-All） -->
+  <rect x="48" y="106" width="500" height="468" rx="18" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.4" />
+  <rect x="68" y="122" width="460" height="34" rx="10" fill="#f8f5ff" />
+  <text x="298" y="144" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#5b21b6">步骤 ①：节点内 NVLink 执行 Ulysses All-to-All（U = 4）</text>
+
+  <!-- 初始序列切分说明卡 -->
+  <rect x="68" y="168" width="460" height="46" rx="11" fill="#fff8dc" stroke="#e6c665" stroke-width="1.2" />
+  <text x="298" y="188" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700" fill="#5c430d">初始输入：128K 序列均分至 8 张卡（每卡 16K 词元 × 全部 8 个 KV 头）</text>
+  <text x="298" y="205" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="400" fill="#785816">Node 0 持前半段 S[0..64K) · Node 1 持后半段 S[64K..128K)</text>
+
+  <!-- 节点 0 容器 -->
+  <rect x="68" y="226" width="460" height="162" rx="13" fill="#f8f5ff" stroke="#c4b5fd" stroke-width="1.4" />
+  <text x="86" y="249" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#5b21b6">节点 0（高带宽 NVLink 域 · 负责前半段 64K 序列）</text>
+
+  <rect x="86" y="262" width="100" height="58" rx="9" fill="#ffffff" stroke="#a78bfa" stroke-width="1.2" />
+  <text x="136" y="281" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#4c1d95">GPU 0</text>
+  <text x="136" y="297" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="400" fill="#6d28d9">64K 序列</text>
+  <text x="136" y="312" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="700" fill="#5b21b6">Heads 0..1</text>
+
+  <rect x="194" y="262" width="100" height="58" rx="9" fill="#ffffff" stroke="#a78bfa" stroke-width="1.2" />
+  <text x="244" y="281" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#4c1d95">GPU 1</text>
+  <text x="244" y="297" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="400" fill="#6d28d9">64K 序列</text>
+  <text x="244" y="312" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="700" fill="#5b21b6">Heads 2..3</text>
+
+  <rect x="302" y="262" width="100" height="58" rx="9" fill="#ffffff" stroke="#a78bfa" stroke-width="1.2" />
+  <text x="352" y="281" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#4c1d95">GPU 2</text>
+  <text x="352" y="297" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="400" fill="#6d28d9">64K 序列</text>
+  <text x="352" y="312" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="700" fill="#5b21b6">Heads 4..5</text>
+
+  <rect x="410" y="262" width="100" height="58" rx="9" fill="#ffffff" stroke="#a78bfa" stroke-width="1.2" />
+  <text x="460" y="281" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#4c1d95">GPU 3</text>
+  <text x="460" y="297" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="400" fill="#6d28d9">64K 序列</text>
+  <text x="460" y="312" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="700" fill="#5b21b6">Heads 6..7</text>
+
+  <rect x="86" y="334" width="424" height="40" rx="8" fill="#ffffff" stroke="#d8b4fe" stroke-width="1.1" />
+  <text x="298" y="352" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#5b21b6">节点 0 内部 All-to-All 转置（不跨机）</text>
+  <text x="298" y="368" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="400" fill="#6d28d9">[16K, N_kv=8]  →  [64K, N_kv/4=2]</text>
+
+  <!-- 节点 1 容器 -->
+  <rect x="68" y="400" width="460" height="162" rx="13" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4" />
+  <text x="86" y="423" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#1d4ed8">节点 1（高带宽 NVLink 域 · 负责后半段 64K 序列）</text>
+
+  <rect x="86" y="436" width="100" height="58" rx="9" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2" />
+  <text x="136" y="455" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#1e3a8a">GPU 4</text>
+  <text x="136" y="471" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="400" fill="#1d4ed8">64K 序列</text>
+  <text x="136" y="486" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="700" fill="#1e40af">Heads 0..1</text>
+
+  <rect x="194" y="436" width="100" height="58" rx="9" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2" />
+  <text x="244" y="455" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#1e3a8a">GPU 5</text>
+  <text x="244" y="471" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="400" fill="#1d4ed8">64K 序列</text>
+  <text x="244" y="486" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="700" fill="#1e40af">Heads 2..3</text>
+
+  <rect x="302" y="436" width="100" height="58" rx="9" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2" />
+  <text x="352" y="455" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#1e3a8a">GPU 6</text>
+  <text x="352" y="471" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="400" fill="#1d4ed8">64K 序列</text>
+  <text x="352" y="486" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="700" fill="#1e40af">Heads 4..5</text>
+
+  <rect x="410" y="436" width="100" height="58" rx="9" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2" />
+  <text x="460" y="455" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#1e3a8a">GPU 7</text>
+  <text x="460" y="471" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="400" fill="#1d4ed8">64K 序列</text>
+  <text x="460" y="486" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="700" fill="#1e40af">Heads 6..7</text>
+
+  <rect x="86" y="508" width="424" height="40" rx="8" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.1" />
+  <text x="298" y="526" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#1d4ed8">节点 1 内部 All-to-All 转置（不跨机）</text>
+  <text x="298" y="542" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="400" fill="#1e40af">[16K, N_kv=8]  →  [64K, N_kv/4=2]</text>
+
+  <!-- 右栏：阶段 2（跨节点 RDMA 执行同头子集 Ring P2P 与工程收益） -->
+  <rect x="572" y="106" width="500" height="468" rx="18" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.4" />
+  <rect x="592" y="122" width="460" height="34" rx="10" fill="#f0fdf4" />
+  <text x="822" y="144" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#0f766e">步骤 ②：跨节点 RDMA 同头子集 Ring P2P（R = 2）</text>
+
+  <!-- 4 个独立同头 Ring 子环 -->
+  <rect x="592" y="170" width="460" height="236" rx="13" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.3" />
+  <text x="612" y="193" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#0f766e">4 组独立的同头子集跨机 Ring 环（各环仅交换 2 个头的 64K KV）</text>
+
+  <!-- Row 1: GPU 0 <-> GPU 4 -->
+  <rect x="612" y="208" width="136" height="38" rx="8" fill="#ffffff" stroke="#a78bfa" stroke-width="1.2" />
+  <text x="680" y="231" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#4c1d95">GPU 0 (前64K)</text>
+  <path d="M 754 227 L 890 227" fill="none" stroke="#0d9488" stroke-width="1.9" stroke-linecap="round" marker-start="url(#arr-teal-rev)" marker-end="url(#arr-teal)" />
+  <rect x="780" y="214" width="84" height="24" rx="6" fill="#ffffff" stroke="#5eead4" stroke-width="1" />
+  <text x="822" y="230" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#0f766e">Heads 0..1</text>
+  <rect x="896" y="208" width="136" height="38" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2" />
+  <text x="964" y="231" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#1e3a8a">GPU 4 (后64K)</text>
+
+  <!-- Row 2: GPU 1 <-> GPU 5 -->
+  <rect x="612" y="256" width="136" height="38" rx="8" fill="#ffffff" stroke="#a78bfa" stroke-width="1.2" />
+  <text x="680" y="279" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#4c1d95">GPU 1 (前64K)</text>
+  <path d="M 754 275 L 890 275" fill="none" stroke="#0d9488" stroke-width="1.9" stroke-linecap="round" marker-start="url(#arr-teal-rev)" marker-end="url(#arr-teal)" />
+  <rect x="780" y="262" width="84" height="24" rx="6" fill="#ffffff" stroke="#5eead4" stroke-width="1" />
+  <text x="822" y="278" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#0f766e">Heads 2..3</text>
+  <rect x="896" y="256" width="136" height="38" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2" />
+  <text x="964" y="279" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#1e3a8a">GPU 5 (后64K)</text>
+
+  <!-- Row 3: GPU 2 <-> GPU 6 -->
+  <rect x="612" y="304" width="136" height="38" rx="8" fill="#ffffff" stroke="#a78bfa" stroke-width="1.2" />
+  <text x="680" y="327" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#4c1d95">GPU 2 (前64K)</text>
+  <path d="M 754 323 L 890 323" fill="none" stroke="#0d9488" stroke-width="1.9" stroke-linecap="round" marker-start="url(#arr-teal-rev)" marker-end="url(#arr-teal)" />
+  <rect x="780" y="310" width="84" height="24" rx="6" fill="#ffffff" stroke="#5eead4" stroke-width="1" />
+  <text x="822" y="326" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#0f766e">Heads 4..5</text>
+  <rect x="896" y="304" width="136" height="38" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2" />
+  <text x="964" y="327" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#1e3a8a">GPU 6 (后64K)</text>
+
+  <!-- Row 4: GPU 3 <-> GPU 7 -->
+  <rect x="612" y="352" width="136" height="38" rx="8" fill="#ffffff" stroke="#a78bfa" stroke-width="1.2" />
+  <text x="680" y="375" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#4c1d95">GPU 3 (前64K)</text>
+  <path d="M 754 371 L 890 371" fill="none" stroke="#0d9488" stroke-width="1.9" stroke-linecap="round" marker-start="url(#arr-teal-rev)" marker-end="url(#arr-teal)" />
+  <rect x="780" y="358" width="84" height="24" rx="6" fill="#ffffff" stroke="#5eead4" stroke-width="1" />
+  <text x="822" y="374" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#0f766e">Heads 6..7</text>
+  <rect x="896" y="352" width="136" height="38" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2" />
+  <text x="964" y="375" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#1e3a8a">GPU 7 (后64K)</text>
+
+  <!-- 右栏底部：步骤 ③ 与核心收益 -->
+  <rect x="592" y="420" width="460" height="142" rx="12" fill="#fdfaf2" stroke="#e5dec9" stroke-width="1.2" />
+  <text x="612" y="445" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#222018">注意力计算完成后再经节点内反向 All-to-All 恢复为 [16K, H]</text>
+  <text x="612" y="472" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#4a4538">1. 突破头数限制：内层 Ulysses 满足 U ≤ N<tspan dy="3" font-size="9">kv</tspan><tspan dy="-3" font-size="12">，外层 Ring R 可随节点数扩展</tspan></text>
+  <text x="612" y="497" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#4a4538">2. 匹配物理拓扑：高并发小包 All-to-All 锁在 NVLink 域内，跨机仅跑大块 P2P</text>
+  <text x="612" y="522" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#0f766e">3. 跨机通信减至 1/U：每对跨节点卡仅传 N<tspan dy="3" font-size="9">kv</tspan><tspan dy="-3" font-size="12">/U 个头的 KV 分块，更易重叠隐藏</tspan></text>
+  <text x="612" y="546" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="400" fill="#64748b">Megatron-Core 配置等价于：cp_comm_type="a2a+p2p"</text>
+</svg>
