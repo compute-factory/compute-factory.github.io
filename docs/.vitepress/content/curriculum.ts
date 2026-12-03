@@ -274,8 +274,8 @@ export const curriculum: Record<string, Chapter[]> = {
       slug: 'context-parallel',
       title: '上下文并行',
       summary: '把长序列沿长度维度切开，让单请求的激活与 KV Cache 也能跨卡摊薄。',
-      status: 'planned',
-      items: ['长上下文为什么需要 CP：激活与 KV Cache 的序列膨胀', 'Ring Attention 与 DeepSpeed-Ulysses 的两条路线', '因果掩码导致的负载不均与分块策略', 'CP 与 TP / SP 的组合方式', '长上下文 Prefill 中的 CP 应用', '两卡 CP 下的注意力正确性与通信量测量'],
+      status: 'published',
+      items: ['长上下文为什么需要 CP：激活与 KV Cache 的序列膨胀', 'Ring Attention 与 DeepSpeed-Ulysses 两条路线', '因果掩码下的负载不均与 Zig-Zag 分块', '长上下文推理中的上下文并行：PCP 与 DCP', '多维混合并行组合：CP 与 TP/SP/DP 的正交切分', '训练与推理的并行选型边界'],
     },
     {
       slug: 'expert-parallel',

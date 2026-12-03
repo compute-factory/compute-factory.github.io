@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620">
+  <defs>
+    <filter id="soft-shadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="10" flood-color="#222018" flood-opacity="0.05" />
+    </filter>
+    <marker id="arr-warm" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#8c8270" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#0d9488" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#1d4ed8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+  </defs>
+
+  <!-- 必选外圈：暖象牙黄外框光晕底板 + 18px 留白白色大圆角主卡 -->
+  <rect width="1120" height="620" fill="#fffdf7" />
+  <rect x="18" y="18" width="1084" height="584" rx="22" fill="#ffffff" stroke="#ebe3d0" stroke-width="1.5" filter="url(#soft-shadow)" />
+
+  <!-- 顶部标题区 -->
+  <text x="52" y="54" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="400" fill="#925b00" letter-spacing="0.3">SHARDING BOUNDARY · MEGATRON SP+TP VS. CONTEXT PARALLELISM (CP)</text>
+  <text x="52" y="84" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#222018">序列并行（SP + TP）与上下文并行（CP）的单层张量切分及通信边界对比</text>
+
+  <!-- 左栏：Megatron SP + TP -->
+  <rect x="48" y="106" width="496" height="468" rx="18" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.4" />
+  <rect x="68" y="122" width="456" height="34" rx="10" fill="#fff8dc" />
+  <text x="296" y="144" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#925b00">方案 A：Megatron 序列并行（SP 绑定 TP，N = 4 卡）</text>
+
+  <!-- Step A1: LayerNorm -->
+  <rect x="84" y="170" width="424" height="48" rx="12" fill="#fff8dc" stroke="#e6c665" stroke-width="1.3" />
+  <text x="102" y="191" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#5c430d">① LayerNorm / Dropout（SP 激活切分区）</text>
+  <text x="102" y="209" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="400" fill="#785816">Shape: [B, S/4, H]  · 按序列切分，单卡存 1/4 激活</text>
+
+  <!-- Arrow A1 -> A2 with AllGather badge -->
+  <path d="M 296 218 L 296 254" fill="none" stroke="#8c8270" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr-warm)" />
+  <rect x="172" y="225" width="248" height="22" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1" />
+  <text x="296" y="240" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#b91c1c">AllGather(S) 收集完整序列 [B, S, H]</text>
+
+  <!-- Step A2: QKV & Attention -->
+  <rect x="84" y="258" width="424" height="68" rx="12" fill="#f8f5ff" stroke="#c4b5fd" stroke-width="1.3" />
+  <text x="102" y="280" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#5b21b6">② QKV 投影 + Self-Attention + 输出投影（TP 区）</text>
+  <text x="102" y="299" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="400" fill="#4c1d95">Q, K, V: [B, S, H/4] · 按注意力头切分，序列长度仍为完整 S</text>
+  <text x="102" y="316" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#6d28d9">局限：并行度受限于 KV 头数 N<tspan dy="3" font-size="9">kv</tspan><tspan dy="-3" font-size="12">，单卡仍需处理全长 S 的注意力矩阵</tspan></text>
+
+  <!-- Arrow A2 -> A3 with ReduceScatter badge -->
+  <path d="M 296 326 L 296 362" fill="none" stroke="#8c8270" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr-warm)" />
+  <rect x="164" y="333" width="264" height="22" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1" />
+  <text x="296" y="348" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#b91c1c">ReduceScatter(S) 归约并重切为 [B, S/4, H]</text>
+
+  <!-- Step A3: Residual + LN2 + MLP -->
+  <rect x="84" y="366" width="424" height="54" rx="12" fill="#fff8dc" stroke="#e6c665" stroke-width="1.3" />
+  <text x="102" y="388" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#5c430d">③ 残差连接 + LayerNorm（SP）→ MLP（TP 区）</text>
+  <text x="102" y="407" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#785816">进入 MLP 前再次 AllGather(S)，出 MLP 后再次 ReduceScatter(S)</text>
+
+  <!-- Left Visual Summary Bar: 显存峰值 & 集合通信量 -->
+  <rect x="68" y="436" width="456" height="120" rx="12" fill="#fdfaf2" stroke="#e5dec9" stroke-width="1.2" />
+  <text x="86" y="458" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700" fill="#222018">SP + TP 单层资源特征（4 卡对比基准）：</text>
+  <text x="86" y="484" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700" fill="#925b00">瞬态激活峰值</text>
+  <rect x="190" y="472" width="248" height="16" rx="4" fill="#fca5a5" stroke="#dc2626" stroke-width="1" />
+  <text x="446" y="484" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#b91c1c">100% (全长 S)</text>
+  <text x="86" y="512" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700" fill="#925b00">集合通信次数</text>
+  <rect x="190" y="500" width="48" height="16" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-width="1" /><text x="214" y="512" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="700" fill="#b91c1c">AG</text>
+  <rect x="244" y="500" width="48" height="16" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-width="1" /><text x="268" y="512" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="700" fill="#b91c1c">RS</text>
+  <rect x="298" y="500" width="48" height="16" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-width="1" /><text x="322" y="512" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="700" fill="#b91c1c">AG</text>
+  <rect x="352" y="500" width="48" height="16" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-width="1" /><text x="376" y="512" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="700" fill="#b91c1c">RS</text>
+  <text x="410" y="512" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#b91c1c">4 次阻塞</text>
+  <text x="86" y="542" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#b91c1c">扩展约束：TP ≤ N<tspan dy="3" font-size="9">kv</tspan><tspan dy="-3" font-size="12">（受限于注意力头数），无法随 S 独立扩展</tspan></text>
+
+  <!-- 右栏：Context Parallelism (CP) -->
+  <rect x="576" y="106" width="496" height="468" rx="18" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.4" />
+  <rect x="596" y="122" width="456" height="34" rx="10" fill="#f0fdf4" />
+  <text x="824" y="144" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#0f766e">方案 B：上下文并行（CP 全链路切分序列，CP = 4 卡）</text>
+
+  <!-- Step B1: LayerNorm & QKV Linear -->
+  <rect x="612" y="170" width="424" height="48" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3" />
+  <text x="630" y="191" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#166534">① LayerNorm + QKV 线性投影 + RoPE（逐词元独立计算）</text>
+  <text x="630" y="209" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="400" fill="#15803d">Shape: [B, S/4, H]  · 各位置互不耦合，零跨卡通信</text>
+
+  <!-- Arrow B1 -> B2 -->
+  <path d="M 824 218 L 824 254" fill="none" stroke="#0d9488" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr-teal)" />
+  <rect x="688" y="225" width="272" height="22" rx="6" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1" />
+  <text x="824" y="240" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#0f766e">直接传入本地分片 Q<tspan dy="3" font-size="9">i</tspan><tspan dy="-3" font-size="11">, K</tspan><tspan dy="3" font-size="9">i</tspan><tspan dy="-3" font-size="11">, V</tspan><tspan dy="3" font-size="9">i</tspan><tspan dy="-3" font-size="11"> ∈ [B, S/4, H]</tspan></text>
+
+  <!-- Step B2: Distributed Self-Attention -->
+  <rect x="612" y="258" width="424" height="68" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3" />
+  <text x="630" y="280" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#1d4ed8">② 分布式自注意力（全层唯一跨卡通信点）</text>
+  <text x="630" y="299" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#1e3a8a">• 路线 1（Ring Attention）：P2P 环状传递 KV 分块 + 在线 Softmax 归约</text>
+  <text x="630" y="316" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#1e3a8a">• 路线 2（DeepSpeed-Ulysses）：All-to-All 转置为 [B, S, H/4] 算整序列注意力</text>
+
+  <!-- Arrow B2 -> B3 -->
+  <path d="M 824 326 L 824 362" fill="none" stroke="#0d9488" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr-teal)" />
+  <rect x="688" y="333" width="272" height="22" rx="6" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1" />
+  <text x="824" y="348" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#0f766e">输出 O<tspan dy="3" font-size="9">i</tspan><tspan dy="-3" font-size="11"> 保持 [B, S/4, H]，无需 ReduceScatter</tspan></text>
+
+  <!-- Step B3: Output Linear + Residual + LN2 + SwiGLU MLP -->
+  <rect x="612" y="366" width="424" height="54" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3" />
+  <text x="630" y="388" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#166534">③ 输出投影 + 残差 + LayerNorm + SwiGLU MLP（全程切分）</text>
+  <text x="630" y="407" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="400" fill="#15803d">[B, S/4, H] → [B, S/4, D_ffn] → [B, S/4, H] · 零跨卡通信</text>
+
+  <!-- Right Visual Summary Bar: 显存峰值 & 集合通信量 -->
+  <rect x="596" y="436" width="456" height="120" rx="12" fill="#f5fbf7" stroke="#ccebd7" stroke-width="1.2" />
+  <text x="614" y="458" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700" fill="#0f766e">CP 单层资源特征（4 卡对比基准）：</text>
+  <text x="614" y="484" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700" fill="#166534">全链路激活</text>
+  <rect x="718" y="472" width="62" height="16" rx="4" fill="#86efac" stroke="#16a34a" stroke-width="1" />
+  <rect x="784" y="472" width="182" height="16" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-dasharray="3 2" />
+  <text x="974" y="484" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#15803d">25% (S/4)</text>
+  <text x="614" y="512" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700" fill="#166534">跨卡通信点</text>
+  <rect x="718" y="500" width="144" height="16" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1" />
+  <text x="790" y="512" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="700" fill="#1d4ed8">仅 Attention 内部</text>
+  <text x="872" y="512" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#0f766e">MLP/LN 零通信</text>
+  <text x="614" y="542" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#0f766e">扩展能力：独立于注意力头数，可与 TP 正交叠加至百万上下文</text>
+</svg>
