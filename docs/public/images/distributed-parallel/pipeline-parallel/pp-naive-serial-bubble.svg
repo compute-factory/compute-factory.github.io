@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620">
+  <defs>
+    <filter id="soft-shadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="10" flood-color="#222018" flood-opacity="0.05" />
+    </filter>
+    <pattern id="soft-hatch-red" width="10" height="10" patternTransform="rotate(38)" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#fef2f2" />
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#fecaca" stroke-width="2.2" />
+    </pattern>
+    <marker id="arr-axis" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#57534e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arr-dep" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#0d9488" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arr-dep-b" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#d97706" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+  </defs>
+
+  <!-- 外圈暖象牙黄底板 + 18px 留白白色大圆角主卡 -->
+  <rect width="1120" height="620" fill="#fffdf7" />
+  <rect x="18" y="18" width="1084" height="584" rx="22" fill="#ffffff" stroke="#ebe3d0" stroke-width="1.5" filter="url(#soft-shadow)" />
+
+  <!-- 顶部标题与图例 -->
+  <text x="48" y="52" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="400" fill="#925b00" letter-spacing="0.3">Naive Model Parallelism · Serial Execution &amp; Pipeline Bubble Formation</text>
+  <text x="48" y="84" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#222018">朴素模型并行案例：整批串行执行导致 75% 算力处于空闲等待气泡</text>
+
+  <!-- 图例 -->
+  <rect x="748" y="48" width="324" height="34" rx="9" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.2" />
+  <rect x="760" y="57" width="18" height="16" rx="4" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.2" />
+  <text x="784" y="70" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#1e3a8a">前向 F (t<tspan dy="3" font-size="8">f</tspan><tspan dy="-3" font-size="11">)</tspan></text>
+  <rect x="850" y="55" width="28" height="16" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2" />
+  <text x="884" y="70" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#92400e">反向 B (2t<tspan dy="3" font-size="8">f</tspan><tspan dy="-3" font-size="11">)</tspan></text>
+  <rect x="960" y="57" width="22" height="16" rx="4" fill="url(#soft-hatch-red)" stroke="#fca5a5" stroke-width="1.2" />
+  <text x="988" y="70" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#991b1b">空闲等待气泡</text>
+
+  <!-- ================= 主时间线区域 ================= -->
+  <rect x="48" y="106" width="1024" height="300" rx="18" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.4" />
+  <rect x="68" y="120" width="984" height="28" rx="8" fill="#fef2f2" />
+  <text x="84" y="139" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#991b1b">纵轴：4 张 GPU 各自负责 8 层（Stage 0 ~ Stage 3）；横轴：整批不拆分直接串行运行的时间线（0 ~ 12 t_f）</text>
+
+  <!-- 纵轴标签 -->
+  <g font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" text-anchor="end">
+    <text x="190" y="186" fill="#5c430d">GPU 0 (S0·1–8层)</text>
+    <text x="190" y="238" fill="#1e3a8a">GPU 1 (S1·9–16层)</text>
+    <text x="190" y="290" fill="#14532d">GPU 2 (S2·17–24层)</text>
+    <text x="190" y="342" fill="#4c1d95">GPU 3 (S3·25–32层)</text>
+  </g>
+
+  <!-- 12 格时间线：x = 202 到 x = 1042 (总宽 840px, 每格 pitch = 70px, F 宽 = 66px, B 宽 = 136px) -->
+  <!-- GPU 0: F(0: 202..268), Idle(1..9: 272..898), B(10..11: 902..1038) -->
+  <rect x="202" y="164" width="66" height="34" rx="6" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.4" />
+  <text x="235" y="186" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#1e3a8a">F (t<tspan dy="3" font-size="9">f</tspan><tspan dy="-3" font-size="12">)</tspan></text>
+  <rect x="272" y="164" width="626" height="34" rx="6" fill="url(#soft-hatch-red)" stroke="#fca5a5" stroke-width="1.2" />
+  <text x="585" y="185" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#991b1b">空闲等待下游算完前向与反向（且必须一直保留本地激活显存）</text>
+  <rect x="902" y="164" width="136" height="34" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4" />
+  <text x="970" y="186" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#92400e">B (t<tspan dy="3" font-size="9">b</tspan><tspan dy="-3" font-size="12"> ≈ 2t</tspan><tspan dy="3" font-size="9">f</tspan><tspan dy="-3" font-size="12">)</tspan></text>
+
+  <!-- GPU 1: Idle(0: 202..268), F(1: 272..338), Idle(2..7: 342..758), B(8..9: 762..898), Idle(10..11: 902..1038) -->
+  <rect x="202" y="216" width="66" height="34" rx="6" fill="url(#soft-hatch-red)" stroke="#fca5a5" stroke-width="1.2" />
+  <rect x="272" y="216" width="66" height="34" rx="6" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.4" />
+  <text x="305" y="238" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#1e3a8a">F</text>
+  <rect x="342" y="216" width="416" height="34" rx="6" fill="url(#soft-hatch-red)" stroke="#fca5a5" stroke-width="1.2" />
+  <text x="550" y="237" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#991b1b">等待下游完成前向与反向</text>
+  <rect x="762" y="216" width="136" height="34" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4" />
+  <text x="830" y="238" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#92400e">B (2t<tspan dy="3" font-size="9">f</tspan><tspan dy="-3" font-size="12">)</tspan></text>
+  <rect x="902" y="216" width="136" height="34" rx="6" fill="url(#soft-hatch-red)" stroke="#fca5a5" stroke-width="1.2" />
+
+  <!-- GPU 2: Idle(0..1: 202..338), F(2: 342..408), Idle(3..5: 412..618), B(6..7: 622..758), Idle(8..11: 762..1038) -->
+  <rect x="202" y="268" width="136" height="34" rx="6" fill="url(#soft-hatch-red)" stroke="#fca5a5" stroke-width="1.2" />
+  <rect x="342" y="268" width="66" height="34" rx="6" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.4" />
+  <text x="375" y="290" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#1e3a8a">F</text>
+  <rect x="412" y="268" width="206" height="34" rx="6" fill="url(#soft-hatch-red)" stroke="#fca5a5" stroke-width="1.2" />
+  <text x="515" y="289" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#991b1b">等待 S3</text>
+  <rect x="622" y="268" width="136" height="34" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4" />
+  <text x="690" y="290" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#92400e">B (2t<tspan dy="3" font-size="9">f</tspan><tspan dy="-3" font-size="12">)</tspan></text>
+  <rect x="762" y="268" width="276" height="34" rx="6" fill="url(#soft-hatch-red)" stroke="#fca5a5" stroke-width="1.2" />
+  <text x="900" y="289" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#991b1b">等待上游反向并同步更新</text>
+
+  <!-- GPU 3: Idle(0..2: 202..408), F(3: 412..478), B(4..5: 482..618), Idle(6..11: 622..1038) -->
+  <rect x="202" y="320" width="206" height="34" rx="6" fill="url(#soft-hatch-red)" stroke="#fca5a5" stroke-width="1.2" />
+  <text x="305" y="341" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#991b1b">等待上游输出激活</text>
+  <rect x="412" y="320" width="66" height="34" rx="6" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.4" />
+  <text x="445" y="342" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#1e3a8a">F</text>
+  <rect x="482" y="320" width="136" height="34" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4" />
+  <text x="550" y="342" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#92400e">B (2t<tspan dy="3" font-size="9">f</tspan><tspan dy="-3" font-size="12">)</tspan></text>
+  <rect x="622" y="320" width="416" height="34" rx="6" fill="url(#soft-hatch-red)" stroke="#fca5a5" stroke-width="1.2" />
+  <text x="830" y="341" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#991b1b">等待上游完成反向后统一更新权重</text>
+
+  <!-- 传递依赖小箭头（F0->F1->F2->F3, B3->B2->B1->B0） -->
+  <path d="M 268 198 L 272 216" fill="none" stroke="#0d9488" stroke-width="1.8" marker-end="url(#arr-dep)" />
+  <path d="M 338 250 L 342 268" fill="none" stroke="#0d9488" stroke-width="1.8" marker-end="url(#arr-dep)" />
+  <path d="M 408 302 L 412 320" fill="none" stroke="#0d9488" stroke-width="1.8" marker-end="url(#arr-dep)" />
+  <path d="M 618 320 L 622 302" fill="none" stroke="#d97706" stroke-width="1.8" marker-end="url(#arr-dep-b)" />
+  <path d="M 758 268 L 762 250" fill="none" stroke="#d97706" stroke-width="1.8" marker-end="url(#arr-dep-b)" />
+  <path d="M 898 216 L 902 198" fill="none" stroke="#d97706" stroke-width="1.8" marker-end="url(#arr-dep-b)" />
+
+  <!-- 显式时间横轴 -->
+  <line x1="202" y1="374" x2="1042" y2="374" stroke="#57534e" stroke-width="1.5" marker-end="url(#arr-axis)" />
+  <text x="190" y="378" text-anchor="end" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#57534e">时间轴 t →</text>
+  <g font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="400" fill="#57534e" text-anchor="middle">
+    <text x="202" y="392">0</text>
+    <text x="412" y="392">3t<tspan dy="2" font-size="8">f</tspan></text>
+    <text x="622" y="392">6t<tspan dy="2" font-size="8">f</tspan></text>
+    <text x="832" y="392">9t<tspan dy="2" font-size="8">f</tspan></text>
+    <text x="1038" y="392">12t<tspan dy="2" font-size="8">f</tspan></text>
+  </g>
+
+  <!-- ================= 底部三张定量诊断卡片 ================= -->
+  <rect x="48" y="424" width="328" height="154" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3" />
+  <rect x="66" y="440" width="292" height="28" rx="8" fill="#dbeafe" />
+  <text x="212" y="459" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#1e3a8a">前向传播期：1 张算、3 张等</text>
+  <text x="68" y="492" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#1e3a8a">下游必须拿到上游输出的边界激活才能</text>
+  <text x="68" y="514" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#1e3a8a">启动前向。在 0 ~ 4 t_f 之间，任何时刻</text>
+  <text x="68" y="536" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#1e40af">仅有 1 张卡处于活跃前向计算状态。</text>
+
+  <rect x="396" y="424" width="328" height="154" rx="16" fill="#fff8dc" stroke="#e6c665" stroke-width="1.3" />
+  <rect x="414" y="440" width="292" height="28" rx="8" fill="#fef08a" />
+  <text x="560" y="459" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#713f12">反向传播期：回传等待 + 显存滞留</text>
+  <text x="416" y="492" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#5c430d">末卡计算完梯度后逆序回传，上游卡在</text>
+  <text x="416" y="514" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#5c430d">收到 dA 前不仅算力完全闲置，而且前向</text>
+  <text x="416" y="536" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#78350f">保存的中间激活值也无法提前释放。</text>
+
+  <rect x="744" y="424" width="328" height="154" rx="16" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.3" />
+  <rect x="762" y="440" width="292" height="28" rx="8" fill="#fee2e2" />
+  <text x="908" y="459" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#991b1b">算力账本：气泡占比 = 75%</text>
+  <text x="764" y="492" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#7f1d1d">每张 GPU 计算耗时：t<tspan dy="3" font-size="9">f</tspan><tspan dy="-3" font-size="12"> + t</tspan><tspan dy="3" font-size="9">b</tspan><tspan dy="-3" font-size="12"> = 3t</tspan><tspan dy="3" font-size="9">f</tspan></text>
+  <text x="764" y="516" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#7f1d1d">每张 GPU 空闲气泡：(p - 1)(t<tspan dy="3" font-size="9">f</tspan><tspan dy="-3" font-size="12"> + t</tspan><tspan dy="3" font-size="9">b</tspan><tspan dy="-3" font-size="12">) = 9t</tspan><tspan dy="3" font-size="9">f</tspan></text>
+  <text x="764" y="542" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#991b1b">空闲占比 = (p - 1) / p = 3 / 4 = 75%</text>
+</svg>

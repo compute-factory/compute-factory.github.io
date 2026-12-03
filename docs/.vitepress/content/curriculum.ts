@@ -266,9 +266,9 @@ export const curriculum: Record<string, Chapter[]> = {
     {
       slug: 'pipeline-parallel',
       title: '流水线并行',
-      summary: '按层深切分模型，重点解决气泡与阶段负载不均。',
-      status: 'planned',
-      items: ['层间切分与流水线气泡（Bubble）的产生', 'GPipe、1F1B 与交错调度（Interleaved 1F1B）', '阶段均衡与层数分配', '气泡比例与跨节点通信开销的理论估算', '不同微批次数下的气泡与卡利用率测量'],
+      summary: '从层间切分与点对点激活通信出发，拆解 GPipe、1F1B、交错式 1F1B、Zero Bubble 与 DualPipe 的气泡及显存权衡，并掌握阶段负载均衡与选型边界。',
+      status: 'published',
+      items: ['层间切分与流水线气泡的成因', 'GPipe 与 1F1B 调度', '交错式 1F1B、Zero Bubble 与 DualPipe', '阶段负载均衡与工程边界'],
     },
     {
       slug: 'context-parallel',

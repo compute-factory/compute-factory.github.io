@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620">
+  <defs>
+    <filter id="soft-shadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="10" flood-color="#222018" flood-opacity="0.05" />
+    </filter>
+    <marker id="arr-teal" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#0d9488" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#d97706" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+  </defs>
+
+  <!-- 外圈暖象牙黄底板 + 18px 留白白色大圆角主卡 -->
+  <rect width="1120" height="620" fill="#fffdf7" />
+  <rect x="18" y="18" width="1084" height="584" rx="22" fill="#ffffff" stroke="#ebe3d0" stroke-width="1.5" filter="url(#soft-shadow)" />
+
+  <!-- 顶部 Kicker 与主标题 -->
+  <text x="48" y="54" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="400" fill="#925b00" letter-spacing="0.3">Pipeline Parallelism · Layer-Wise Partitioning &amp; P2P Boundary Handoff</text>
+  <text x="48" y="86" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#222018">流水线并行原理：按模型深度纵向切分阶段与相邻卡点对点（P2P）通信</text>
+
+  <!-- ================= 主架构区：4 个阶段与 3 组 P2P 边界 ================= -->
+  <rect x="48" y="108" width="1024" height="304" rx="18" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.4" />
+  <rect x="68" y="124" width="984" height="30" rx="8" fill="#f0fdfa" />
+  <text x="84" y="144" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#0f766e">32 层稠密 Transformer 纵向切分到 p = 4 张 GPU：每张卡独占连续 8 层权重，仅在相邻阶段交界处收发隐藏状态</text>
+
+  <!-- Stage 0 -->
+  <rect x="68" y="170" width="204" height="222" rx="14" fill="#fff8dc" stroke="#e6c665" stroke-width="1.4" />
+  <rect x="82" y="184" width="176" height="28" rx="7" fill="#fef08a" />
+  <text x="170" y="203" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="700" fill="#713f12">Stage 0 (GPU 0)</text>
+  <text x="170" y="232" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#5c430d">词嵌入层 + 第 1–8 层</text>
+  <rect x="84" y="248" width="172" height="36" rx="7" fill="#ffffff" stroke="#e6c665" stroke-width="1" />
+  <text x="170" y="270" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="400" fill="#5c430d">Token Embedding [V, h]</text>
+  <rect x="84" y="294" width="172" height="36" rx="7" fill="#ffffff" stroke="#e6c665" stroke-width="1" />
+  <text x="170" y="316" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="400" fill="#5c430d">Transformer Blocks 1..8</text>
+  <text x="170" y="356" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#78350f">接收输入词元编号 [b, s]</text>
+  <text x="170" y="376" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#92400e">暂存本阶段激活供反向求导</text>
+
+  <!-- P2P 0 <-> 1 -->
+  <rect x="278" y="206" width="50" height="24" rx="6" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1" />
+  <text x="303" y="222" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="700" fill="#0f766e">32 MiB</text>
+  <path d="M 272 252 L 328 252" fill="none" stroke="#0d9488" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr-teal)" />
+  <text x="303" y="272" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#0f766e">前向 A<tspan dy="3" font-size="9">0</tspan></text>
+  <path d="M 332 314 L 276 314" fill="none" stroke="#d97706" stroke-width="2.2" stroke-dasharray="4 3" stroke-linecap="round" marker-end="url(#arr-amber)" />
+  <text x="303" y="336" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#b45309">反向 dA<tspan dy="3" font-size="9">0</tspan></text>
+
+  <!-- Stage 1 -->
+  <rect x="334" y="170" width="204" height="222" rx="14" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4" />
+  <rect x="348" y="184" width="176" height="28" rx="7" fill="#dbeafe" />
+  <text x="436" y="203" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="700" fill="#1e3a8a">Stage 1 (GPU 1)</text>
+  <text x="436" y="232" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#1e3a8a">中间阶段：第 9–16 层</text>
+  <rect x="350" y="248" width="172" height="82" rx="7" fill="#ffffff" stroke="#93c5fd" stroke-width="1" />
+  <text x="436" y="282" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="400" fill="#1e3a8a">Transformer Blocks 9..16</text>
+  <text x="436" y="306" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#1d4ed8">仅含 8 层注意力与前馈网络</text>
+  <text x="436" y="356" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#1e40af">接收 A<tspan dy="3" font-size="9">0</tspan><tspan dy="-3" font-size="11"> [b, s, h] 并输出 A</tspan><tspan dy="3" font-size="9">1</tspan></text>
+  <text x="436" y="376" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#1d4ed8">暂存本阶段激活供反向求导</text>
+
+  <!-- P2P 1 <-> 2 -->
+  <rect x="544" y="206" width="50" height="24" rx="6" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1" />
+  <text x="569" y="222" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="700" fill="#0f766e">32 MiB</text>
+  <path d="M 538 252 L 594 252" fill="none" stroke="#0d9488" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr-teal)" />
+  <text x="569" y="272" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#0f766e">前向 A<tspan dy="3" font-size="9">1</tspan></text>
+  <path d="M 598 314 L 542 314" fill="none" stroke="#d97706" stroke-width="2.2" stroke-dasharray="4 3" stroke-linecap="round" marker-end="url(#arr-amber)" />
+  <text x="569" y="336" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#b45309">反向 dA<tspan dy="3" font-size="9">1</tspan></text>
+
+  <!-- Stage 2 -->
+  <rect x="600" y="170" width="204" height="222" rx="14" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4" />
+  <rect x="614" y="184" width="176" height="28" rx="7" fill="#dcfce7" />
+  <text x="702" y="203" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="700" fill="#14532d">Stage 2 (GPU 2)</text>
+  <text x="702" y="232" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#14532d">中间阶段：第 17–24 层</text>
+  <rect x="616" y="248" width="172" height="82" rx="7" fill="#ffffff" stroke="#86efac" stroke-width="1" />
+  <text x="702" y="282" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="400" fill="#14532d">Transformer Blocks 17..24</text>
+  <text x="702" y="306" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#15803d">仅含 8 层注意力与前馈网络</text>
+  <text x="702" y="356" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#166534">接收 A<tspan dy="3" font-size="9">1</tspan><tspan dy="-3" font-size="11"> [b, s, h] 并输出 A</tspan><tspan dy="3" font-size="9">2</tspan></text>
+  <text x="702" y="376" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#15803d">暂存本阶段激活供反向求导</text>
+
+  <!-- P2P 2 <-> 3 -->
+  <rect x="810" y="206" width="50" height="24" rx="6" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1" />
+  <text x="835" y="222" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="700" fill="#0f766e">32 MiB</text>
+  <path d="M 804 252 L 860 252" fill="none" stroke="#0d9488" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr-teal)" />
+  <text x="835" y="272" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#0f766e">前向 A<tspan dy="3" font-size="9">2</tspan></text>
+  <path d="M 864 314 L 808 314" fill="none" stroke="#d97706" stroke-width="2.2" stroke-dasharray="4 3" stroke-linecap="round" marker-end="url(#arr-amber)" />
+  <text x="835" y="336" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#b45309">反向 dA<tspan dy="3" font-size="9">2</tspan></text>
+
+  <!-- Stage 3 -->
+  <rect x="866" y="170" width="186" height="222" rx="14" fill="#f8f5ff" stroke="#c4b5fd" stroke-width="1.4" />
+  <rect x="880" y="184" width="158" height="28" rx="7" fill="#ede9fe" />
+  <text x="959" y="203" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="700" fill="#4c1d95">Stage 3 (GPU 3)</text>
+  <text x="959" y="232" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#4c1d95">第 25–32 层 + 输出头</text>
+  <rect x="880" y="248" width="158" height="36" rx="7" fill="#ffffff" stroke="#c4b5fd" stroke-width="1" />
+  <text x="959" y="270" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="400" fill="#4c1d95">Blocks 25..32 + Norm</text>
+  <rect x="880" y="294" width="158" height="36" rx="7" fill="#ffffff" stroke="#c4b5fd" stroke-width="1" />
+  <text x="959" y="316" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="400" fill="#4c1d95">LM Head + CrossEntropy</text>
+  <text x="959" y="356" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#5b21b6">计算训练误差并启动反向</text>
+  <text x="959" y="376" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#6d28d9">先传回梯度 dA<tspan dy="3" font-size="9">2</tspan></text>
+
+  <!-- ================= 底部三张核心机制说明卡片 ================= -->
+  <rect x="48" y="428" width="328" height="150" rx="16" fill="#fff8dc" stroke="#e6c665" stroke-width="1.3" />
+  <rect x="66" y="444" width="292" height="28" rx="8" fill="#fef08a" />
+  <text x="212" y="463" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#713f12">1. 权重与状态按层分摊（1 / p）</text>
+  <text x="68" y="496" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#5c430d">每张 GPU 只存放所分配 8 层的权重、</text>
+  <text x="68" y="518" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#5c430d">梯度与优化器状态，单卡静态显存随阶段</text>
+  <text x="68" y="540" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#78350f">数 p 线性降低，突破单卡容量上限。</text>
+
+  <rect x="396" y="428" width="328" height="150" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3" />
+  <rect x="414" y="444" width="292" height="28" rx="8" fill="#dbeafe" />
+  <text x="560" y="463" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#1e3a8a">2. 通信收敛为边界 P2P 张量收发</text>
+  <text x="416" y="496" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#1e3a8a">层内不拆矩阵、无需高频全员同步；仅在</text>
+  <text x="416" y="518" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#1e3a8a">3 个边界通过 send/recv 传输 32 MiB 的</text>
+  <text x="416" y="540" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#1e40af">隐藏状态 [b, s, h]，对跨机带宽要求低。</text>
+
+  <rect x="744" y="428" width="328" height="150" rx="16" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3" />
+  <rect x="762" y="444" width="292" height="28" rx="8" fill="#dcfce7" />
+  <text x="908" y="463" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#14532d">3. 触发并发的关键：拆分小批次接力</text>
+  <text x="764" y="496" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#166534">若只切层而把整批数据顺次走完，其余卡</text>
+  <text x="764" y="518" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#166534">会全程空等；只有将批次拆成小份接力</text>
+  <text x="764" y="540" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#14532d">注入，才能让 4 张 GPU 真正并发运转。</text>
+</svg>
