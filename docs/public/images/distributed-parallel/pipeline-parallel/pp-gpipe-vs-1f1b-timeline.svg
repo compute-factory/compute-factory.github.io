@@ -1,0 +1,280 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620">
+  <defs>
+    <filter id="soft-shadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="10" flood-color="#222018" flood-opacity="0.05" />
+    </filter>
+    <pattern id="soft-hatch-red" width="10" height="10" patternTransform="rotate(38)" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#fef2f2" />
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#fecaca" stroke-width="2.2" />
+    </pattern>
+    <marker id="arr-axis" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#57534e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+  </defs>
+
+  <!-- 外圈暖象牙黄底板 + 18px 留白白色大圆角主卡 -->
+  <rect width="1120" height="620" fill="#fffdf7" />
+  <rect x="18" y="18" width="1084" height="584" rx="22" fill="#ffffff" stroke="#ebe3d0" stroke-width="1.5" filter="url(#soft-shadow)" />
+
+  <!-- 顶部标题与图例 -->
+  <text x="48" y="50" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="400" fill="#925b00" letter-spacing="0.3">Pipeline Schedules · GPipe (AFAB) vs. 1F1B (4 GPUs × 8 Micro-batches)</text>
+  <text x="48" y="80" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" fill="#222018">GPipe 与 1F1B 调度时间线对比（纵轴：4 张 GPU 各自层段；横轴：时间推进）</text>
+
+  <!-- 右上角图例（t_b = 2 t_f） -->
+  <rect x="748" y="46" width="324" height="34" rx="9" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.2" />
+  <rect x="760" y="55" width="18" height="16" rx="4" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.2" />
+  <text x="784" y="68" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#1e3a8a">前向 F<tspan dy="3" font-size="8">k</tspan><tspan dy="-3" font-size="11"> (t</tspan><tspan dy="3" font-size="8">f</tspan><tspan dy="-3" font-size="11">)</tspan></text>
+  <rect x="850" y="55" width="28" height="16" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2" />
+  <text x="884" y="68" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#92400e">反向 B<tspan dy="3" font-size="8">k</tspan><tspan dy="-3" font-size="11"> (2t</tspan><tspan dy="3" font-size="8">f</tspan><tspan dy="-3" font-size="11">)</tspan></text>
+  <rect x="960" y="55" width="22" height="16" rx="4" fill="url(#soft-hatch-red)" stroke="#fca5a5" stroke-width="1.2" />
+  <text x="988" y="68" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#991b1b">空闲等待气泡</text>
+
+  <!-- 坐标系说明：33 个时间单位从 x = 186 到 x = 912；1 unit pitch = 22px (22 * 33 = 726px) -->
+  <!-- 单格 F 宽 = 20px (x + 22*t), 双格 B 宽 = 42px (x + 22*t), Bubble k 格宽 = 22*k - 2 -->
+
+  <!-- ================= 上半框：GPipe (AFAB) ================= -->
+  <rect x="48" y="96" width="1024" height="222" rx="18" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.4" />
+  <rect x="64" y="108" width="992" height="26" rx="8" fill="#fff8dc" />
+  <text x="80" y="126" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#713f12">方案 A：GPipe（全前向全反向 AFAB）—— 4 张 GPU 必须做完全部 8 个微批次前向后才启动反向，在途激活显存随 m 膨胀</text>
+
+  <!-- Y 轴标签（明确标注 GPU + 层段 + Stage） -->
+  <g font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" text-anchor="end">
+    <text x="178" y="159" fill="#5c430d">GPU 0 (S0·1–8层)</text>
+    <text x="178" y="191" fill="#1e3a8a">GPU 1 (S1·9–16层)</text>
+    <text x="178" y="223" fill="#14532d">GPU 2 (S2·17–24层)</text>
+    <text x="178" y="255" fill="#4c1d95">GPU 3 (S3·25–32层)</text>
+  </g>
+
+  <g font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="700" text-anchor="middle">
+    <!-- GPipe GPU 0: F1..F8 at t=0..7 (186 + 22*t), Bubble t=8..16 (9u -> 196px at x=362), B1..B8 at t=17..32 (x=560..910) -->
+    <rect x="186" y="143" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="196" y="159" fill="#1e3a8a">F1</text>
+    <rect x="208" y="143" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="218" y="159" fill="#1e3a8a">F2</text>
+    <rect x="230" y="143" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="240" y="159" fill="#1e3a8a">F3</text>
+    <rect x="252" y="143" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="262" y="159" fill="#1e3a8a">F4</text>
+    <rect x="274" y="143" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="284" y="159" fill="#1e3a8a">F5</text>
+    <rect x="296" y="143" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="306" y="159" fill="#1e3a8a">F6</text>
+    <rect x="318" y="143" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="328" y="159" fill="#1e3a8a">F7</text>
+    <rect x="340" y="143" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="350" y="159" fill="#1e3a8a">F8</text>
+    <rect x="362" y="143" width="196" height="24" rx="4" fill="url(#soft-hatch-red)" stroke="#fca5a5" />
+    <text x="460" y="159" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="10" font-weight="400" fill="#991b1b">等待下游传回梯度 (9 t_f)</text>
+    <rect x="560" y="143" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="581" y="159" fill="#92400e">B1</text>
+    <rect x="604" y="143" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="625" y="159" fill="#92400e">B2</text>
+    <rect x="648" y="143" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="669" y="159" fill="#92400e">B3</text>
+    <rect x="692" y="143" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="713" y="159" fill="#92400e">B4</text>
+    <rect x="736" y="143" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="757" y="159" fill="#92400e">B5</text>
+    <rect x="780" y="143" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="801" y="159" fill="#92400e">B6</text>
+    <rect x="824" y="143" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="845" y="159" fill="#92400e">B7</text>
+    <rect x="868" y="143" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="889" y="159" fill="#92400e">B8</text>
+
+    <!-- GPipe GPU 1: Bub(0: 1u=20px), F1..F8(1..8: x=208..382), Bub(9..14: 6u=130px at x=384), B1..B8(15..30: x=516..866), Bub(31..32: 2u=42px at x=868) -->
+    <rect x="186" y="175" width="20" height="24" rx="4" fill="url(#soft-hatch-red)" stroke="#fca5a5" />
+    <rect x="208" y="175" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="218" y="191" fill="#1e3a8a">F1</text>
+    <rect x="230" y="175" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="240" y="191" fill="#1e3a8a">F2</text>
+    <rect x="252" y="175" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="262" y="191" fill="#1e3a8a">F3</text>
+    <rect x="274" y="175" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="284" y="191" fill="#1e3a8a">F4</text>
+    <rect x="296" y="175" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="306" y="191" fill="#1e3a8a">F5</text>
+    <rect x="318" y="175" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="328" y="191" fill="#1e3a8a">F6</text>
+    <rect x="340" y="175" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="350" y="191" fill="#1e3a8a">F7</text>
+    <rect x="362" y="175" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="372" y="191" fill="#1e3a8a">F8</text>
+    <rect x="384" y="175" width="130" height="24" rx="4" fill="url(#soft-hatch-red)" stroke="#fca5a5" />
+    <rect x="516" y="175" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="537" y="191" fill="#92400e">B1</text>
+    <rect x="560" y="175" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="581" y="191" fill="#92400e">B2</text>
+    <rect x="604" y="175" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="625" y="191" fill="#92400e">B3</text>
+    <rect x="648" y="175" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="669" y="191" fill="#92400e">B4</text>
+    <rect x="692" y="175" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="713" y="191" fill="#92400e">B5</text>
+    <rect x="736" y="175" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="757" y="191" fill="#92400e">B6</text>
+    <rect x="780" y="175" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="801" y="191" fill="#92400e">B7</text>
+    <rect x="824" y="175" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="845" y="191" fill="#92400e">B8</text>
+    <rect x="868" y="175" width="42" height="24" rx="4" fill="url(#soft-hatch-red)" stroke="#fca5a5" />
+
+    <!-- GPipe GPU 2: Bub(0..1: 2u=42px), F1..F8(2..9: x=230..404), Bub(10..12: 3u=64px at x=406), B1..B8(13..28: x=472..822), Bub(29..32: 4u=86px at x=824) -->
+    <rect x="186" y="207" width="42" height="24" rx="4" fill="url(#soft-hatch-red)" stroke="#fca5a5" />
+    <rect x="230" y="207" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="240" y="223" fill="#1e3a8a">F1</text>
+    <rect x="252" y="207" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="262" y="223" fill="#1e3a8a">F2</text>
+    <rect x="274" y="207" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="284" y="223" fill="#1e3a8a">F3</text>
+    <rect x="296" y="207" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="306" y="223" fill="#1e3a8a">F4</text>
+    <rect x="318" y="207" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="328" y="223" fill="#1e3a8a">F5</text>
+    <rect x="340" y="207" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="350" y="223" fill="#1e3a8a">F6</text>
+    <rect x="362" y="207" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="372" y="223" fill="#1e3a8a">F7</text>
+    <rect x="384" y="207" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="394" y="223" fill="#1e3a8a">F8</text>
+    <rect x="406" y="207" width="64" height="24" rx="4" fill="url(#soft-hatch-red)" stroke="#fca5a5" />
+    <rect x="472" y="207" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="493" y="223" fill="#92400e">B1</text>
+    <rect x="516" y="207" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="537" y="223" fill="#92400e">B2</text>
+    <rect x="560" y="207" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="581" y="223" fill="#92400e">B3</text>
+    <rect x="604" y="207" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="625" y="223" fill="#92400e">B4</text>
+    <rect x="648" y="207" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="669" y="223" fill="#92400e">B5</text>
+    <rect x="692" y="207" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="713" y="223" fill="#92400e">B6</text>
+    <rect x="736" y="207" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="757" y="223" fill="#92400e">B7</text>
+    <rect x="780" y="207" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="801" y="223" fill="#92400e">B8</text>
+    <rect x="824" y="207" width="86" height="24" rx="4" fill="url(#soft-hatch-red)" stroke="#fca5a5" />
+
+    <!-- GPipe GPU 3: Bub(0..2: 3u=64px), F1..F8(3..10: x=252..426), B1..B8(11..26: x=428..778), Bub(27..32: 6u=130px at x=780) -->
+    <rect x="186" y="239" width="64" height="24" rx="4" fill="url(#soft-hatch-red)" stroke="#fca5a5" />
+    <rect x="252" y="239" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="262" y="255" fill="#1e3a8a">F1</text>
+    <rect x="274" y="239" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="284" y="255" fill="#1e3a8a">F2</text>
+    <rect x="296" y="239" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="306" y="255" fill="#1e3a8a">F3</text>
+    <rect x="318" y="239" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="328" y="255" fill="#1e3a8a">F4</text>
+    <rect x="340" y="239" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="350" y="255" fill="#1e3a8a">F5</text>
+    <rect x="362" y="239" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="372" y="255" fill="#1e3a8a">F6</text>
+    <rect x="384" y="239" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="394" y="255" fill="#1e3a8a">F7</text>
+    <rect x="406" y="239" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="416" y="255" fill="#1e3a8a">F8</text>
+    <rect x="428" y="239" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="449" y="255" fill="#92400e">B1</text>
+    <rect x="472" y="239" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="493" y="255" fill="#92400e">B2</text>
+    <rect x="516" y="239" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="537" y="255" fill="#92400e">B3</text>
+    <rect x="560" y="239" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="581" y="255" fill="#92400e">B4</text>
+    <rect x="604" y="239" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="625" y="255" fill="#92400e">B5</text>
+    <rect x="648" y="239" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="669" y="255" fill="#92400e">B6</text>
+    <rect x="692" y="239" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="713" y="255" fill="#92400e">B7</text>
+    <rect x="736" y="239" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="757" y="255" fill="#92400e">B8</text>
+    <rect x="780" y="239" width="130" height="24" rx="4" fill="url(#soft-hatch-red)" stroke="#fca5a5" />
+  </g>
+
+  <!-- GPipe 右侧峰值激活显存指示栏 -->
+  <rect x="924" y="142" width="132" height="122" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2" />
+  <text x="990" y="160" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#991b1b">单卡峰值驻留激活</text>
+  <text x="990" y="181" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#991b1b">GPU 0: 8 份 (m=8)</text>
+  <text x="990" y="199" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#991b1b">GPU 1: 8 份 (m=8)</text>
+  <text x="990" y="217" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#991b1b">GPU 2: 8 份 (m=8)</text>
+  <text x="990" y="235" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#991b1b">GPU 3: 8 份 (m=8)</text>
+  <text x="990" y="254" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="10" font-weight="400" fill="#7f1d1d">4 卡合计 32 份</text>
+
+  <!-- GPipe 底部说明 -->
+  <text x="548" y="294" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#713f12">GPipe 气泡占比：9 / 33 = 27.3% | 致命缺陷：全部 8 个微批次前向结果必须一直攒在显存里，直到各自反向开始才释放</text>
+
+  <!-- ================= 下半框：1F1B (One-Forward-One-Backward) ================= -->
+  <rect x="48" y="330" width="1024" height="256" rx="18" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.4" />
+  <rect x="64" y="342" width="992" height="26" rx="8" fill="#f0fdfa" />
+  <text x="80" y="360" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#0f766e">方案 B：1F1B（一前向一反向调度）—— 下游算完反向立刻释放旧微批次激活，各卡峰值驻留份数锁死为 p - i（与 m 无关）</text>
+
+  <!-- Y 轴标签 -->
+  <g font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" text-anchor="end">
+    <text x="178" y="393" fill="#5c430d">GPU 0 (S0·1–8层)</text>
+    <text x="178" y="425" fill="#1e3a8a">GPU 1 (S1·9–16层)</text>
+    <text x="178" y="457" fill="#14532d">GPU 2 (S2·17–24层)</text>
+    <text x="178" y="489" fill="#4c1d95">GPU 3 (S3·25–32层)</text>
+  </g>
+
+  <g font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="700" text-anchor="middle">
+    <!-- 1F1B GPU 0: F1..F4(0..3), Bub(4..9: 6u=130px at x=274), B1(10..11:406), F5(12:450), B2(13..14:472), F6(15:516), B3(16..17:538), F7(18:582), B4(19..20:604), F8(21:648), B5(22..23:670), Bub(24:714), B6(25..26:736), Bub(27:780), B7(28..29:802), Bub(30:846), B8(31..32:868) -->
+    <rect x="186" y="377" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="196" y="393" fill="#1e3a8a">F1</text>
+    <rect x="208" y="377" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="218" y="393" fill="#1e3a8a">F2</text>
+    <rect x="230" y="377" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="240" y="393" fill="#1e3a8a">F3</text>
+    <rect x="252" y="377" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="262" y="393" fill="#1e3a8a">F4</text>
+    <rect x="274" y="377" width="130" height="24" rx="4" fill="url(#soft-hatch-red)" stroke="#fca5a5" />
+    <rect x="406" y="377" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="427" y="393" fill="#92400e">B1</text>
+    <rect x="450" y="377" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="460" y="393" fill="#1e3a8a">F5</text>
+    <rect x="472" y="377" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="493" y="393" fill="#92400e">B2</text>
+    <rect x="516" y="377" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="526" y="393" fill="#1e3a8a">F6</text>
+    <rect x="538" y="377" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="559" y="393" fill="#92400e">B3</text>
+    <rect x="582" y="377" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="592" y="393" fill="#1e3a8a">F7</text>
+    <rect x="604" y="377" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="625" y="393" fill="#92400e">B4</text>
+    <rect x="648" y="377" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="658" y="393" fill="#1e3a8a">F8</text>
+    <rect x="670" y="377" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="691" y="393" fill="#92400e">B5</text>
+    <rect x="714" y="377" width="20" height="24" rx="4" fill="url(#soft-hatch-red)" stroke="#fca5a5" />
+    <rect x="736" y="377" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="757" y="393" fill="#92400e">B6</text>
+    <rect x="780" y="377" width="20" height="24" rx="4" fill="url(#soft-hatch-red)" stroke="#fca5a5" />
+    <rect x="802" y="377" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="823" y="393" fill="#92400e">B7</text>
+    <rect x="846" y="377" width="20" height="24" rx="4" fill="url(#soft-hatch-red)" stroke="#fca5a5" />
+    <rect x="868" y="377" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="889" y="393" fill="#92400e">B8</text>
+
+    <!-- 1F1B GPU 1: Bub(0), F1..F3(1..3), Bub(4..7: 4u=86px at x=274), B1(8..9:362), F4(10:406), B2(11..12:428), F5(13:472), B3(14..15:494), F6(16:538), B4(17..18:560), F7(19:604), B5(20..21:626), F8(22:670), B6(23..24:692), Bub(25:736), B7(26..27:758), Bub(28:802), B8(29..30:824), Bub(31..32:868) -->
+    <rect x="186" y="409" width="20" height="24" rx="4" fill="url(#soft-hatch-red)" stroke="#fca5a5" />
+    <rect x="208" y="409" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="218" y="425" fill="#1e3a8a">F1</text>
+    <rect x="230" y="409" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="240" y="425" fill="#1e3a8a">F2</text>
+    <rect x="252" y="409" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="262" y="425" fill="#1e3a8a">F3</text>
+    <rect x="274" y="409" width="86" height="24" rx="4" fill="url(#soft-hatch-red)" stroke="#fca5a5" />
+    <rect x="362" y="409" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="383" y="425" fill="#92400e">B1</text>
+    <rect x="406" y="409" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="416" y="425" fill="#1e3a8a">F4</text>
+    <rect x="428" y="409" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="449" y="425" fill="#92400e">B2</text>
+    <rect x="472" y="409" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="482" y="425" fill="#1e3a8a">F5</text>
+    <rect x="494" y="409" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="515" y="425" fill="#92400e">B3</text>
+    <rect x="538" y="409" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="548" y="425" fill="#1e3a8a">F6</text>
+    <rect x="560" y="409" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="581" y="425" fill="#92400e">B4</text>
+    <rect x="604" y="409" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="614" y="425" fill="#1e3a8a">F7</text>
+    <rect x="626" y="409" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="647" y="425" fill="#92400e">B5</text>
+    <rect x="670" y="409" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="680" y="425" fill="#1e3a8a">F8</text>
+    <rect x="692" y="409" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="713" y="425" fill="#92400e">B6</text>
+    <rect x="736" y="409" width="20" height="24" rx="4" fill="url(#soft-hatch-red)" stroke="#fca5a5" />
+    <rect x="758" y="409" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="779" y="425" fill="#92400e">B7</text>
+    <rect x="802" y="409" width="20" height="24" rx="4" fill="url(#soft-hatch-red)" stroke="#fca5a5" />
+    <rect x="824" y="409" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="845" y="425" fill="#92400e">B8</text>
+    <rect x="868" y="409" width="42" height="24" rx="4" fill="url(#soft-hatch-red)" stroke="#fca5a5" />
+
+    <!-- 1F1B GPU 2: Bub(0..1: 42px), F1..F2(2..3), Bub(4..5: 42px at 274), B1(6..7:318), F3(8:362), B2(9..10:384), F4(11:428), B3(12..13:450), F5(14:494), B4(15..16:516), F6(17:560), B5(18..19:582), F7(20:626), B6(21..22:648), F8(23:692), B7(24..25:714), Bub(26:758), B8(27..28:780), Bub(29..32:824) -->
+    <rect x="186" y="441" width="42" height="24" rx="4" fill="url(#soft-hatch-red)" stroke="#fca5a5" />
+    <rect x="230" y="441" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="240" y="457" fill="#1e3a8a">F1</text>
+    <rect x="252" y="441" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="262" y="457" fill="#1e3a8a">F2</text>
+    <rect x="274" y="441" width="42" height="24" rx="4" fill="url(#soft-hatch-red)" stroke="#fca5a5" />
+    <rect x="318" y="441" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="339" y="457" fill="#92400e">B1</text>
+    <rect x="362" y="441" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="372" y="457" fill="#1e3a8a">F3</text>
+    <rect x="384" y="441" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="405" y="457" fill="#92400e">B2</text>
+    <rect x="428" y="441" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="438" y="457" fill="#1e3a8a">F4</text>
+    <rect x="450" y="441" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="471" y="457" fill="#92400e">B3</text>
+    <rect x="494" y="441" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="504" y="457" fill="#1e3a8a">F5</text>
+    <rect x="516" y="441" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="537" y="457" fill="#92400e">B4</text>
+    <rect x="560" y="441" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="570" y="457" fill="#1e3a8a">F6</text>
+    <rect x="582" y="441" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="603" y="457" fill="#92400e">B5</text>
+    <rect x="626" y="441" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="636" y="457" fill="#1e3a8a">F7</text>
+    <rect x="648" y="441" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="669" y="457" fill="#92400e">B6</text>
+    <rect x="692" y="441" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="702" y="457" fill="#1e3a8a">F8</text>
+    <rect x="714" y="441" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="735" y="457" fill="#92400e">B7</text>
+    <rect x="758" y="441" width="20" height="24" rx="4" fill="url(#soft-hatch-red)" stroke="#fca5a5" />
+    <rect x="780" y="441" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="801" y="457" fill="#92400e">B8</text>
+    <rect x="824" y="441" width="86" height="24" rx="4" fill="url(#soft-hatch-red)" stroke="#fca5a5" />
+
+    <!-- 1F1B GPU 3: Bub(0..2: 64px), F1(3), B1(4..5), F2(6), B2(7..8), ..., F8(24), B8(25..26), Bub(27..32: 130px at 780) -->
+    <rect x="186" y="473" width="64" height="24" rx="4" fill="url(#soft-hatch-red)" stroke="#fca5a5" />
+    <rect x="252" y="473" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="262" y="489" fill="#1e3a8a">F1</text>
+    <rect x="274" y="473" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="295" y="489" fill="#92400e">B1</text>
+    <rect x="318" y="473" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="328" y="489" fill="#1e3a8a">F2</text>
+    <rect x="340" y="473" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="361" y="489" fill="#92400e">B2</text>
+    <rect x="384" y="473" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="394" y="489" fill="#1e3a8a">F3</text>
+    <rect x="406" y="473" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="427" y="489" fill="#92400e">B3</text>
+    <rect x="450" y="473" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="460" y="489" fill="#1e3a8a">F4</text>
+    <rect x="472" y="473" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="493" y="489" fill="#92400e">B4</text>
+    <rect x="516" y="473" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="526" y="489" fill="#1e3a8a">F5</text>
+    <rect x="538" y="473" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="559" y="489" fill="#92400e">B5</text>
+    <rect x="582" y="473" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="592" y="489" fill="#1e3a8a">F6</text>
+    <rect x="604" y="473" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="625" y="489" fill="#92400e">B6</text>
+    <rect x="648" y="473" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="658" y="489" fill="#1e3a8a">F7</text>
+    <rect x="670" y="473" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="691" y="489" fill="#92400e">B7</text>
+    <rect x="714" y="473" width="20" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" /><text x="724" y="489" fill="#1e3a8a">F8</text>
+    <rect x="736" y="473" width="42" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b" /><text x="757" y="489" fill="#92400e">B8</text>
+    <rect x="780" y="473" width="130" height="24" rx="4" fill="url(#soft-hatch-red)" stroke="#fca5a5" />
+  </g>
+
+  <!-- 1F1B 右侧峰值激活显存指示栏 -->
+  <rect x="924" y="376" width="132" height="122" rx="10" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.2" />
+  <text x="990" y="394" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#0f766e">单卡峰值激活 (p-i 份)</text>
+  <text x="990" y="415" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#0f766e">GPU 0: 4 份 (省50%)</text>
+  <text x="990" y="433" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#0f766e">GPU 1: 3 份 (省62%)</text>
+  <text x="990" y="451" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#0f766e">GPU 2: 2 份 (省75%)</text>
+  <text x="990" y="469" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#0f766e">GPU 3: 1 份 (省87%)</text>
+  <text x="990" y="488" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="10" font-weight="400" fill="#115e59">4 卡合计仅 10 份</text>
+
+  <!-- 显式时间横轴 -->
+  <line x1="186" y1="510" x2="914" y2="510" stroke="#57534e" stroke-width="1.4" marker-end="url(#arr-axis)" />
+  <text x="178" y="514" text-anchor="end" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#57534e">时间轴 t →</text>
+  <g font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="400" fill="#57534e" text-anchor="middle">
+    <text x="186" y="524">0</text>
+    <text x="296" y="524">5t<tspan dy="2" font-size="8">f</tspan></text>
+    <text x="406" y="524">10t<tspan dy="2" font-size="8">f</tspan></text>
+    <text x="516" y="524">15t<tspan dy="2" font-size="8">f</tspan></text>
+    <text x="626" y="524">20t<tspan dy="2" font-size="8">f</tspan></text>
+    <text x="736" y="524">25t<tspan dy="2" font-size="8">f</tspan></text>
+    <text x="846" y="524">30t<tspan dy="2" font-size="8">f</tspan></text>
+    <text x="910" y="524">33t<tspan dy="2" font-size="8">f</tspan></text>
+  </g>
+
+  <!-- 三时期底部标注（使用「期」区分于纵轴的「阶段 Stage」） -->
+  <rect x="186" y="534" width="154" height="22" rx="6" fill="#eff6ff" stroke="#93c5fd" />
+  <text x="263" y="549" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#1e3a8a">① 预热期（连续前向填满管道）</text>
+
+  <rect x="348" y="534" width="380" height="22" rx="6" fill="#f0fdf4" stroke="#86efac" />
+  <text x="538" y="549" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#14532d">② 稳态 1F1B 期（1 次反向释放激活 + 1 次前向）</text>
+
+  <rect x="736" y="534" width="174" height="22" rx="6" fill="#fff8dc" stroke="#e6c665" />
+  <text x="823" y="549" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#713f12">③ 排空期（收尾剩余反向）</text>
+
+  <text x="548" y="576" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#0f766e">1F1B 气泡占比仍为 9 / 33 = 27.3%，但因峰值显存仅与 GPU 数 p 有关，可放心将 m 扩至 32+ 从而把气泡压到 8.6% 以下</text>
+</svg>
