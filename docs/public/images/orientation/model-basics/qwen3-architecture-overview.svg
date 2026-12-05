@@ -1,0 +1,266 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 1350" width="920" height="1350">
+  <defs>
+    <filter id="soft-shadow" x="-4%" y="-4%" width="108%" height="106%">
+      <feDropShadow dx="0" dy="4" stdDeviation="10" flood-color="#222018" flood-opacity="0.05" />
+    </filter>
+    <marker id="arr-warm" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#8c8270" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#0d9488" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#2563eb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#7c3aed" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#b45309" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arr-amber-start" viewBox="0 0 12 12" refX="3" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 10 2.5 L 2.5 6 L 10 9.5" fill="none" stroke="#b45309" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+  </defs>
+
+  <!-- Outer warm ivory canvas + main white card -->
+  <rect width="920" height="1350" fill="#fffdf7" />
+  <rect x="18" y="18" width="884" height="1314" rx="22" fill="#ffffff" stroke="#ebe3d0" stroke-width="1.5" filter="url(#soft-shadow)" />
+
+  <!-- ==================== HEADER & UNIFIED DIMENSION LEGEND ==================== -->
+  <text x="48" y="54" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="400" fill="#925b00" letter-spacing="0.3">Qwen3-0.6B (Qwen3ForCausalLM) · End-to-End Architecture &amp; Unified Shape Convention</text>
+  <text x="48" y="84" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#222018" letter-spacing="-0.3">真实 Decoder-Only 模型的前向结构与统一维度口径</text>
+
+  <!-- Legend box -->
+  <rect x="48" y="100" width="824" height="58" rx="13" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.3" />
+  <text x="66" y="122" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#222018">维度符号: B=1 · S=6 · H=1024 · L=28 · N<tspan dy="2" font-size="8">q</tspan><tspan dy="-2" font-size="11">=16 · N</tspan><tspan dy="2" font-size="8">kv</tspan><tspan dy="-2" font-size="11">=8 · d</tspan><tspan dy="2" font-size="8">h</tspan><tspan dy="-2" font-size="11">=128 · I=3072 · V=151936</tspan></text>
+  <!-- Legend badges row -->
+  <rect x="66" y="131" width="12" height="12" rx="3" fill="#f0fdfa" stroke="#2dd4bf" stroke-width="1.2" />
+  <text x="84" y="142" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#0f766e">连线胶囊 = 激活张量形状 [符号] = [数值]</text>
+  <rect x="336" y="131" width="12" height="12" rx="3" fill="#fff8dc" stroke="#e6c665" stroke-width="1.2" />
+  <text x="354" y="142" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#78350f">框内标注 = 权重存储形状 W:[out, in] / γ:[dim]（PyTorch 布局）</text>
+
+  <!-- ==================== STAGE 1: INPUT TOKENS & EMBEDDING ==================== -->
+  <rect x="48" y="174" width="734" height="132" rx="18" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.4" />
+  <text x="68" y="198" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#92400e">阶段 1 · 词元输入与词嵌入查表</text>
+
+  <!-- 6 token chips -->
+  <rect x="272" y="182" width="38" height="24" rx="6" fill="#f5f3ef" stroke="#d9d0bd" stroke-width="1" />
+  <text x="291" y="198" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#222018">大</text>
+  <rect x="315" y="182" width="42" height="24" rx="6" fill="#f5f3ef" stroke="#d9d0bd" stroke-width="1" />
+  <text x="336" y="198" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#222018">语言</text>
+  <rect x="362" y="182" width="42" height="24" rx="6" fill="#f5f3ef" stroke="#d9d0bd" stroke-width="1" />
+  <text x="383" y="198" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#222018">模型</text>
+  <rect x="409" y="182" width="42" height="24" rx="6" fill="#f5f3ef" stroke="#d9d0bd" stroke-width="1" />
+  <text x="430" y="198" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#222018">推理</text>
+  <rect x="456" y="182" width="48" height="24" rx="6" fill="#f5f3ef" stroke="#d9d0bd" stroke-width="1" />
+  <text x="480" y="198" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="10" font-weight="400" fill="#222018">的核心</text>
+  <rect x="509" y="182" width="32" height="24" rx="6" fill="#f5f3ef" stroke="#d9d0bd" stroke-width="1" />
+  <text x="525" y="198" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#222018">是</text>
+
+  <!-- input_ids shape pill -->
+  <rect x="556" y="182" width="208" height="24" rx="8" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.1" />
+  <text x="660" y="198" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0f766e">input_ids: [B, S] = [1, 6]</text>
+
+  <!-- Arrow tokens -> embed_tokens -->
+  <line x1="415" y1="208" x2="415" y2="226" stroke="#8c8270" stroke-width="1.6" stroke-linecap="round" marker-end="url(#arr-warm)" />
+
+  <!-- embed_tokens box -->
+  <rect x="116" y="230" width="598" height="60" rx="13" fill="#fff8dc" stroke="#e6c665" stroke-width="1.6" />
+  <text x="142" y="256" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="14" font-weight="700" fill="#78350f">embed_tokens</text>
+  <text x="142" y="276" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#92400e">按词元编号查表（Table Lookup）</text>
+  <text x="694" y="256" text-anchor="end" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#78350f">W: [V, H] = [151936, 1024]</text>
+  <text x="694" y="276" text-anchor="end" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#92400e">155.58M 参数 · 占总参数 26.10%</text>
+
+  <!-- Arrow Stage 1 -> Stage 2 + Activation Pill -->
+  <line x1="415" y1="306" x2="415" y2="352" stroke="#0d9488" stroke-width="2" stroke-linecap="round" marker-end="url(#arr-teal)" />
+  <rect x="268" y="314" width="294" height="24" rx="8" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.2" />
+  <text x="415" y="330" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#0f766e">X: [B, S, H] = [1, 6, 1024] · BF16</text>
+
+  <!-- ==================== STAGE 2: 28x DECODER LAYER STACK ==================== -->
+  <!-- Stacked cards behind to visually show 28x layers -->
+  <rect x="64" y="344" width="734" height="584" rx="18" fill="#f8f6f0" stroke="#e2dac8" stroke-width="1.2" />
+  <rect x="56" y="350" width="734" height="584" rx="18" fill="#fcfaf4" stroke="#dfd6c3" stroke-width="1.3" />
+  <rect x="48" y="356" width="734" height="584" rx="18" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.5" />
+
+  <!-- Stage 2 header -->
+  <rect x="68" y="370" width="694" height="30" rx="10" fill="#eff6ff" />
+  <text x="415" y="390" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13.5" font-weight="700" fill="#1d4ed8">阶段 2 · 28 层同构 Qwen3DecoderLayer 串行堆叠（layers[0 .. 27]，合计 440.47M / 73.90%）</text>
+
+  <!-- Residual bypass 1 (around Attention) -->
+  <path d="M 415 412 L 84 412 L 84 654 L 398 654" fill="none" stroke="#0d9488" stroke-width="1.8" stroke-dasharray="5 3" stroke-linecap="round" marker-end="url(#arr-teal)" />
+  <rect x="58" y="514" width="52" height="36" rx="7" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1" />
+  <text x="84" y="530" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="10" font-weight="700" fill="#0f766e">残差</text>
+  <text x="84" y="544" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="10" font-weight="700" fill="#0f766e">旁路 1</text>
+
+  <!-- ===== Sub-block A: Attention ===== -->
+  <rect x="122" y="422" width="638" height="214" rx="15" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" />
+
+  <!-- input_layernorm -->
+  <rect x="142" y="434" width="598" height="30" rx="9" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.2" />
+  <text x="158" y="453" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#1e40af">input_layernorm (RMSNorm)</text>
+  <text x="724" y="453" text-anchor="end" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="400" fill="#1d4ed8">γ: [H] = [1024]</text>
+
+  <!-- Branch arrows from norm to Q / K / V -->
+  <path d="M 415 464 L 415 473 M 234 473 L 642 473" fill="none" stroke="#60a5fa" stroke-width="1.4" />
+  <line x1="234" y1="473" x2="234" y2="482" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arr-blue)" />
+  <line x1="441" y1="473" x2="441" y2="482" stroke="#0d9488" stroke-width="1.5" marker-end="url(#arr-teal)" />
+  <line x1="642" y1="473" x2="642" y2="482" stroke="#7c3aed" stroke-width="1.5" marker-end="url(#arr-purple)" />
+
+  <!-- Q projection card -->
+  <rect x="140" y="485" width="194" height="72" rx="10" fill="#ffffff" stroke="#60a5fa" stroke-width="1.3" />
+  <text x="237" y="503" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1e40af">q_proj + q_norm + RoPE</text>
+  <text x="237" y="521" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="400" fill="#1e3a8a">W:[N<tspan dy="2" font-size="8">q</tspan><tspan dy="-2" font-size="10">·d</tspan><tspan dy="2" font-size="8">h</tspan><tspan dy="-2" font-size="10">, H]=[2048, 1024]</tspan></text>
+  <text x="237" y="537" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="9.5" font-weight="400" fill="#3b82f6">γ:[d<tspan dy="2" font-size="7.5">h</tspan><tspan dy="-2" font-size="9.5">]=[128]</tspan></text>
+  <text x="237" y="551" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0f766e">Q: [B, S, N<tspan dy="2" font-size="7.5">q</tspan><tspan dy="-2" font-size="9.5">, d</tspan><tspan dy="2" font-size="7.5">h</tspan><tspan dy="-2" font-size="9.5">]=[1, 6, 16, 128]</tspan></text>
+
+  <!-- K projection card -->
+  <rect x="344" y="485" width="194" height="72" rx="10" fill="#ffffff" stroke="#5eead4" stroke-width="1.3" />
+  <text x="441" y="503" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0f766e">k_proj + k_norm + RoPE</text>
+  <text x="441" y="521" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="400" fill="#115e59">W:[N<tspan dy="2" font-size="8">kv</tspan><tspan dy="-2" font-size="10">·d</tspan><tspan dy="2" font-size="8">h</tspan><tspan dy="-2" font-size="10">, H]=[1024, 1024]</tspan></text>
+  <text x="441" y="537" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="9.5" font-weight="400" fill="#0d9488">γ:[d<tspan dy="2" font-size="7.5">h</tspan><tspan dy="-2" font-size="9.5">]=[128]</tspan></text>
+  <text x="441" y="551" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0f766e">K: [B, S, N<tspan dy="2" font-size="7.5">kv</tspan><tspan dy="-2" font-size="9.5">, d</tspan><tspan dy="2" font-size="7.5">h</tspan><tspan dy="-2" font-size="9.5">]=[1, 6, 8, 128]</tspan></text>
+
+  <!-- V projection card -->
+  <rect x="548" y="485" width="194" height="72" rx="10" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.3" />
+  <text x="645" y="503" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700" fill="#5b21b6">v_proj（无 RoPE）</text>
+  <text x="645" y="521" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="400" fill="#4c1d95">W:[N<tspan dy="2" font-size="8">kv</tspan><tspan dy="-2" font-size="10">·d</tspan><tspan dy="2" font-size="8">h</tspan><tspan dy="-2" font-size="10">, H]=[1024, 1024]</tspan></text>
+  <text x="645" y="537" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="9.5" font-weight="400" fill="#6d28d9">直接写入该层 V Cache</text>
+  <text x="645" y="551" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0f766e">V: [B, S, N<tspan dy="2" font-size="7.5">kv</tspan><tspan dy="-2" font-size="9.5">, d</tspan><tspan dy="2" font-size="7.5">h</tspan><tspan dy="-2" font-size="9.5">]=[1, 6, 8, 128]</tspan></text>
+
+  <!-- Converge into GQA + o_proj -->
+  <line x1="237" y1="557" x2="237" y2="572" stroke="#60a5fa" stroke-width="1.4" />
+  <line x1="441" y1="557" x2="441" y2="572" stroke="#2dd4bf" stroke-width="1.4" />
+  <line x1="645" y1="557" x2="645" y2="572" stroke="#a78bfa" stroke-width="1.4" />
+
+  <rect x="140" y="572" width="602" height="52" rx="10" fill="#ffffff" stroke="#93c5fd" stroke-width="1.3" />
+  <text x="441" y="592" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#1e40af">GQA (16Q:8KV) 因果注意力 → 拼接 [B, S, N<tspan dy="2" font-size="8">q</tspan><tspan dy="-2" font-size="11">·d</tspan><tspan dy="2" font-size="8">h</tspan><tspan dy="-2" font-size="11">]=[1, 6, 2048] → o_proj</tspan></text>
+  <text x="441" y="613" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="400" fill="#1d4ed8">o_proj W:[H, N<tspan dy="2" font-size="8">q</tspan><tspan dy="-2" font-size="10.5">·d</tspan><tspan dy="2" font-size="8">h</tspan><tspan dy="-2" font-size="10.5">]=[1024, 2048] · KV Cache:[B, N</tspan><tspan dy="2" font-size="8">kv</tspan><tspan dy="-2" font-size="10.5">, S, d</tspan><tspan dy="2" font-size="8">h</tspan><tspan dy="-2" font-size="10.5">]=[1, 8, 6, 128] · 单层 6.29M</tspan></text>
+
+  <!-- Residual Add 1 -->
+  <line x1="415" y1="636" x2="415" y2="642" stroke="#0d9488" stroke-width="1.8" />
+  <circle cx="415" cy="654" r="12" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.8" />
+  <text x="415" y="659" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="15" font-weight="700" fill="#0f766e">+</text>
+
+  <!-- Mid-layer activation pill -->
+  <line x1="415" y1="666" x2="415" y2="710" stroke="#0d9488" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr-teal)" />
+  <rect x="284" y="674" width="262" height="22" rx="8" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.1" />
+  <text x="415" y="689" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0f766e">X<tspan dy="2" font-size="8">mid</tspan><tspan dy="-2" font-size="10.5">: [B, S, H] = [1, 6, 1024]</tspan></text>
+
+  <!-- Residual bypass 2 (around MLP) -->
+  <path d="M 415 702 L 84 702 L 84 912 L 398 912" fill="none" stroke="#0d9488" stroke-width="1.8" stroke-dasharray="5 3" stroke-linecap="round" marker-end="url(#arr-teal)" />
+  <rect x="58" y="790" width="52" height="36" rx="7" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1" />
+  <text x="84" y="806" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="10" font-weight="700" fill="#0f766e">残差</text>
+  <text x="84" y="820" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="10" font-weight="700" fill="#0f766e">旁路 2</text>
+
+  <!-- ===== Sub-block B: SwiGLU MLP ===== -->
+  <rect x="122" y="714" width="638" height="180" rx="15" fill="#f8f5ff" stroke="#c4b5fd" stroke-width="1.5" />
+
+  <!-- post_attention_layernorm -->
+  <rect x="142" y="726" width="598" height="30" rx="9" fill="#ffffff" stroke="#ddd6fe" stroke-width="1.2" />
+  <text x="158" y="745" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#5b21b6">post_attention_layernorm (RMSNorm)</text>
+  <text x="724" y="745" text-anchor="end" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="400" fill="#6d28d9">γ: [H] = [1024]</text>
+
+  <!-- Branch to gate_proj & up_proj -->
+  <path d="M 415 756 L 415 764 M 280 764 L 598 764" fill="none" stroke="#a78bfa" stroke-width="1.4" />
+  <line x1="280" y1="764" x2="280" y2="772" stroke="#7c3aed" stroke-width="1.5" marker-end="url(#arr-purple)" />
+  <line x1="598" y1="764" x2="598" y2="772" stroke="#7c3aed" stroke-width="1.5" marker-end="url(#arr-purple)" />
+
+  <!-- gate_proj -->
+  <rect x="142" y="775" width="276" height="52" rx="10" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.3" />
+  <text x="280" y="794" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700" fill="#5b21b6">gate_proj + SiLU</text>
+  <text x="280" y="810" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="400" fill="#4c1d95">W:[I, H] = [3072, 1024]</text>
+  <text x="280" y="823" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0f766e">输出: [B, S, I] = [1, 6, 3072]</text>
+
+  <!-- Hadamard product circle between gate & up -->
+  <circle cx="441" cy="801" r="13" fill="#ede9fe" stroke="#8b5cf6" stroke-width="1.5" />
+  <text x="441" y="806" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="14" font-weight="700" fill="#5b21b6">⊙</text>
+  <line x1="418" y1="801" x2="428" y2="801" stroke="#8b5cf6" stroke-width="1.5" />
+  <line x1="454" y1="801" x2="464" y2="801" stroke="#8b5cf6" stroke-width="1.5" />
+
+  <!-- up_proj -->
+  <rect x="464" y="775" width="276" height="52" rx="10" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.3" />
+  <text x="602" y="794" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700" fill="#5b21b6">up_proj</text>
+  <text x="602" y="810" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="400" fill="#4c1d95">W:[I, H] = [3072, 1024]</text>
+  <text x="602" y="823" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0f766e">输出: [B, S, I] = [1, 6, 3072]</text>
+
+  <!-- Arrow from Hadamard to down_proj -->
+  <line x1="441" y1="814" x2="441" y2="836" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#arr-purple)" />
+
+  <!-- down_proj -->
+  <rect x="142" y="840" width="598" height="42" rx="10" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.3" />
+  <text x="160" y="865" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#5b21b6">down_proj (SwiGLU 输出回归)</text>
+  <text x="724" y="865" text-anchor="end" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="400" fill="#4c1d95">W:[H, I] = [1024, 3072]  ·  单层 MLP 9.44M</text>
+
+  <!-- Residual Add 2 -->
+  <line x1="415" y1="894" x2="415" y2="900" stroke="#0d9488" stroke-width="1.8" />
+  <circle cx="415" cy="912" r="12" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.8" />
+  <text x="415" y="917" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="15" font-weight="700" fill="#0f766e">+</text>
+
+  <!-- Arrow exiting Stage 2 -> Stage 3 + Activation Pill -->
+  <line x1="415" y1="940" x2="415" y2="984" stroke="#0d9488" stroke-width="2" stroke-linecap="round" marker-end="url(#arr-teal)" />
+  <rect x="234" y="948" width="362" height="24" rx="8" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.2" />
+  <text x="415" y="964" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#0f766e">layers[27] 输出: [B, S, H] = [1, 6, 1024] · BF16</text>
+
+  <!-- ==================== STAGE 3: FINAL NORM, LM_HEAD & SAMPLING ==================== -->
+  <rect x="48" y="988" width="734" height="218" rx="18" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.4" />
+  <text x="68" y="1011" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#166534">阶段 3 · 最终归一化、词表投影与下一词元采样</text>
+
+  <!-- model.norm -->
+  <rect x="116" y="1020" width="598" height="34" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4" />
+  <text x="142" y="1041" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12.5" font-weight="700" fill="#166534">model.norm (RMSNorm)</text>
+  <text x="694" y="1041" text-anchor="end" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="400" fill="#15803d">γ: [H] = [1024]</text>
+
+  <line x1="415" y1="1054" x2="415" y2="1066" stroke="#8c8270" stroke-width="1.5" marker-end="url(#arr-warm)" />
+
+  <!-- lm_head -->
+  <rect x="116" y="1069" width="598" height="48" rx="12" fill="#fff8dc" stroke="#e6c665" stroke-width="1.6" />
+  <text x="142" y="1091" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="700" fill="#78350f">lm_head (Linear)</text>
+  <text x="142" y="1108" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="400" fill="#92400e">与 embed_tokens 共享同一份物理权重</text>
+  <text x="694" y="1091" text-anchor="end" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#78350f">W: [V, H] = [151936, 1024]</text>
+  <text x="694" y="1108" text-anchor="end" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0f766e">logits: [B, S, V] = [1, 6, 151936]</text>
+
+  <line x1="415" y1="1117" x2="415" y2="1134" stroke="#8c8270" stroke-width="1.5" marker-end="url(#arr-warm)" />
+
+  <!-- Sampling row: 3 horizontal connected chips -->
+  <rect x="76" y="1137" width="218" height="54" rx="11" fill="#f5f3ef" stroke="#d9d0bd" stroke-width="1.3" />
+  <text x="185" y="1159" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700" fill="#222018">末位切片 logits[:, -1, :]</text>
+  <text x="185" y="1179" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0f766e">[B, V] = [1, 151936]</text>
+
+  <line x1="294" y1="1164" x2="322" y2="1164" stroke="#8c8270" stroke-width="1.6" stroke-linecap="round" marker-end="url(#arr-warm)" />
+
+  <rect x="326" y="1137" width="194" height="54" rx="11" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3" />
+  <text x="423" y="1159" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#1e40af">Softmax 与截断采样</text>
+  <text x="423" y="1179" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="400" fill="#1d4ed8">T → Top-k → Top-p</text>
+
+  <line x1="520" y1="1164" x2="548" y2="1164" stroke="#8c8270" stroke-width="1.6" stroke-linecap="round" marker-end="url(#arr-warm)" />
+
+  <rect x="552" y="1137" width="202" height="54" rx="11" fill="#f0fdf4" stroke="#4ade80" stroke-width="1.6" />
+  <text x="653" y="1159" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#166534">输出下一词元：'基于'</text>
+  <text x="653" y="1179" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="400" fill="#15803d">id=104210 · [B, 1] = [1, 1]</text>
+
+  <!-- ==================== RIGHT CHANNEL: WEIGHT TYING RAIL ==================== -->
+  <path d="M 716 260 L 842 260 L 842 1093 L 720 1093" fill="none" stroke="#b45309" stroke-width="1.8" stroke-dasharray="6 4" stroke-linecap="round" marker-start="url(#arr-amber-start)" marker-end="url(#arr-amber)" />
+  <rect x="802" y="616" width="76" height="114" rx="11" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.3" />
+  <text x="840" y="641" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="700" fill="#92400e">tie_word_</text>
+  <text x="840" y="655" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="700" fill="#92400e">embeddings</text>
+  <text x="840" y="672" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="700" fill="#b45309">= True</text>
+  <text x="840" y="695" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="10" font-weight="400" fill="#78350f">共享同一份</text>
+  <text x="840" y="711" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="9.5" font-weight="400" fill="#78350f">W:[V, H]</text>
+
+  <!-- ==================== STAGE 4: PARAMETER SHARE BAR ==================== -->
+  <rect x="48" y="1224" width="824" height="86" rx="16" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.3" />
+  <text x="68" y="1248" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#222018">总唯一参数：596,049,920（BF16 理论权重显存 1136.88 MiB）</text>
+  <text x="852" y="1248" text-anchor="end" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="400" fill="#6b6355">全部 113 个 RMSNorm 合计 65,536 (0.01%)</text>
+
+  <!-- Proportional stacked bar: total width = 784 (x=68..852) -->
+  <!-- Embed 26.10% = 204px; Attn 29.56% = 232px; MLP 44.33% = 344px (with 2px gaps) -->
+  <rect x="68" y="1262" width="204" height="28" rx="6" fill="#fde68a" stroke="#e6c665" stroke-width="1" />
+  <text x="170" y="1280" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#78350f">Embedding (共享) 26.10%</text>
+
+  <rect x="275" y="1262" width="231" height="28" rx="6" fill="#bfdbfe" stroke="#93c5fd" stroke-width="1" />
+  <text x="390" y="1280" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#1e3a8a">28× Attention 29.56% (176.17M)</text>
+
+  <rect x="509" y="1262" width="343" height="28" rx="6" fill="#ddd6fe" stroke="#c4b5fd" stroke-width="1" />
+  <text x="680" y="1280" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#4c1d95">28× SwiGLU MLP 44.33% (264.24M)</text>
+</svg>

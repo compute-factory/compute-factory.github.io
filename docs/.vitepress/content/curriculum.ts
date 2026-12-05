@@ -32,9 +32,9 @@ export const curriculum: Record<string, Chapter[]> = {
     {
       slug: 'model-basics',
       title: '模型基础知识',
-      summary: '从张量形状到 Attention，够读懂一次推理的最小数学。',
-      status: 'planned',
-      items: ['向量、矩阵与张量形状', 'Embedding：token 到向量的映射', '位置编码：序列顺序信息的引入方式', 'Attention：Query、Key、Value 的作用', 'Transformer 的分层结构', 'Logits、Softmax 与采样策略'],
+      summary: '以真实开源模型 Qwen3-0.6B 为样本，逐层拆解张量形状、词嵌入、旋转位置编码、分组查询注意力、SwiGLU 前馈网络及采样输出。',
+      status: 'published',
+      items: ['真实模型解剖：Qwen3-0.6B 与张量形状', '词嵌入', '注意力机制：RoPE、GQA 与 KV Cache', 'Transformer 分层结构', '输出层解码采样', '入门动手实战'],
     },
     {
       slug: 'gpu-architecture',

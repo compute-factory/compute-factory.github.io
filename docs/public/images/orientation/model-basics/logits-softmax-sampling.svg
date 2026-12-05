@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620">
+  <defs>
+    <filter id="soft-shadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="10" flood-color="#222018" flood-opacity="0.05" />
+    </filter>
+    <marker id="arr-warm" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#8c8270" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#0d9488" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+  </defs>
+
+  <!-- Outer warm ivory glow + main white card -->
+  <rect width="1120" height="620" fill="#fffdf7" />
+  <rect x="18" y="18" width="1084" height="584" rx="22" fill="#ffffff" stroke="#ebe3d0" stroke-width="1.5" filter="url(#soft-shadow)" />
+
+  <!-- Header -->
+  <text x="48" y="54" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="400" fill="#925b00" letter-spacing="0.3">Qwen3-0.6B Real Logits · Prompt "大语言模型推理的核心是" → Softmax &amp; Top-p(0.90)</text>
+  <text x="48" y="84" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#222018" letter-spacing="-0.3">温度缩放与截断策略对真实概率分布的影响</text>
+
+  <!-- ==================== LEFT PANEL: Raw Logits & Pipeline ==================== -->
+  <rect x="46" y="108" width="266" height="388" rx="18" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.4" />
+  <rect x="64" y="124" width="230" height="28" rx="9" fill="#fef3c7" />
+  <text x="179" y="143" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#92400e">1. 原始 Logits Top-5</text>
+
+  <text x="179" y="172" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0f766e">logits[:, -1, :]  [B, V]=[1, 151936]</text>
+
+  <!-- Horizontal bars for Top-5 raw logits -->
+  <!-- Token 1: 基于 13.31 -->
+  <text x="112" y="204" text-anchor="end" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#222018">'基于'</text>
+  <rect x="120" y="191" width="128" height="18" rx="5" fill="#fde68a" stroke="#e6c665" stroke-width="1" />
+  <text x="255" y="204" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#78350f">13.31</text>
+
+  <!-- Token 2: 通过 12.94 -->
+  <text x="112" y="236" text-anchor="end" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#222018">'通过'</text>
+  <rect x="120" y="223" width="124" height="18" rx="5" fill="#fef3c7" stroke="#e6c665" stroke-width="1" />
+  <text x="255" y="236" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="400" fill="#92400e">12.94</text>
+
+  <!-- Token 3: ____ 12.56 -->
+  <text x="112" y="268" text-anchor="end" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="400" fill="#222018">'____'</text>
+  <rect x="120" y="255" width="120" height="18" rx="5" fill="#fef3c7" stroke="#e6c665" stroke-width="1" />
+  <text x="255" y="268" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="400" fill="#92400e">12.56</text>
+
+  <!-- Token 4: 理解 12.25 -->
+  <text x="112" y="300" text-anchor="end" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#222018">'理解'</text>
+  <rect x="120" y="287" width="117" height="18" rx="5" fill="#fef3c7" stroke="#e6c665" stroke-width="1" />
+  <text x="255" y="300" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="400" fill="#92400e">12.25</text>
+
+  <!-- Token 5: 将 11.88 -->
+  <text x="112" y="332" text-anchor="end" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#222018">'将'</text>
+  <rect x="120" y="319" width="113" height="18" rx="5" fill="#fef3c7" stroke="#e6c665" stroke-width="1" />
+  <text x="255" y="332" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="400" fill="#92400e">11.88</text>
+
+  <!-- Divider -->
+  <line x1="68" y1="356" x2="290" y2="356" stroke="#ebe3d0" stroke-width="1.2" />
+
+  <!-- Softmax formula card -->
+  <rect x="64" y="372" width="230" height="50" rx="11" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.2" />
+  <text x="179" y="393" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#0f766e">P<tspan dy="2" font-size="9">i</tspan><tspan dy="-2" font-size="12"> = exp(z</tspan><tspan dy="2" font-size="9">i</tspan><tspan dy="-2" font-size="12">/T) / Σ exp(z</tspan><tspan dy="2" font-size="9">j</tspan><tspan dy="-2" font-size="12">/T)</tspan></text>
+  <text x="179" y="413" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#115e59">T 越小分布越尖锐，T 越大越平坦</text>
+
+  <!-- Greedy shortcut -->
+  <rect x="64" y="434" width="230" height="44" rx="11" fill="#f5f3ef" stroke="#d9d0bd" stroke-width="1.2" />
+  <text x="179" y="453" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#222018">贪心解码 (do_sample=False)</text>
+  <text x="179" y="470" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="400" fill="#6b6355">直接取 argmax → '基于' (13.31)</text>
+
+  <!-- Arrow Left -> Right -->
+  <path d="M 312 302 L 340 302" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" marker-end="url(#arr-teal)" />
+
+  <!-- ==================== RIGHT PANEL: 3 Temperature Distribution Charts ==================== -->
+  <rect x="344" y="108" width="730" height="388" rx="18" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.4" />
+  <rect x="364" y="124" width="690" height="28" rx="9" fill="#eff6ff" />
+  <text x="709" y="143" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#1d4ed8">2. 不同温度 T 下的 Softmax 概率与 Top-p(0.90) 候选集规模对比</text>
+
+  <!-- ===== Sub-chart A: T = 0.5 ===== -->
+  <rect x="364" y="166" width="218" height="312" rx="14" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4" />
+  <text x="473" y="191" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="14" font-weight="700" fill="#166534">T = 0.5（尖锐）</text>
+
+  <!-- Baseline y=378, max height=160px corresponds to 50% (3.2 px per 1%) -->
+  <line x1="382" y1="378" x2="564" y2="378" stroke="#86efac" stroke-width="1.3" />
+  <!-- Bar 1: 43.59% -> h=139, y=239 -->
+  <rect x="388" y="239" width="26" height="139" rx="5" fill="#16a34a" />
+  <text x="401" y="232" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="9" font-weight="700" fill="#166534">43.6%</text>
+  <text x="401" y="394" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="10" font-weight="400" fill="#166534">基于</text>
+  <!-- Bar 2: 20.59% -> h=66, y=312 -->
+  <rect x="424" y="312" width="26" height="66" rx="5" fill="#4ade80" />
+  <text x="437" y="305" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="9" font-weight="400" fill="#166534">20.6%</text>
+  <text x="437" y="394" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="10" font-weight="400" fill="#166534">通过</text>
+  <!-- Bar 3: 9.73% -> h=31, y=347 -->
+  <rect x="460" y="347" width="26" height="31" rx="5" fill="#86efac" />
+  <text x="473" y="340" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="9" font-weight="400" fill="#166534">9.7%</text>
+  <text x="473" y="394" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="9" font-weight="400" fill="#166534">____</text>
+  <!-- Bar 4: 5.21% -> h=17, y=361 -->
+  <rect x="496" y="361" width="26" height="17" rx="4" fill="#bbf7d0" />
+  <text x="509" y="355" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="9" font-weight="400" fill="#166534">5.2%</text>
+  <text x="509" y="394" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="10" font-weight="400" fill="#166534">理解</text>
+  <!-- Bar 5: 2.46% -> h=8, y=370 -->
+  <rect x="532" y="370" width="26" height="8" rx="3" fill="#bbf7d0" />
+  <text x="545" y="364" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="9" font-weight="400" fill="#166534">2.5%</text>
+  <text x="545" y="394" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="10" font-weight="400" fill="#166534">将</text>
+
+  <rect x="380" y="414" width="186" height="48" rx="10" fill="#ffffff" stroke="#86efac" stroke-width="1.2" />
+  <text x="473" y="434" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#166534">Top-p(0.90): 11 个</text>
+  <text x="473" y="452" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#15803d">概率高度集中于头部</text>
+
+  <!-- ===== Sub-chart B: T = 1.0 ===== -->
+  <rect x="600" y="166" width="218" height="312" rx="14" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4" />
+  <text x="709" y="191" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="14" font-weight="700" fill="#1e40af">T = 1.0（原始）</text>
+
+  <line x1="618" y1="378" x2="800" y2="378" stroke="#93c5fd" stroke-width="1.3" />
+  <!-- Same scale: 3.2 px per 1% -->
+  <!-- Bar 1: 10.45% -> h=33, y=345 -->
+  <rect x="624" y="345" width="26" height="33" rx="5" fill="#2563eb" />
+  <text x="637" y="338" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="9" font-weight="700" fill="#1e40af">10.5%</text>
+  <text x="637" y="394" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="10" font-weight="400" fill="#1e40af">基于</text>
+  <!-- Bar 2: 7.18% -> h=23, y=355 -->
+  <rect x="660" y="355" width="26" height="23" rx="4" fill="#60a5fa" />
+  <text x="673" y="348" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="9" font-weight="400" fill="#1e40af">7.2%</text>
+  <text x="673" y="394" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="10" font-weight="400" fill="#1e40af">通过</text>
+  <!-- Bar 3: 4.93% -> h=16, y=362 -->
+  <rect x="696" y="362" width="26" height="16" rx="4" fill="#93c5fd" />
+  <text x="709" y="355" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="9" font-weight="400" fill="#1e40af">4.9%</text>
+  <text x="709" y="394" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="9" font-weight="400" fill="#1e40af">____</text>
+  <!-- Bar 4: 3.61% -> h=12, y=366 -->
+  <rect x="732" y="366" width="26" height="12" rx="3" fill="#bfdbfe" />
+  <text x="745" y="359" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="9" font-weight="400" fill="#1e40af">3.6%</text>
+  <text x="745" y="394" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="10" font-weight="400" fill="#1e40af">理解</text>
+  <!-- Bar 5: 2.48% -> h=8, y=370 -->
+  <rect x="768" y="370" width="26" height="8" rx="3" fill="#bfdbfe" />
+  <text x="781" y="363" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="9" font-weight="400" fill="#1e40af">2.5%</text>
+  <text x="781" y="394" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="10" font-weight="400" fill="#1e40af">将</text>
+
+  <rect x="616" y="414" width="186" height="48" rx="10" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2" />
+  <text x="709" y="434" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#1e40af">Top-p(0.90): 634 个</text>
+  <text x="709" y="452" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#1d4ed8">均衡保留合理续写空间</text>
+
+  <!-- ===== Sub-chart C: T = 1.5 ===== -->
+  <rect x="836" y="166" width="218" height="312" rx="14" fill="#fff8dc" stroke="#e6c665" stroke-width="1.4" />
+  <text x="945" y="191" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="14" font-weight="700" fill="#92400e">T = 1.5（平坦）</text>
+
+  <line x1="854" y1="378" x2="1036" y2="378" stroke="#e6c665" stroke-width="1.3" />
+  <!-- Bar 1: 2.06% -> h=7 -->
+  <rect x="860" y="371" width="26" height="7" rx="2" fill="#d97706" />
+  <text x="873" y="363" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="9" font-weight="700" fill="#92400e">2.1%</text>
+  <text x="873" y="394" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="10" font-weight="400" fill="#92400e">基于</text>
+  <!-- Bar 2: 1.60% -> h=5 -->
+  <rect x="896" y="373" width="26" height="5" rx="2" fill="#f59e0b" />
+  <text x="909" y="365" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="9" font-weight="400" fill="#92400e">1.6%</text>
+  <text x="909" y="394" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="10" font-weight="400" fill="#92400e">通过</text>
+  <!-- Bar 3: 1.25% -> h=4 -->
+  <rect x="932" y="374" width="26" height="4" rx="2" fill="#fbbf24" />
+  <text x="945" y="366" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="9" font-weight="400" fill="#92400e">1.3%</text>
+  <text x="945" y="394" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="9" font-weight="400" fill="#92400e">____</text>
+  <!-- Bar 4: 1.01% -> h=3 -->
+  <rect x="968" y="375" width="26" height="3" rx="1" fill="#fcd34d" />
+  <text x="981" y="367" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="9" font-weight="400" fill="#92400e">1.0%</text>
+  <text x="981" y="394" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="10" font-weight="400" fill="#92400e">理解</text>
+  <!-- Bar 5: 0.79% -> h=3 -->
+  <rect x="1004" y="375" width="26" height="3" rx="1" fill="#fde68a" />
+  <text x="1017" y="367" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="9" font-weight="400" fill="#92400e">0.8%</text>
+  <text x="1017" y="394" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="10" font-weight="400" fill="#92400e">将</text>
+
+  <rect x="852" y="414" width="186" height="48" rx="10" fill="#ffffff" stroke="#e6c665" stroke-width="1.2" />
+  <text x="945" y="434" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#b45309">Top-p(0.90): 20,294 个</text>
+  <text x="945" y="452" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#92400e">长尾急剧膨胀易出离题词</text>
+
+  <!-- ==================== BOTTOM EXECUTION ORDER STRIP ==================== -->
+  <rect x="46" y="512" width="1028" height="66" rx="15" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.3" />
+  <text x="70" y="549" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#222018">标准采样顺序</text>
+
+  <rect x="172" y="527" width="136" height="36" rx="9" fill="#fef3c7" stroke="#e6c665" stroke-width="1.2" />
+  <text x="240" y="549" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#78350f">1. logits ÷ T</text>
+  <line x1="312" y1="545" x2="342" y2="545" stroke="#8c8270" stroke-width="1.6" stroke-linecap="round" marker-end="url(#arr-warm)" />
+
+  <rect x="348" y="527" width="152" height="36" rx="9" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" />
+  <text x="424" y="549" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#1e40af">2. Top-k 截断</text>
+  <line x1="504" y1="545" x2="534" y2="545" stroke="#8c8270" stroke-width="1.6" stroke-linecap="round" marker-end="url(#arr-warm)" />
+
+  <rect x="540" y="527" width="160" height="36" rx="9" fill="#f8f5ff" stroke="#c4b5fd" stroke-width="1.2" />
+  <text x="620" y="549" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#5b21b6">3. Top-p 核截断</text>
+  <line x1="704" y1="545" x2="734" y2="545" stroke="#8c8270" stroke-width="1.6" stroke-linecap="round" marker-end="url(#arr-warm)" />
+
+  <rect x="740" y="527" width="152" height="36" rx="9" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.2" />
+  <text x="816" y="549" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#0f766e">4. Softmax 归一</text>
+  <line x1="896" y1="545" x2="926" y2="545" stroke="#8c8270" stroke-width="1.6" stroke-linecap="round" marker-end="url(#arr-warm)" />
+
+  <rect x="932" y="527" width="124" height="36" rx="9" fill="#f0fdf4" stroke="#4ade80" stroke-width="1.3" />
+  <text x="994" y="549" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#166534">5. 多项式采样</text>
+</svg>
