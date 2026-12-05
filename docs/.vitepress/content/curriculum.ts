@@ -280,9 +280,9 @@ export const curriculum: Record<string, Chapter[]> = {
     {
       slug: 'expert-parallel',
       title: '专家并行',
-      summary: '把 MoE 的专家摊到多卡，围绕路由、负载不均与 AllToAll 展开。',
-      status: 'planned',
-      items: ['MoE 结构与稀疏激活：总参数与激活参数', '路由、容量因子与 Token 丢弃', 'EP 的 AllToAll 通信与组网要求', 'EP 与 TP / DP 的组合方式', '专家负载不均与辅助损失', '推理侧 EP：大规模 MoE 的部署形态'],
+      summary: '把 MoE 的专家摊到多卡，围绕稀疏路由、负载均衡、All-to-All 通信、异构并行折叠与推理侧部署展开。',
+      status: 'published',
+      items: ['MoE 稀疏激活：总参数与激活参数', '动态路由、容量因子与负载均衡', 'All-to-All 通信与组网要求', '训练侧多维并行组合', '推理侧大规模 EP 部署'],
     },
     {
       slug: 'parallelism-comparison',
