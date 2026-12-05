@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620">
+  <defs>
+    <filter id="soft-shadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="10" flood-color="#222018" flood-opacity="0.05" />
+    </filter>
+    <marker id="arr-blue" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#2563eb" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#0d9488" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#7c3aed" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+  </defs>
+
+  <!-- Outer warm ivory glow + main white card -->
+  <rect width="1120" height="620" fill="#fffdf7" />
+  <rect x="18" y="18" width="1084" height="584" rx="22" fill="#ffffff" stroke="#ebe3d0" stroke-width="1.5" filter="url(#soft-shadow)" />
+
+  <!-- Header -->
+  <text x="48" y="54" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="400" fill="#925b00" letter-spacing="0.3">RoPE · Q/K/V Linear Projection → 2D Plane Rotation &amp; Multi-Frequency Subspaces</text>
+  <text x="48" y="84" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#222018" letter-spacing="-0.3">Q/K/V 线性投影与 RoPE 多频旋转位置编码机制</text>
+
+  <!-- ==================== STAGE 1: X -> Q, K, V (Left Column) ==================== -->
+  <rect x="48" y="108" width="400" height="470" rx="18" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.4" />
+  <rect x="68" y="124" width="360" height="30" rx="9" fill="#eff6ff" />
+  <text x="248" y="144" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#1d4ed8">1. 输入投影生成 Q / K / V</text>
+
+  <!-- Input X -->
+  <rect x="84" y="170" width="328" height="42" rx="11" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.4" />
+  <text x="248" y="196" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0f766e">X: [B, S, H] = [1, 6, 1024]</text>
+
+  <!-- Branch arrows -->
+  <path d="M 248 212 L 248 226 L 76 226 L 76 280 L 92 280" fill="none" stroke="#2563eb" stroke-width="1.6" stroke-linecap="round" marker-end="url(#arr-blue)" />
+  <path d="M 76 280 L 76 394 L 92 394" fill="none" stroke="#0d9488" stroke-width="1.6" stroke-linecap="round" marker-end="url(#arr-teal)" />
+  <path d="M 76 394 L 76 508 L 92 508" fill="none" stroke="#7c3aed" stroke-width="1.6" stroke-linecap="round" marker-end="url(#arr-purple)" />
+
+  <!-- Q box -->
+  <rect x="96" y="236" width="328" height="94" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4" />
+  <text x="260" y="259" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="700" fill="#1e40af">Q = X · W<tspan dy="3" font-size="9.5">Q</tspan><tspan dy="-6" font-size="9.5">T</tspan></text>
+  <text x="260" y="280" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="400" fill="#1e3a8a">W<tspan dy="2" font-size="8.5">Q</tspan><tspan dy="-2" font-size="11">: [N</tspan><tspan dy="2" font-size="8.5">q</tspan><tspan dy="-2" font-size="11">·d</tspan><tspan dy="2" font-size="8.5">h</tspan><tspan dy="-2" font-size="11">, H] = [2048, 1024]</tspan></text>
+  <rect x="116" y="292" width="288" height="28" rx="8" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.1" />
+  <text x="260" y="310" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#0f766e">拆头: [B, S, N<tspan dy="2" font-size="8">q</tspan><tspan dy="-2" font-size="11">, d</tspan><tspan dy="2" font-size="8">h</tspan><tspan dy="-2" font-size="11">] = [1, 6, 16, 128]</tspan></text>
+
+  <!-- K box -->
+  <rect x="96" y="348" width="328" height="94" rx="12" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.4" />
+  <text x="260" y="371" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="700" fill="#0f766e">K = X · W<tspan dy="3" font-size="9.5">K</tspan><tspan dy="-6" font-size="9.5">T</tspan></text>
+  <text x="260" y="392" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="400" fill="#115e59">W<tspan dy="2" font-size="8.5">K</tspan><tspan dy="-2" font-size="11">: [N</tspan><tspan dy="2" font-size="8.5">kv</tspan><tspan dy="-2" font-size="11">·d</tspan><tspan dy="2" font-size="8.5">h</tspan><tspan dy="-2" font-size="11">, H] = [1024, 1024]</tspan></text>
+  <rect x="116" y="404" width="288" height="28" rx="8" fill="#ffffff" stroke="#5eead4" stroke-width="1.1" />
+  <text x="260" y="422" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#0f766e">拆头: [B, S, N<tspan dy="2" font-size="8">kv</tspan><tspan dy="-2" font-size="11">, d</tspan><tspan dy="2" font-size="8">h</tspan><tspan dy="-2" font-size="11">] = [1, 6, 8, 128]</tspan></text>
+
+  <!-- V box -->
+  <rect x="96" y="460" width="328" height="98" rx="12" fill="#f8f5ff" stroke="#c4b5fd" stroke-width="1.4" />
+  <text x="260" y="483" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="700" fill="#5b21b6">V = X · W<tspan dy="3" font-size="9.5">V</tspan><tspan dy="-6" font-size="9.5">T</tspan></text>
+  <text x="260" y="504" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="400" fill="#4c1d95">W<tspan dy="2" font-size="8.5">V</tspan><tspan dy="-2" font-size="11">: [N</tspan><tspan dy="2" font-size="8.5">kv</tspan><tspan dy="-2" font-size="11">·d</tspan><tspan dy="2" font-size="8.5">h</tspan><tspan dy="-2" font-size="11">, H] = [1024, 1024]</tspan></text>
+  <rect x="116" y="518" width="288" height="28" rx="8" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.1" />
+  <text x="260" y="536" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#6d28d9">V 不施加 RoPE，保留原始语义参与加权求和</text>
+
+  <!-- Arrows Stage 1 -> Stage 2 (Q & K enter RoPE) -->
+  <path d="M 424 283 C 460 283, 464 242, 498 242" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" marker-end="url(#arr-blue)" />
+  <path d="M 424 395 C 464 395, 464 278, 498 278" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" marker-end="url(#arr-teal)" />
+
+  <!-- ==================== STAGE 2: RoPE CORE MECHANISM (Wide Right Column) ==================== -->
+  <rect x="502" y="108" width="570" height="470" rx="18" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.4" />
+  <rect x="524" y="124" width="526" height="30" rx="9" fill="#fef3c7" />
+  <text x="787" y="144" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#92400e">2. RoPE 旋转位置编码（仅作用于 Q, K）</text>
+
+  <!-- Top Card: 2D Plane Rotation -->
+  <rect x="524" y="170" width="526" height="176" rx="14" fill="#fff8dc" stroke="#e6c665" stroke-width="1.4" />
+  <text x="787" y="194" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#78350f">二维子平面旋转：点积仅依赖相对位移 (n - m)</text>
+
+  <!-- 2D coordinate plane on left of top card -->
+  <line x1="556" y1="316" x2="722" y2="316" stroke="#b5aa96" stroke-width="1.3" />
+  <line x1="574" y1="330" x2="574" y2="212" stroke="#b5aa96" stroke-width="1.3" />
+  <circle cx="574" cy="316" r="3" fill="#78350f" />
+  <!-- Angle arc -->
+  <path d="M 624 301 A 52 52 0 0 0 598 269" fill="none" stroke="#d97706" stroke-width="1.9" />
+  <!-- Vector K_n -->
+  <line x1="574" y1="316" x2="684" y2="286" stroke="#0d9488" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr-teal)" />
+  <text x="692" y="291" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#0f766e">R<tspan dy="3" font-size="9">n</tspan><tspan dy="-3" font-size="12">k</tspan></text>
+  <!-- Vector Q_m -->
+  <line x1="574" y1="316" x2="626" y2="222" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr-blue)" />
+  <text x="633" y="226" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#1d4ed8">R<tspan dy="3" font-size="9">m</tspan><tspan dy="-3" font-size="12">q</tspan></text>
+  <!-- Relative angle label -->
+  <text x="632" y="271" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700" fill="#b45309">(m-n)θ<tspan dy="2" font-size="8.5">i</tspan></text>
+
+  <!-- Right side formula boxes inside top card -->
+  <rect x="748" y="212" width="280" height="52" rx="10" fill="#ffffff" stroke="#f3d98a" stroke-width="1.1" />
+  <text x="888" y="233" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#78350f">绝对位置转为二维旋转角</text>
+  <text x="888" y="253" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="400" fill="#92400e">q̃<tspan dy="2" font-size="8.5">m</tspan><tspan dy="-2" font-size="11"> = R</tspan><tspan dy="2" font-size="8.5">m</tspan><tspan dy="-2" font-size="11">q<tspan dy="2" font-size="8.5">m</tspan><tspan dy="-2" font-size="11">,  k̃</tspan><tspan dy="2" font-size="8.5">n</tspan><tspan dy="-2" font-size="11"> = R</tspan><tspan dy="2" font-size="8.5">n</tspan><tspan dy="-2" font-size="11">k</tspan><tspan dy="2" font-size="8.5">n</tspan></tspan></text>
+
+  <rect x="748" y="276" width="280" height="54" rx="10" fill="#ffffff" stroke="#f3d98a" stroke-width="1.1" />
+  <text x="888" y="297" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#78350f">正交点积自动消去绝对位置</text>
+  <text x="888" y="317" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="400" fill="#92400e">q̃<tspan dy="2" font-size="8.5">m</tspan><tspan dy="-5" font-size="8.5">T</tspan><tspan dy="3" font-size="11">k̃</tspan><tspan dy="2" font-size="8.5">n</tspan><tspan dy="-2" font-size="11"> = q</tspan><tspan dy="2" font-size="8.5">m</tspan><tspan dy="-5" font-size="8.5">T</tspan><tspan dy="3" font-size="11">R</tspan><tspan dy="2" font-size="8.5">n-m</tspan><tspan dy="-2" font-size="11">k</tspan><tspan dy="2" font-size="8.5">n</tspan></text>
+
+  <!-- Bottom Card: Multi-frequency Pair Partitioning (64 pairs of 128-dim) -->
+  <rect x="524" y="362" width="526" height="198" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4" />
+  <text x="787" y="386" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#1e293b">单头 d<tspan dy="2" font-size="9.5">h</tspan><tspan dy="-2" font-size="13">=128 拆为 64 对多频旋转子空间</tspan></text>
+  <text x="787" y="406" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="400" fill="#475569">θ<tspan dy="2" font-size="8.5">i</tspan><tspan dy="-2" font-size="11"> = B</tspan><tspan dy="2" font-size="8.5">rope</tspan><tspan dy="-6" font-size="8.5">-2i/d_h</tspan><tspan dy="4" font-size="11">（Qwen3-0.6B: B</tspan><tspan dy="2" font-size="8.5">rope</tspan><tspan dy="-2" font-size="11"> = 10</tspan><tspan dy="-4" font-size="8.5">6</tspan><tspan dy="4" font-size="11">）</tspan></text>
+
+  <!-- 3 wide visual dial chips -->
+  <!-- Dial 1: Pair 0 -->
+  <rect x="546" y="420" width="150" height="90" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" />
+  <text x="621" y="438" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#1e40af">子空间 0 (x<tspan dy="2" font-size="8">0</tspan><tspan dy="-2" font-size="11">, x</tspan><tspan dy="2" font-size="8">1</tspan><tspan dy="-2" font-size="11">)</tspan></text>
+  <circle cx="621" cy="468" r="19" fill="#ffffff" stroke="#60a5fa" stroke-width="1.3" />
+  <path d="M 621 468 L 621 452" stroke="#93c5fd" stroke-width="1.2" stroke-dasharray="2 2" />
+  <path d="M 621 468 L 635 477" stroke="#2563eb" stroke-width="2" stroke-linecap="round" />
+  <path d="M 621 456 A 12 12 0 0 1 631 474" fill="none" stroke="#d97706" stroke-width="1.5" />
+  <text x="621" y="502" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="700" fill="#1e3a8a">高频 · 辨近邻词序</text>
+
+  <!-- Dial 2: Pair 31 -->
+  <rect x="712" y="420" width="150" height="90" rx="10" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.2" />
+  <text x="787" y="438" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#0f766e">子空间 31 (x<tspan dy="2" font-size="8">62</tspan><tspan dy="-2" font-size="11">, x</tspan><tspan dy="2" font-size="8">63</tspan><tspan dy="-2" font-size="11">)</tspan></text>
+  <circle cx="787" cy="468" r="19" fill="#ffffff" stroke="#2dd4bf" stroke-width="1.3" />
+  <path d="M 787 468 L 787 452" stroke="#99f6e4" stroke-width="1.2" stroke-dasharray="2 2" />
+  <path d="M 787 468 L 800 459" stroke="#0d9488" stroke-width="2" stroke-linecap="round" />
+  <path d="M 787 457 A 11 11 0 0 1 796 462" fill="none" stroke="#d97706" stroke-width="1.5" />
+  <text x="787" y="502" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="700" fill="#115e59">中频 · 管句内距离</text>
+
+  <!-- Dial 3: Pair 63 -->
+  <rect x="878" y="420" width="150" height="90" rx="10" fill="#f8f5ff" stroke="#c4b5fd" stroke-width="1.2" />
+  <text x="953" y="438" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#5b21b6">子空间 63 (x<tspan dy="2" font-size="8">126</tspan><tspan dy="-2" font-size="11">, x</tspan><tspan dy="2" font-size="8">127</tspan><tspan dy="-2" font-size="11">)</tspan></text>
+  <circle cx="953" cy="468" r="19" fill="#ffffff" stroke="#a78bfa" stroke-width="1.3" />
+  <path d="M 953 468 L 953 452" stroke="#ddd6fe" stroke-width="1.2" stroke-dasharray="2 2" />
+  <path d="M 953 468 L 958 453" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" />
+  <text x="953" y="502" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="700" fill="#4c1d95">低频 · 管长上下文</text>
+
+  <!-- Bottom note inside RoPE card -->
+  <rect x="546" y="520" width="482" height="30" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+  <text x="787" y="539" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#334155">跨词元同子空间步进角一致 · 跨子空间步进角递减 · 零可训练参数且保持模长不变</text>
+</svg>
