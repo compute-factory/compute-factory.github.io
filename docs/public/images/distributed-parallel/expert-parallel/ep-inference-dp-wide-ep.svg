@@ -1,0 +1,218 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620">
+  <defs>
+    <filter id="soft-shadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="10" flood-color="#222018" flood-opacity="0.05" />
+    </filter>
+    <marker id="arr-teal" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#0d9488" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#d97706" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#2563eb" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#7c3aed" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+  </defs>
+
+  <!-- 外圈暖黄光晕底板 + 18px 留白白色大圆角主卡 -->
+  <rect width="1120" height="620" fill="#fffdf7" />
+  <rect x="18" y="18" width="1084" height="584" rx="22" fill="#ffffff" stroke="#ebe3d0" stroke-width="1.5" filter="url(#soft-shadow)" />
+
+  <!-- 顶部标题 -->
+  <text x="46" y="52" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="400" fill="#925b00" letter-spacing="0.3">MoE Inference Architecture · Attention DP + MoE EP</text>
+  <text x="46" y="82" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#222018">推理部署架构：Attention DP 协同 MoE EP 批次汇聚</text>
+
+  <!-- ==================== 左段：Attention DP (独立 KV Cache) ==================== -->
+  <rect x="42" y="102" width="278" height="424" rx="18" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.4" />
+  <rect x="56" y="114" width="250" height="28" rx="9" fill="#fff8dc" />
+  <text x="181" y="133" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#925b00">① Attention DP (Attn_DP=4)</text>
+
+  <!-- GPU 0 -->
+  <rect x="56" y="154" width="250" height="78" rx="11" fill="#fffdf5" stroke="#e6c665" stroke-width="1.2" />
+  <text x="68" y="172" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#9a3412">GPU 0 · Req Group A</text>
+  <rect x="68" y="182" width="84" height="36" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2" />
+  <text x="110" y="198" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="700" fill="#9a3412">Batch A</text>
+  <text x="110" y="212" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="9" font-weight="400" fill="#9a3412">[B, H]</text>
+  <!-- 分页 KV 格阵 -->
+  <rect x="164" y="182" width="130" height="36" rx="6" fill="#ffffff" stroke="#e6c665" stroke-width="1" />
+  <rect x="170" y="187" width="14" height="11" rx="2" fill="#fed7aa" />
+  <rect x="187" y="187" width="14" height="11" rx="2" fill="#fed7aa" />
+  <rect x="204" y="187" width="14" height="11" rx="2" fill="#fed7aa" />
+  <rect x="170" y="201" width="14" height="11" rx="2" fill="#fed7aa" />
+  <rect x="187" y="201" width="14" height="11" rx="2" fill="#fdba74" />
+  <text x="256" y="204" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="700" fill="#925b00">KV_A</text>
+
+  <!-- GPU 1 -->
+  <rect x="56" y="244" width="250" height="78" rx="11" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.2" />
+  <text x="68" y="262" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#1e40af">GPU 1 · Req Group B</text>
+  <rect x="68" y="272" width="84" height="36" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2" />
+  <text x="110" y="288" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="700" fill="#1e40af">Batch B</text>
+  <text x="110" y="302" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="9" font-weight="400" fill="#1e40af">[B, H]</text>
+  <rect x="164" y="272" width="130" height="36" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1" />
+  <rect x="170" y="277" width="14" height="11" rx="2" fill="#bfdbfe" />
+  <rect x="187" y="277" width="14" height="11" rx="2" fill="#bfdbfe" />
+  <rect x="204" y="277" width="14" height="11" rx="2" fill="#93c5fd" />
+  <rect x="170" y="291" width="14" height="11" rx="2" fill="#bfdbfe" />
+  <rect x="187" y="291" width="14" height="11" rx="2" fill="#bfdbfe" />
+  <text x="256" y="294" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="700" fill="#1d4ed8">KV_B</text>
+
+  <!-- GPU 2 -->
+  <rect x="56" y="334" width="250" height="78" rx="11" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2" />
+  <text x="68" y="352" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#166534">GPU 2 · Req Group C</text>
+  <rect x="68" y="362" width="84" height="36" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2" />
+  <text x="110" y="378" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="700" fill="#166534">Batch C</text>
+  <text x="110" y="392" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="9" font-weight="400" fill="#166534">[B, H]</text>
+  <rect x="164" y="362" width="130" height="36" rx="6" fill="#ffffff" stroke="#86efac" stroke-width="1" />
+  <rect x="170" y="367" width="14" height="11" rx="2" fill="#bbf7d0" />
+  <rect x="187" y="367" width="14" height="11" rx="2" fill="#bbf7d0" />
+  <rect x="204" y="367" width="14" height="11" rx="2" fill="#86efac" />
+  <rect x="170" y="381" width="14" height="11" rx="2" fill="#bbf7d0" />
+  <rect x="187" y="381" width="14" height="11" rx="2" fill="#bbf7d0" />
+  <text x="256" y="384" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="700" fill="#15803d">KV_C</text>
+
+  <!-- GPU 3 -->
+  <rect x="56" y="424" width="250" height="78" rx="11" fill="#f8f5ff" stroke="#c4b5fd" stroke-width="1.2" />
+  <text x="68" y="442" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#5b21b6">GPU 3 · Req Group D</text>
+  <rect x="68" y="452" width="84" height="36" rx="6" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.2" />
+  <text x="110" y="468" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="700" fill="#5b21b6">Batch D</text>
+  <text x="110" y="482" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="9" font-weight="400" fill="#5b21b6">[B, H]</text>
+  <rect x="164" y="452" width="130" height="36" rx="6" fill="#ffffff" stroke="#c4b5fd" stroke-width="1" />
+  <rect x="170" y="457" width="14" height="11" rx="2" fill="#e9d5ff" />
+  <rect x="187" y="457" width="14" height="11" rx="2" fill="#e9d5ff" />
+  <rect x="204" y="457" width="14" height="11" rx="2" fill="#d8b4fe" />
+  <rect x="170" y="471" width="14" height="11" rx="2" fill="#e9d5ff" />
+  <rect x="187" y="471" width="14" height="11" rx="2" fill="#e9d5ff" />
+  <text x="256" y="474" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="700" fill="#6d28d9">KV_D</text>
+
+  <!-- ==================== 中段：Wide-EP 异构通信枢纽 ==================== -->
+  <rect x="352" y="114" width="194" height="28" rx="9" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1" />
+  <text x="449" y="133" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#0f766e">② 双模态 All-to-All</text>
+
+  <!-- 中央枢纽外框，让入线出线精准对齐外框边界 -->
+  <rect x="372" y="196" width="156" height="210" rx="16" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.2" stroke-dasharray="5 3" />
+
+  <!-- 汇聚线：4 卡到中央枢纽外框左边界 -->
+  <path d="M 320 193 C 344 193, 350 236, 370 242" fill="none" stroke="#ea580c" stroke-width="2" stroke-linecap="round" />
+  <path d="M 320 283 C 344 283, 350 278, 370 274" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" />
+  <path d="M 320 373 C 344 373, 350 338, 370 332" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" />
+  <path d="M 320 463 C 344 463, 350 374, 370 364" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" />
+
+  <!-- 中央双模态通信卡 -->
+  <rect x="386" y="212" width="128" height="78" rx="12" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5" />
+  <text x="450" y="234" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#0f766e">Prefill 通道</text>
+  <text x="450" y="254" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="400" fill="#115e59">大包带宽优先</text>
+  <text x="450" y="274" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#0d9488">高吞吐分发</text>
+
+  <rect x="386" y="312" width="128" height="78" rx="12" fill="#f8f5ff" stroke="#7c3aed" stroke-width="1.5" />
+  <text x="450" y="334" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#5b21b6">Decode 通道</text>
+  <text x="450" y="354" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="400" fill="#6d28d9">小包延迟优先</text>
+  <text x="450" y="374" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#7c3aed">低延迟直传</text>
+
+  <!-- 发散线：中央枢纽外框右边界到右段 4 卡 -->
+  <path d="M 528 242 C 550 236, 554 193, 578 193" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" marker-end="url(#arr-teal)" />
+  <path d="M 528 274 C 550 278, 554 283, 578 283" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" marker-end="url(#arr-teal)" />
+  <path d="M 528 332 C 550 338, 554 373, 578 373" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" marker-end="url(#arr-purple)" />
+  <path d="M 528 364 C 550 374, 554 463, 578 463" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" marker-end="url(#arr-purple)" />
+
+  <!-- ==================== 右段：MoE EP 专家汇聚 + 热点冗余 ==================== -->
+  <rect x="584" y="102" width="494" height="424" rx="18" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.4" />
+  <rect x="598" y="114" width="466" height="28" rx="9" fill="#f8f5ff" />
+  <text x="831" y="133" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#6d28d9">③ MoE EP 跨卡批次汇聚（MoE_EP=4）与热点冗余</text>
+
+  <!-- 右上 GPU 0: E0 -->
+  <rect x="598" y="154" width="292" height="78" rx="11" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="610" y="172" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#334155">GPU 0</text>
+  <!-- 4 色增厚矩阵条 -->
+  <rect x="612" y="179" width="76" height="10" rx="2" fill="#fed7aa" stroke="#ea580c" stroke-width="0.9" />
+  <rect x="612" y="190" width="76" height="10" rx="2" fill="#bfdbfe" stroke="#2563eb" stroke-width="0.9" />
+  <rect x="612" y="201" width="76" height="10" rx="2" fill="#bbf7d0" stroke="#16a34a" stroke-width="0.9" />
+  <rect x="612" y="212" width="76" height="10" rx="2" fill="#e9d5ff" stroke="#7c3aed" stroke-width="0.9" />
+  <text x="706" y="206" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="14" font-weight="700" fill="#475569">×</text>
+  <rect x="722" y="178" width="154" height="44" rx="7" fill="#ffffff" stroke="#16a34a" stroke-width="1.4" />
+  <text x="799" y="197" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#15803d">Expert E0 [H, D]</text>
+  <text x="799" y="214" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#166534">汇聚 4 卡词元 [4B, H]</text>
+
+  <!-- 右中 GPU 1: E1 -->
+  <rect x="598" y="244" width="292" height="78" rx="11" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="610" y="262" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#334155">GPU 1</text>
+  <rect x="612" y="269" width="76" height="10" rx="2" fill="#fed7aa" stroke="#ea580c" stroke-width="0.9" />
+  <rect x="612" y="280" width="76" height="10" rx="2" fill="#bfdbfe" stroke="#2563eb" stroke-width="0.9" />
+  <rect x="612" y="291" width="76" height="10" rx="2" fill="#bbf7d0" stroke="#16a34a" stroke-width="0.9" />
+  <rect x="612" y="302" width="76" height="10" rx="2" fill="#e9d5ff" stroke="#7c3aed" stroke-width="0.9" />
+  <text x="706" y="296" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="14" font-weight="700" fill="#475569">×</text>
+  <rect x="722" y="268" width="154" height="44" rx="7" fill="#ffffff" stroke="#16a34a" stroke-width="1.4" />
+  <text x="799" y="287" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#15803d">Expert E1 [H, D]</text>
+  <text x="799" y="304" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#166534">汇聚 4 卡词元 [4B, H]</text>
+
+  <!-- 右下 GPU 2: Hot E2 -->
+  <rect x="598" y="334" width="292" height="78" rx="11" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.4" />
+  <text x="610" y="352" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#b45309">GPU 2 · 热点过载</text>
+  <rect x="612" y="359" width="76" height="10" rx="2" fill="#fed7aa" stroke="#ea580c" stroke-width="0.9" />
+  <rect x="612" y="370" width="76" height="10" rx="2" fill="#bfdbfe" stroke="#2563eb" stroke-width="0.9" />
+  <rect x="612" y="381" width="76" height="10" rx="2" fill="#bbf7d0" stroke="#16a34a" stroke-width="0.9" />
+  <rect x="612" y="392" width="76" height="10" rx="2" fill="#e9d5ff" stroke="#7c3aed" stroke-width="0.9" />
+  <text x="706" y="386" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="14" font-weight="700" fill="#b45309">×</text>
+  <rect x="722" y="358" width="154" height="44" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" />
+  <text x="799" y="377" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#92400e">Hot E2（主副本 50%）</text>
+  <text x="799" y="394" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="10" font-weight="400" fill="#78350f">承接半数热点流量</text>
+
+  <!-- 最底 GPU 3: E3 + 冗余槽位 E2' -->
+  <rect x="598" y="424" width="292" height="78" rx="11" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="610" y="442" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#334155">GPU 3 · 含冗余槽位</text>
+  <rect x="612" y="452" width="76" height="36" rx="5" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.1" />
+  <text x="650" y="474" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="700" fill="#475569">E3 [H, D]</text>
+  <rect x="702" y="450" width="174" height="42" rx="7" fill="#fffbeb" stroke="#d97706" stroke-width="1.4" stroke-dasharray="5 3" />
+  <text x="789" y="468" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#b45309">E2' 冗余副本（50%）</text>
+  <text x="789" y="484" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="10" font-weight="400" fill="#92400e">后台复制热点权重</text>
+
+  <!-- EPLB 分流弧形虚线箭头 (GPU2 E2 -> GPU3 E2') -->
+  <path d="M 878 380 C 916 380, 916 471, 882 471" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="5 3" stroke-linecap="round" marker-end="url(#arr-amber)" />
+  <rect x="920" y="408" width="144" height="38" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.1" />
+  <text x="992" y="424" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#92400e">热点专家分流</text>
+  <text x="992" y="440" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="10" font-weight="400" fill="#78350f">不改路由平摊负载</text>
+
+  <!-- 右侧亮点小视窗：矩阵厚度增益对比 (Memory-Bound -> Compute-Bound) -->
+  <rect x="904" y="154" width="160" height="202" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3" />
+  <text x="984" y="175" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#1d4ed8">解码算术强度跃升</text>
+
+  <!-- 单卡极薄矩阵 [1, H] -->
+  <text x="984" y="196" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="10" font-weight="400" fill="#64748b">单卡解码 [1, H] × W</text>
+  <rect x="920" y="204" width="46" height="6" rx="2" fill="#f87171" />
+  <text x="975" y="211" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#64748b">×</text>
+  <rect x="988" y="200" width="58" height="32" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.1" />
+  <text x="1017" y="220" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="9" font-weight="700" fill="#475569">HBM W</text>
+  <text x="984" y="246" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="9" font-weight="700" fill="#dc2626">Memory-Bound</text>
+
+  <path d="M 984 252 L 984 274" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr-blue)" />
+
+  <!-- Wide-EP 增厚矩阵 [N·B, H] -->
+  <text x="984" y="288" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="9" font-weight="400" fill="#1e40af">MoE EP [N·B, H] × W</text>
+  <rect x="920" y="294" width="46" height="8" rx="1" fill="#fed7aa" stroke="#ea580c" stroke-width="0.7" />
+  <rect x="920" y="302" width="46" height="8" rx="1" fill="#bfdbfe" stroke="#2563eb" stroke-width="0.7" />
+  <rect x="920" y="310" width="46" height="8" rx="1" fill="#bbf7d0" stroke="#16a34a" stroke-width="0.7" />
+  <rect x="920" y="318" width="46" height="8" rx="1" fill="#e9d5ff" stroke="#7c3aed" stroke-width="0.7" />
+  <text x="975" y="315" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#1d4ed8">×</text>
+  <rect x="988" y="294" width="58" height="32" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1.3" />
+  <text x="1017" y="314" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="9" font-weight="700" fill="#1d4ed8">HBM W</text>
+  <text x="984" y="344" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="10" font-weight="700" fill="#15803d">高算力利用率区</text>
+
+  <!-- 底部简洁图形图例 -->
+  <rect x="42" y="538" width="1036" height="44" rx="12" fill="#fffdf5" stroke="#ebe3d0" stroke-width="1.2" />
+  <rect x="64" y="552" width="16" height="14" rx="2" fill="#fed7aa" />
+  <rect x="83" y="552" width="16" height="14" rx="2" fill="#bfdbfe" />
+  <text x="108" y="564" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#5c430d">独立分页 KV（零复制）</text>
+
+  <rect x="274" y="551" width="18" height="18" rx="4" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.3" />
+  <text x="300" y="564" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#5c430d">Prefill 高吞吐通道</text>
+
+  <rect x="444" y="551" width="18" height="18" rx="4" fill="#f8f5ff" stroke="#7c3aed" stroke-width="1.3" />
+  <text x="470" y="564" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#5c430d">Decode 低延迟直传</text>
+
+  <rect x="642" y="551" width="22" height="18" rx="4" fill="#fffbeb" stroke="#d97706" stroke-width="1.3" stroke-dasharray="4 2" />
+  <text x="672" y="564" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#5c430d">热点冗余专家槽位</text>
+
+  <text x="844" y="564" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#925b00">计算完毕经 Combine 返还各卡</text>
+</svg>
