@@ -194,9 +194,9 @@ export const curriculum: Record<string, Chapter[]> = {
     {
       slug: 'single-gpu-training',
       title: '单卡训练与显存账本',
-      summary: '把一次训练循环的计算和显存彻底算清楚，从 16N 与 18N 的显存构成开始。',
-      status: 'planned',
-      items: ['训练闭环：前向传播、损失计算、反向传播与优化器更新', '混合精度训练：FP32、FP16（Loss Scaling）与 BF16 的数值边界', '训练显存的四块构成：权重、梯度、优化器状态与激活值（16N / 18N 拆账）', '梯度累积与等效 Batch Size', '最小训练循环的峰值显存实测与理论值对照'],
+      summary: '拆解单卡大模型训练的核心闭环：前反向计算、样本供给、FP16 与 BF16 混合精度、16N 静态显存账本与激活膨胀、梯度累积、检查点恢复，以及基于 nanochat 的单卡实测对照。',
+      status: 'published',
+      items: ['单步训练闭环', '混合精度训练：FP32、FP16 与 BF16', '训练显存账本：16N 与激活膨胀', '梯度累积', '检查点恢复', '基于 nanochat 的单卡实测'],
     },
     {
       slug: 'training-profiling',
