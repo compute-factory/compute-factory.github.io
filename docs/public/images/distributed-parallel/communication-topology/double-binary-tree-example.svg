@@ -1,132 +1,199 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 840" width="1360" height="840">
   <defs>
     <filter id="soft-shadow" x="-4%" y="-4%" width="108%" height="110%">
-      <feDropShadow dx="0" dy="4" stdDeviation="10" flood-color="#222018" flood-opacity="0.05" />
+      <feDropShadow dx="0" dy="4" stdDeviation="10" flood-color="#222018" flood-opacity="0.05"/>
     </filter>
-    <marker id="arr-teal" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#0d9488" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    <marker id="arr-teal" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#0d9488" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
     </marker>
-    <marker id="arr-blue" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#2563eb" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    <marker id="arr-amber" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#d97706" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
     </marker>
-    <marker id="arr-amber" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#d97706" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    <marker id="arr-blue" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
     </marker>
   </defs>
 
-  <!-- 外圈暖黄光晕底板 + 18px 留白白色大圆角主卡 -->
-  <rect width="1120" height="620" fill="#fffdf7" />
-  <rect x="18" y="18" width="1084" height="584" rx="22" fill="#ffffff" stroke="#ebe3d0" stroke-width="1.5" filter="url(#soft-shadow)" />
+  <!-- 外圈暖黄光晕底板 + 白色圆角主卡 -->
+  <rect width="1360" height="840" fill="#fffdf7"/>
+  <rect x="20" y="18" width="1320" height="804" rx="22" fill="#ffffff" stroke="#ebe3d0" stroke-width="1.5" filter="url(#soft-shadow)"/>
 
   <!-- 顶部标题 -->
-  <text x="48" y="52" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="400" fill="#925b00" letter-spacing="0.3">NCCL Double Binary Tree · Complementary Role Flip &amp; 4-Rank Concrete Data Split Example</text>
-  <text x="48" y="82" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#222018">双二叉树算法：张量对半切分（S/2 + S/2）在两棵互补树上的并发归约广播算例与跳数对比</text>
+  <text x="46" y="52" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="700" fill="#925b00" letter-spacing="0.2">NCCL Double Binary Tree · Step 0 Half-Split + Parallel Up-Tree Reduce / Down-Tree Broadcast &amp; 64-GPU Comparison</text>
+  <text x="46" y="82" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#222018">双二叉树算法：初始对半切分（Step 0）→ 两棵互补树并发归约与广播 → 终态拼合与 64 卡耗时对比</text>
 
-  <!-- 左栏：Tree 1 同步前半块 A (8 MB) -->
-  <rect x="48" y="102" width="332" height="474" rx="18" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.4" />
-  <rect x="66" y="116" width="296" height="30" rx="9" fill="#f0fdfa" />
-  <text x="214" y="136" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13.5" font-weight="700" fill="#0f766e">区域 A：树 T1 处理前半块 A（大小 S/2 = 8 MB）</text>
+  <!-- ==================== 顶部通栏：Step 0 纯初始状态与对半切分 (x=46, y=102, w=864, h=96) ==================== -->
+  <rect x="46" y="102" width="864" height="96" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <rect x="60" y="112" width="836" height="24" rx="6" fill="#f1f5f9"/>
+  <text x="478" y="129" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700" fill="#334155">① 初始状态与对半切分（<tspan font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11.5">Step 0</tspan>：尚未做加法，每卡 16 MB 拆成前半块 A = 8 MB 走树 T1、后半块 B = 8 MB 走树 T2）</text>
 
-  <text x="214" y="164" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#0f766e">偶数 Rank (0, 2) 作内部节点，奇数 (1, 3) 作叶子</text>
+  <!-- 4 张卡的纯初始切分块 -->
+  <rect x="60" y="144" width="198" height="44" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.3"/>
+  <text x="159" y="162" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700" fill="#925b00">Rank 0: [1, 2 | 3, 4]</text>
+  <text x="159" y="179" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="700" fill="#0f766e">A0=[1,2]  <tspan fill="#1d4ed8">B0=[3,4]</tspan></text>
 
-  <!-- Tree 1 Root: Rank 0 -->
-  <rect x="124" y="180" width="180" height="50" rx="10" fill="#fff8dc" stroke="#d97706" stroke-width="1.6" />
-  <text x="214" y="200" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#925b00">Rank 0 (T1 根)</text>
-  <text x="214" y="218" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="400" fill="#5c430d">A0=[1,2] → [1111,2222]</text>
+  <rect x="272" y="144" width="198" height="44" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="371" y="162" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1d4ed8">Rank 1: [10,20 | 30,40]</text>
+  <text x="371" y="179" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="700" fill="#0f766e">A1=[10,20]  <tspan fill="#1d4ed8">B1=[30,40]</tspan></text>
 
-  <!-- Tree 1 Internal: Rank 2 -->
-  <rect x="124" y="270" width="180" height="50" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6" />
-  <text x="214" y="290" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#166534">Rank 2 (T1 内部)</text>
-  <text x="214" y="308" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="400" fill="#14532d">A2=[100,200] → [1110,2220]</text>
+  <rect x="484" y="144" width="202" height="44" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.3"/>
+  <text x="585" y="162" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#166534">Rank 2: [100,200 | 300,400]</text>
+  <text x="585" y="179" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0f766e">A2=[100,200] <tspan fill="#1d4ed8">B2=[300,400]</tspan></text>
 
-  <!-- Tree 1 Leaves: Rank 1 & Rank 3 -->
-  <rect x="68" y="362" width="132" height="50" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.3" />
-  <text x="134" y="382" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#334155">Rank 1 (T1 叶子)</text>
-  <text x="134" y="400" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="400" fill="#475569">A1 = [10, 20]</text>
+  <rect x="700" y="144" width="196" height="44" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.3"/>
+  <text x="798" y="162" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.2" font-weight="700" fill="#6d28d9">Rank 3: [1k,2k | 3k,4k]</text>
+  <text x="798" y="179" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="9" font-weight="700" fill="#0f766e">A3=[1000,2000] <tspan fill="#1d4ed8">B3=[3000,4000]</tspan></text>
 
-  <rect x="228" y="362" width="132" height="50" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.3" />
-  <text x="294" y="382" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#334155">Rank 3 (T1 叶子)</text>
-  <text x="294" y="400" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="400" fill="#475569">A3 = [1000, 2000]</text>
+  <!-- ==================== 区域 A：树 T1 处理前半块 A (x=46, y=212, w=424, h=512) ==================== -->
+  <rect x="46" y="212" width="424" height="512" rx="16" fill="#fffefb" stroke="#99f6e4" stroke-width="1.5"/>
+  <rect x="62" y="224" width="392" height="30" rx="8" fill="#f0fdfa"/>
+  <text x="258" y="244" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13.5" font-weight="700" fill="#0f766e">② 树 T1 并发通道：同步前半块 A（8 MB）</text>
+  <text x="258" y="272" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#0f766e">偶数 Rank (0, 2) 作内部节点，奇数 (1, 3) 作底层叶子</text>
 
-  <!-- Edges in Tree 1 -->
-  <line x1="214" y1="270" x2="214" y2="230" stroke="#0d9488" stroke-width="2" />
-  <line x1="134" y1="362" x2="184" y2="320" stroke="#0d9488" stroke-width="2" />
-  <line x1="294" y1="362" x2="244" y2="320" stroke="#0d9488" stroke-width="2" />
+  <!-- T1 Root: Rank 0 -->
+  <rect x="128" y="286" width="260" height="60" rx="10" fill="#fff8dc" stroke="#d97706" stroke-width="1.8"/>
+  <text x="258" y="306" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#925b00"><tspan font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace">Rank 0</tspan>（T1 根节点）</text>
+  <text x="258" y="324" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="400" fill="#5c430d">初始 <tspan font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace">A0=[1,2]</tspan> + 收到 <tspan font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace">[1110,2220]</tspan></text>
+  <text x="258" y="340" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#b91c1c">上行第 2 跳得全和 <tspan font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace">[1111, 2222]</tspan></text>
 
-  <!-- T1 说明框 -->
-  <rect x="66" y="428" width="296" height="132" rx="11" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.2" />
-  <text x="80" y="450" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#0f766e">T1 步进（前半块 A = 8 MB）：</text>
-  <text x="80" y="472" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="400" fill="#134e4a">1. 上行归约：叶子 R1、R3 发给父节点 R2，</text>
-  <text x="80" y="492" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="400" fill="#134e4a">   R2 累加得 [1110, 2220] 发给 T1 根 R0，</text>
-  <text x="80" y="512" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="400" fill="#134e4a">   R0 加上 [1, 2] 得前半块总和 [1111, 2222]</text>
-  <text x="80" y="534" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#0f766e">2. 下行广播：R0 → R2 → (R1, R3) 下发 8 MB</text>
+  <!-- T1 Internal: Rank 2 -->
+  <rect x="128" y="394" width="260" height="60" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="258" y="414" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#166534"><tspan font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace">Rank 2</tspan>（T1 内部节点）</text>
+  <text x="258" y="432" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="400" fill="#14532d">初始 <tspan font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace">A2=[100,200]</tspan> + 收到 <tspan font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace">A1, A3</tspan></text>
+  <text x="258" y="448" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#0f766e">上行第 1 跳得子树和 <tspan font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace">[1110, 2220]</tspan></text>
 
-  <!-- 中栏：Tree 2 同步后半块 B (8 MB) -->
-  <rect x="396" y="102" width="332" height="474" rx="18" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.4" />
-  <rect x="414" y="116" width="296" height="30" rx="9" fill="#eff6ff" />
-  <text x="562" y="136" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13.5" font-weight="700" fill="#1d4ed8">区域 B：树 T2 处理后半块 B（大小 S/2 = 8 MB）</text>
+  <!-- T1 Leaves: Rank 1 & Rank 3 -->
+  <rect x="66" y="506" width="176" height="52" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.4"/>
+  <text x="154" y="527" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#334155"><tspan font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace">Rank 1</tspan>（T1 叶子）</text>
+  <text x="154" y="546" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#0f766e">发出 A1 = [10, 20]</text>
 
-  <text x="562" y="164" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#1d4ed8">角色翻转：奇数 (3, 1) 作内部节点，偶数 (0, 2) 作叶子</text>
+  <rect x="274" y="506" width="176" height="52" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.4"/>
+  <text x="362" y="527" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#334155"><tspan font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace">Rank 3</tspan>（T1 叶子）</text>
+  <text x="362" y="546" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0f766e">发出 A3 = [1000, 2000]</text>
 
-  <!-- Tree 2 Root: Rank 3 -->
-  <rect x="472" y="180" width="180" height="50" rx="10" fill="#f8f5ff" stroke="#7c3aed" stroke-width="1.6" />
-  <text x="562" y="200" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#6d28d9">Rank 3 (T2 根)</text>
-  <text x="562" y="218" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="400" fill="#581c87">B3=[3000,4000] → [3333,4444]</text>
+  <!-- T1 双向上下行箭头：左实线=上行归约，右虚线=下行广播 -->
+  <!-- R2 <-> R0 -->
+  <line x1="244" y1="392" x2="244" y2="352" stroke="#0d9488" stroke-width="2" marker-end="url(#arr-teal)"/>
+  <text x="180" y="376" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="700" fill="#0f766e">↑ 上行第 2 跳</text>
+  <line x1="272" y1="348" x2="272" y2="388" stroke="#d97706" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-amber)"/>
+  <text x="336" y="376" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="700" fill="#b45309">↓ 下行广播 8 MB</text>
 
-  <!-- Tree 2 Internal: Rank 1 -->
-  <rect x="472" y="270" width="180" height="50" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6" />
-  <text x="562" y="290" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#1d4ed8">Rank 1 (T2 内部)</text>
-  <text x="562" y="308" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="400" fill="#1e3a8a">B1=[30,40] → [333,444]</text>
+  <!-- R1 -> R2 & R2 -> R1 -->
+  <line x1="154" y1="504" x2="206" y2="458" stroke="#0d9488" stroke-width="2" marker-end="url(#arr-teal)"/>
+  <line x1="224" y1="456" x2="174" y2="502" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr-amber)"/>
 
-  <!-- Tree 2 Leaves: Rank 0 & Rank 2 -->
-  <rect x="416" y="362" width="132" height="50" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.3" />
-  <text x="482" y="382" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#334155">Rank 0 (T2 叶子)</text>
-  <text x="482" y="400" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="400" fill="#475569">B0 = [3, 4]</text>
+  <!-- R3 -> R2 & R2 -> R3 -->
+  <line x1="362" y1="504" x2="310" y2="458" stroke="#0d9488" stroke-width="2" marker-end="url(#arr-teal)"/>
+  <line x1="292" y1="456" x2="342" y2="502" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr-amber)"/>
 
-  <rect x="576" y="362" width="132" height="50" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.3" />
-  <text x="642" y="382" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#334155">Rank 2 (T2 叶子)</text>
-  <text x="642" y="400" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="400" fill="#475569">B2 = [300, 400]</text>
+  <text x="116" y="482" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="10" font-weight="700" fill="#0f766e">↑ 上行第 1 跳</text>
+  <text x="402" y="482" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="10" font-weight="700" fill="#b45309">↓ 广播回叶子</text>
 
-  <!-- Edges in Tree 2 -->
-  <line x1="562" y1="270" x2="562" y2="230" stroke="#2563eb" stroke-width="2" stroke-dasharray="5 3" />
-  <line x1="482" y1="362" x2="532" y2="320" stroke="#2563eb" stroke-width="2" stroke-dasharray="5 3" />
-  <line x1="642" y1="362" x2="592" y2="320" stroke="#2563eb" stroke-width="2" stroke-dasharray="5 3" />
+  <!-- T1 步进说明框 -->
+  <rect x="62" y="574" width="392" height="134" rx="10" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.2"/>
+  <text x="78" y="597" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#0f766e">T1 逐跳步进（同步前半块 A = 8 MB）：</text>
+  <text x="78" y="620" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="400" fill="#134e4a">上行第 1 跳：R1, R3 发给 R2，得 <tspan font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-weight="700">[1110, 2220]</tspan></text>
+  <text x="78" y="643" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="400" fill="#134e4a">上行第 2 跳：R2 发给根 R0，得 <tspan font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-weight="700" fill="#b91c1c">[1111, 2222]</tspan></text>
+  <text x="78" y="666" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#b45309">下行广播 2 跳：R0 → R2 → (R1, R3) 下发 8 MB</text>
+  <text x="78" y="692" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#475569">全组 4 卡均获得前半块完整和 <tspan font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-weight="700">[1111, 2222]</tspan></text>
 
-  <!-- T2 说明框 -->
-  <rect x="414" y="428" width="296" height="132" rx="11" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" />
-  <text x="428" y="450" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#1d4ed8">T2 步进（后半块 B = 8 MB，与 T1 同时执行）：</text>
-  <text x="428" y="472" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="400" fill="#1e3a8a">1. 上行归约：叶子 R0、R2 发给父节点 R1，</text>
-  <text x="428" y="492" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="400" fill="#1e3a8a">   R1 累加得 [333, 444] 发给 T2 根 R3，</text>
-  <text x="428" y="512" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="400" fill="#1e3a8a">   R3 加上 [3000, 4000] 得后半块总和 [3333, 4444]</text>
-  <text x="428" y="534" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#1d4ed8">2. 下行广播：R3 → R1 → (R0, R2) 下发 8 MB</text>
+  <!-- ==================== 区域 B：树 T2 处理后半块 B (x=486, y=212, w=424, h=512) ==================== -->
+  <rect x="486" y="212" width="424" height="512" rx="16" fill="#fffefb" stroke="#93c5fd" stroke-width="1.5"/>
+  <rect x="502" y="224" width="392" height="30" rx="8" fill="#eff6ff"/>
+  <text x="698" y="244" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13.5" font-weight="700" fill="#1d4ed8">③ 树 T2 并发通道：同步后半块 B（8 MB）</text>
+  <text x="698" y="272" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#1d4ed8">角色翻转：奇数 Rank (3, 1) 作内部节点，偶数 (0, 2) 作叶子</text>
 
-  <!-- 右栏：双树互补满带宽原理与大规模跳数对比 -->
-  <rect x="744" y="102" width="328" height="474" rx="18" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.4" />
-  <rect x="762" y="116" width="292" height="30" rx="9" fill="#fff8dc" />
-  <text x="908" y="136" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13.5" font-weight="700" fill="#925b00">区域 C：标准公式与 64 卡耗时算例对比</text>
+  <!-- T2 Root: Rank 3 -->
+  <rect x="568" y="286" width="260" height="60" rx="10" fill="#f8f5ff" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="698" y="306" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#6d28d9"><tspan font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace">Rank 3</tspan>（T2 根节点）</text>
+  <text x="698" y="324" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="400" fill="#581c87">初始 <tspan font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace">B3=[3000,4000]</tspan> + <tspan font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace">[333,444]</tspan></text>
+  <text x="698" y="340" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#b91c1c">上行第 2 跳得全和 <tspan font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace">[3333, 4444]</tspan></text>
 
-  <!-- 公式卡片 -->
-  <rect x="762" y="158" width="292" height="176" rx="12" fill="#ffffff" stroke="#e6c665" stroke-width="1.4" />
-  <text x="776" y="180" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700" fill="#925b00">1. 双二叉树标准代价公式</text>
-  <text x="776" y="203" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="400" fill="#5c430d">• 串行跳数：上行 log2(N) + 下行 log2(N)</text>
-  <text x="784" y="222" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#0f766e">H_Tree = 2 × log2(N)</text>
-  <text x="776" y="244" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="400" fill="#5c430d">• 单卡收发流量（T1 传 S/2 + T2 传 S/2，上下行）：</text>
-  <text x="784" y="263" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#0f766e">V_Tree = 2 × (S/2 + S/2) = 2S (算例 32 MB)</text>
-  <text x="776" y="285" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="400" fill="#5c430d">• 端到端理论耗时公式：</text>
-  <text x="784" y="305" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="700" fill="#925b00">T_Tree = 2·log2(N)·α + 2S / B_bus</text>
-  <text x="776" y="324" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#475569">（两块拼合后每卡均获得 [1111,2222,3333,4444]）</text>
+  <!-- T2 Internal: Rank 1 -->
+  <rect x="568" y="394" width="260" height="60" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="698" y="414" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#1d4ed8"><tspan font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace">Rank 1</tspan>（T2 内部节点）</text>
+  <text x="698" y="432" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="400" fill="#1e3a8a">初始 <tspan font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace">B1=[30,40]</tspan> + 收到 <tspan font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace">B0, B2</tspan></text>
+  <text x="698" y="448" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#1d4ed8">上行第 1 跳得子树和 <tspan font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace">[333, 444]</tspan></text>
 
-  <!-- 64 卡对比算例卡片 -->
-  <rect x="762" y="348" width="292" height="212" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4" />
-  <text x="776" y="370" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700" fill="#166534">2. 为什么大集群必须用 Tree？（N = 64 卡算例）</text>
-  <text x="776" y="392" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#14532d">设 N = 64 卡，单跳延迟 α = 5 μs，S = 1 MB 小张量，</text>
-  <text x="776" y="410" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#14532d">跨机带宽 B_bus = 25 GB/s（传输项约 0.08 ms）：</text>
+  <!-- T2 Leaves: Rank 0 & Rank 2 -->
+  <rect x="506" y="506" width="176" height="52" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.4"/>
+  <text x="594" y="527" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#334155"><tspan font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace">Rank 0</tspan>（T2 叶子）</text>
+  <text x="594" y="546" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#1d4ed8">发出 B0 = [3, 4]</text>
 
-  <text x="776" y="436" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#b91c1c">• Ring 算法（H = 2(N-1) = 126 跳）：</text>
-  <text x="784" y="456" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="700" fill="#b91c1c">T_lat = 126 × 5 μs = 630 μs = 0.63 ms</text>
-  <text x="784" y="474" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="400" fill="#7f1d1d">总耗时 T_Ring ≈ 0.63 + 0.08 = 0.71 ms</text>
+  <rect x="714" y="506" width="176" height="52" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.4"/>
+  <text x="802" y="527" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#334155"><tspan font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace">Rank 2</tspan>（T2 叶子）</text>
+  <text x="802" y="546" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#1d4ed8">发出 B2 = [300, 400]</text>
 
-  <text x="776" y="502" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#0f766e">• 双二叉树（H = 2·log2(64) = 12 跳）：</text>
-  <text x="784" y="522" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0f766e">T_lat = 12 × 5 μs = 60 μs = 0.06 ms</text>
-  <text x="784" y="542" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="700" fill="#166534">总耗时 T_Tree ≈ 0.06 + 0.08 = 0.14 ms (快 5 倍)</text>
+  <!-- T2 双向上下行箭头 -->
+  <line x1="684" y1="392" x2="684" y2="352" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <text x="620" y="376" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="700" fill="#1d4ed8">↑ 上行第 2 跳</text>
+  <line x1="712" y1="348" x2="712" y2="388" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-purple)"/>
+  <text x="776" y="376" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="700" fill="#6d28d9">↓ 下行广播 8 MB</text>
+
+  <line x1="594" y1="504" x2="646" y2="458" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <line x1="664" y1="456" x2="614" y2="502" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr-purple)"/>
+
+  <line x1="802" y1="504" x2="750" y2="458" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <line x1="732" y1="456" x2="782" y2="502" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr-purple)"/>
+
+  <text x="556" y="482" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="10" font-weight="700" fill="#1d4ed8">↑ 上行第 1 跳</text>
+  <text x="842" y="482" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="10" font-weight="700" fill="#6d28d9">↓ 广播回叶子</text>
+
+  <!-- T2 步进说明框 -->
+  <rect x="502" y="574" width="392" height="134" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="518" y="597" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#1d4ed8">T2 逐跳步进（与 T1 同时并发，同步后半块 B = 8 MB）：</text>
+  <text x="518" y="620" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="400" fill="#1e3a8a">上行第 1 跳：R0, R2 发给 R1，得 <tspan font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-weight="700">[333, 444]</tspan></text>
+  <text x="518" y="643" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="400" fill="#1e3a8a">上行第 2 跳：R1 发给根 R3，得 <tspan font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-weight="700" fill="#b91c1c">[3333, 4444]</tspan></text>
+  <text x="518" y="666" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#6d28d9">下行广播 2 跳：R3 → R1 → (R0, R2) 下发 8 MB</text>
+  <text x="518" y="692" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#475569">全组 4 卡均获得后半块完整和 <tspan font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-weight="700">[3333, 4444]</tspan></text>
+
+  <!-- ==================== 底部通栏：④ 终态拼合结果 (x=46, y=738, w=864, h=60) ==================== -->
+  <rect x="46" y="738" width="864" height="60" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="478" y="762" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#166534">④ 终态本地拼合：T1 与 T2 并发完成后，全部 4 卡拼齐完整的 16 MB 归约结果</text>
+  <text x="478" y="785" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#14532d">R0 = R1 = R2 = R3 = [A: 1111, 2222  |  B: 3333, 4444]  (全双工带宽利用率 100%)</text>
+
+  <!-- ==================== 右侧区域 C：标准公式与 64 卡对比算例 (x=928, y=102, w=386, h=696) ==================== -->
+  <rect x="928" y="102" width="386" height="696" rx="18" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.4"/>
+  <rect x="946" y="116" width="350" height="32" rx="9" fill="#fff8dc"/>
+  <text x="1121" y="137" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#925b00">区域 C：标准代价公式与 64 卡对比</text>
+
+  <!-- 子卡 1：标准代价公式 -->
+  <rect x="946" y="164" width="350" height="270" rx="12" fill="#ffffff" stroke="#e6c665" stroke-width="1.4"/>
+  <text x="964" y="190" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13.5" font-weight="700" fill="#925b00">1. 双二叉树标准代价公式</text>
+
+  <text x="964" y="218" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#5c430d">对数级串行跳数（上行 + 下行各 log2 N）：</text>
+  <text x="972" y="240" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#0f766e">H_DBTree = 2 × log2(N)</text>
+
+  <text x="964" y="272" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#5c430d">单卡稳态收发流量（T1 与 T2 叠加）：</text>
+  <text x="972" y="294" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0f766e">V_DBTree = 2×(S/2) + 2×(S/2) = 2S</text>
+  <text x="972" y="314" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#64748b">（每卡在两棵树中分别任内部节点与叶子）</text>
+
+  <text x="964" y="346" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#5c430d">端到端理论耗时方程：</text>
+  <rect x="964" y="358" width="314" height="36" rx="8" fill="#fff8dc" stroke="#e6c665" stroke-width="1"/>
+  <text x="1121" y="381" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700" fill="#925b00">T_DBTree = 2·log2(N)·α + 2S / B_bus</text>
+
+  <text x="964" y="418" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#0f766e">4 卡 16 MB 算例：稳态单卡流量 2S = 32 MB</text>
+
+  <!-- 子卡 2：64 卡对比算例 -->
+  <rect x="946" y="452" width="350" height="328" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4"/>
+  <text x="964" y="478" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13.5" font-weight="700" fill="#166534">2. 大集群耗时对比（<tspan font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12.5">N = 64</tspan> 卡算例）</text>
+  <text x="964" y="504" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="400" fill="#14532d">条件：单跳延迟 <tspan font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace">α = 5 μs</tspan>，小张量 <tspan font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace">S = 1 MB</tspan>，</text>
+  <text x="964" y="524" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="400" fill="#14532d">跨机带宽 <tspan font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace">B_bus = 25 GB/s</tspan>（传输项约 0.08 ms）</text>
+
+  <!-- Ring 对比块 -->
+  <rect x="964" y="542" width="314" height="96" rx="9" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/>
+  <text x="978" y="564" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#b91c1c">Ring 环状算法（<tspan font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11">H = 2(64-1) = 126</tspan> 跳）</text>
+  <text x="978" y="588" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="400" fill="#7f1d1d">延迟项：<tspan font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-weight="700">126 × 5 μs = 0.630 ms</tspan></text>
+  <text x="978" y="610" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#b91c1c">总耗时：<tspan font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace">0.630 + 0.079 = 0.709 ms</tspan></text>
+  <text x="978" y="629" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="400" fill="#991b1b">延迟项占总耗时 88.9%，成为绝对瓶颈</text>
+
+  <!-- DBTree 对比块 -->
+  <rect x="964" y="652" width="314" height="108" rx="9" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="978" y="674" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#166534">双二叉树算法（<tspan font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11">H = 2·log2(64) = 12</tspan> 跳）</text>
+  <text x="978" y="698" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="400" fill="#14532d">延迟项：<tspan font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-weight="700">12 × 5 μs = 0.060 ms</tspan></text>
+  <text x="978" y="720" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#166534">总耗时：<tspan font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace">0.060 + 0.080 = 0.140 ms</tspan></text>
+  <text x="978" y="744" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#0f766e">结论：比 Ring 快 5 倍（跳数缩至 1/10.5）</text>
 </svg>
