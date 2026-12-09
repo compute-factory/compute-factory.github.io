@@ -17,8 +17,8 @@
   <rect x="18" y="18" width="1084" height="584" rx="22" fill="#ffffff" stroke="#ebe3d0" stroke-width="1.5" filter="url(#soft-shadow)" />
 
   <!-- 顶部标题 -->
-  <text x="50" y="56" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="400" fill="#925b00" letter-spacing="0.3">Batching Granularity · Request-Level vs Iteration-Level</text>
-  <text x="50" y="88" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#222018" letter-spacing="-0.3">静态批处理与迭代级调度的槽位占用对比（3 槽位并发示例）</text>
+  <text x="50" y="56" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="400" fill="#925b00" letter-spacing="0.3">Batching Granularity · Static vs Continuous Batching</text>
+  <text x="50" y="88" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#222018" letter-spacing="-0.3">静态批处理与连续批处理的槽位占用对比（3 槽位并发示例）</text>
 
   <!-- 图例 -->
   <rect x="688" y="70" width="16" height="16" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" />
@@ -85,11 +85,11 @@
   <rect x="728" y="256" width="226" height="30" rx="8" fill="#f5f5f4" stroke="#d6d3d1" stroke-width="1.1" />
   <text x="841" y="276" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#78716c">等待下一批请求</text>
 
-  <!-- 下半区：迭代级调度 -->
+  <!-- 下半区：连续批处理 -->
   <rect x="48" y="336" width="1024" height="222" rx="18" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.4" />
-  <rect x="68" y="352" width="332" height="30" rx="9" fill="#f0fdfa" />
-  <text x="234" y="372" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#0f766e">迭代级调度（Iteration-Level Scheduling）</text>
-  <text x="418" y="372" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#78716c">每步前向后重新编排：任意请求结束立即释放槽位，排队请求下一迭代即接入</text>
+  <rect x="68" y="352" width="316" height="30" rx="9" fill="#f0fdfa" />
+  <text x="226" y="372" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#0f766e">连续批处理（Continuous Batching）</text>
+  <text x="402" y="372" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#78716c">每步前向后重新编排：任意请求结束立即释放槽位，排队请求下一迭代即接入</text>
 
   <!-- 左侧槽位标签（下） -->
   <text x="72" y="420" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#57534e">Slot 1</text>

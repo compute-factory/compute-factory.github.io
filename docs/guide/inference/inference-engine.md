@@ -1,9 +1,9 @@
 ---
-title: 推理引擎与服务
+title: 推理引擎
 description: 拆解推理引擎从 HTTP 入口、多进程调度到 GPU 执行与流式返回的分工，并动手跑通第一个 OpenAI 兼容推理服务。
 ---
 
-# 推理引擎与服务
+# 推理引擎
 
 在《推理原理》中，模型完成一次自回归生成需要经历预填充（Prefill）与解码（Decode）两个阶段，并用键值缓存（KV Cache）保存历史注意力状态。然而，在终端脚本里用 PyTorch 或 Hugging Face `transformers` 跑通单条提示词，距离对外提供低延迟、高并发的在线服务还有一条很宽的工程鸿沟。面向多用户并发请求时，谁负责承接网络长连接、谁负责在显存有限的前提下动态组批、谁负责把权重与 KV Cache 常驻显存并隔离 CPU 调度开销，决定了推理系统的吞吐上限与服务稳定性。
 
@@ -81,40 +81,12 @@ description: 拆解推理引擎从 HTTP 入口、多进程调度到 GPU 执行�
 
 *图 3：单条流式请求穿越 API Server、EngineCore 与 GPU Worker 三个进程域的六阶段数据流转路径。*
 
-1. **① 路由解析与校验（API Server）**：FastAPI 收到 `POST /v1/chat/completions` 请求，校验模型名、采样参数（`temperature`、`max_tokens`、`stream`）合法性，并为该请求分配全局唯一标识 `request_id`。
-2. **② 模板渲染与分词（API Server）**：前端按模型自带的聊天模板（Chat Template）将多轮 `messages` 拼接为带角色标记的字符串，调用 Tokenizer 将文本切分为整型词元序列 `token_ids`（例如本例在 Qwen3 词表下被编码为 20 个输入词元）。随后封装为内部请求消息，经 ZMQ 异步投递给 EngineCore。
-3. **③ 请求入队与组批调度（EngineCore）**：EngineCore 将新请求放入等待队列（`waiting_queue`）。在下一轮调度步开始时，调度器（Scheduler）检查当前显存块余量，决定把哪些等待请求纳入本次计算批次（Batch），并向 KV Cache 管理器申请对应的逻辑块映射表，生成本步的调度计划（Scheduler Output）。
-4. **④ 模型前向执行与词元采样（GPU Worker）**：Worker 收到调度计划后，由 `ModelRunner` 把本批次所有请求的输入词元 ID、位置索引与 KV Cache 块表整理为 GPU 张量，送入 Transformer 各层完成前向计算（首步执行 Prefill 计算全部 20 个输入词元的 KV 状态，后续每步执行 Decode 仅算 1 个新词元）。最后采样器（Sampler）根据输出 Logits 与采样参数选出下一个词元 ID（`next_token_id`）。
-5. **⑤ 状态更新与终止判定（EngineCore）**：Worker 将本步采样得到的 `next_token_id` 回传给 EngineCore。EngineCore 将其追加到对应请求的生成序列中，检查是否命中终止词元（End-of-Sequence, EOS）或达到 `max_tokens` 上限：若已终止，立刻归还该请求占用的全部 KV Cache 显存块并移出运行队列；若未终止，则沿图 3 中心紫色虚线留在运行队列中等待下一轮步进。同时，本步新产出的 `token_id` 会立刻经 ZMQ 异步发回 API Server。
-6. **⑥ 增量反分词与 SSE 推流（API Server）**：API Server 收到 `token_id` 后，调用增量反分词器将其还原为新增文本片段（例如 `"KV"`、`" Cache"`），包装成一条标准的事件流帧推送给客户端。全部词元生成完毕后，再发送包含 `finish_reason: "stop"` 的结束帧与 `data: [DONE]` 标记，关闭本次流式响应。
-
-::: details 点击展开：算法 1（EngineCore 主调度循环的最小抽象）
-
-> **算法 1：推理引擎核心步进循环（EngineCore Step Loop）**（综合参考：[vLLM V1 EngineCore](https://docs.vllm.ai/en/latest/design/arch_overview/) 与 [nano-vLLM](https://github.com/GeeeekExplorer/nano-vllm)）
-> - **输入**：来自 ZMQ 的新到达请求流 $\mathcal{Q}_{\text{in}}$，最大批词元预算 $B_{\max}$，空闲 KV 块池 $\mathcal{F}$
-> - **输出**：每步向前端回传的增量词元输出集合 $\mathcal{O}_t$
->
-> 1. 初始化等待队列 $W \leftarrow \emptyset$，运行集合 $R \leftarrow \emptyset$
-> 2. **while** 服务运行中 **do**
-> 3. &emsp;从 ZMQ 队列非阻塞拉取全部新到达请求，追加至 $W$
-> 4. &emsp;**if** $W = \emptyset$ **and** $R = \emptyset$ **then** 短暂休眠等待事件唤醒，继续下一轮
-> 5. &emsp;调度器依据 $W, R, \mathcal{F}, B_{\max}$ 计算本步调度计划 $S_t \leftarrow \text{Schedule}(W, R, \mathcal{F}, B_{\max})$
-> 6. &emsp;缓存管理器为 $S_t$ 中的请求分配或追加物理 KV 块，更新空闲池 $\mathcal{F}$
-> 7. &emsp;向 GPU Worker 下发 $S_t$ 并执行前向与采样，获得本步词元集合 $Y_t \leftarrow \text{ExecuteModel}(S_t)$
-> 8. &emsp;初始化本步输出包 $\mathcal{O}_t \leftarrow \emptyset$
-> 9. &emsp;**for** 每条参与本步的请求 $r \in S_t$ **do**
-> 10. &emsp;&emsp;将新词元 $y_r \in Y_t$ 追加到请求 $r$ 的已生成序列，并加入 $\mathcal{O}_t$
-> 11. &emsp;&emsp;**if** $y_r = \text{EOS}$ **or** $|r.\text{output}| \ge r.\text{max\_tokens}$ **then**
-> 12. &emsp;&emsp;&emsp;将 $r$ 从 $R$ 移除，并把 $r$ 占用的物理 KV 块归还至 $\mathcal{F}$
-> 13. &emsp;**end for**
-> 14. &emsp;通过 ZMQ 将 $\mathcal{O}_t$ 异步发回 API Server 进行增量反分词与推流
-> 15. **end while**
-
-**主循环要点解读**：
-- 整个循环以「单次模型前向步（Step）」为最小时间节拍，而不是等待某条请求全部生成完毕。
-- 第 3 步与第 14 步均采用异步非阻塞 IPC，避免网络收发阻塞 GPU 发射下一轮计算。
-- 第 5–6 步是引擎最核心的扩展挂钩点：分页管理、抢占策略、分块预填充与前缀缓存命中都在这两步完成决策。
-:::
+- **① 路由解析与校验（API Server）**：FastAPI 收到 `POST /v1/chat/completions` 请求，校验模型名、采样参数（`temperature`、`max_tokens`、`stream`）合法性，并为该请求分配全局唯一标识 `request_id`。
+- **② 模板渲染与分词（API Server）**：模型内部只能对整数和浮点张量做矩阵运算，无法直接读取原始 JSON 或文本。这一步包含两个连续动作：先按模型自带的聊天模板（Chat Template）把结构化的 `messages` 拼接为带角色边界标记的字符串；再调用分词器（Tokenizer），按词表把字符串切分为子词片段并查表映射成整型编号序列 `token_ids`。以本例在 Qwen3 词表下的处理为例，原始对话先被渲染为 `<|im_start|>user\n请用一句话解释什么是 KV Cache。<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n`，其中正文部分被切分为 `['请', '用', '一句话', '解释', '什么是', ' KV', ' Cache', '。']`，查表映射为 `[14880, 11622, 105321, 104136, 106582, 84648, 19479, 1773]`；连同前后控制与角色标记，整条请求最终编码为 20 个整数词元 `[151644, 872, 198, 14880, ..., 151668, 271]`。随后前端将其封装为内部请求消息，经 ZMQ 异步投递给 EngineCore。
+- **③ 请求入队与组批调度（EngineCore）**：EngineCore 将新请求放入等待队列（`waiting_queue`）。在下一轮调度步开始时，调度器（Scheduler）检查当前显存块余量，决定把哪些等待请求纳入本次计算批次（Batch），并向 KV Cache 管理器申请对应的逻辑块映射表，生成本步的调度计划（Scheduler Output）。
+- **④ 模型前向执行与词元采样（GPU Worker）**：Worker 收到调度计划后，由 `ModelRunner` 把本批次所有请求的输入词元 ID、位置索引与 KV Cache 块表整理为 GPU 张量，送入 Transformer 各层完成前向计算（首步执行 Prefill 计算全部 20 个输入词元的 KV 状态，后续每步执行 Decode 仅算 1 个新词元）。最后采样器（Sampler）根据输出 Logits 与采样参数选出下一个词元 ID（`next_token_id`）。
+- **⑤ 状态更新与终止判定（EngineCore）**：Worker 将本步采样得到的 `next_token_id` 回传给 EngineCore。EngineCore 将其追加到对应请求的生成序列中，检查是否命中终止词元（End-of-Sequence, EOS）或达到 `max_tokens` 上限：若已终止，立刻归还该请求占用的全部 KV Cache 显存块并移出运行队列；若未终止，则沿图 3 中心紫色虚线留在运行队列中等待下一轮步进。同时，本步新产出的 `token_id` 会立刻经 ZMQ 异步发回 API Server。
+- **⑥ 增量反分词与 SSE 推流（API Server）**：API Server 收到 `token_id` 后，调用增量反分词器将其还原为新增文本片段（例如 `"KV"`、`" Cache"`），包装成一条标准的事件流帧推送给客户端。全部词元生成完毕后，再发送包含 `finish_reason: "stop"` 的结束帧与 `data: [DONE]` 标记，关闭本次流式响应。
 
 ### 调度器、缓存管理器、执行器的协作契约
 
@@ -211,20 +183,20 @@ $$
 
 ### 批处理接口演进
 
-**静态批处理按「整批请求」同步进出，短请求提前结束仍被迫空等；现代推理引擎改用「迭代级调度（Iteration-Level Scheduling）」接口，每完成一步前向即重新编排活跃批次。**
+**静态批处理按「整批请求」同步进出，短请求提前结束仍被迫空等；现代推理引擎改用「连续批处理（Continuous Batching，在 [Orca, OSDI 2022](https://www.usenix.org/conference/osdi22/presentation/yu) 论文中称为迭代级调度 Iteration-Level Scheduling）」，每完成一步前向即重新编排活跃批次。**
 
-假设当前 GPU 并发容量为 3 个槽位（Slot 1–3），有 5 条请求陆续等待服务：Req A 需生成 2 个词元，Req B 需生成 5 个词元，Req C 需生成 3 个词元，紧随其后的 Req D 和 Req E 各需生成 2 个词元。图 5 对比了两种批处理接口粒度在这 5 条请求上的槽位占用时间线。
+假设当前单次前向批次最多同时承载 3 条请求——即拥有 3 个**并发请求槽位（Batch Slot，对应批张量中可承载一条请求的席位，如 vLLM 中的 `max_num_seqs`）**（Slot 1–3），此时有 5 条请求陆续等待服务：Req A 需生成 2 个词元，Req B 需生成 5 个词元，Req C 需生成 3 个词元，紧随其后的 Req D 和 Req E 各需生成 2 个词元。图 5 对比了静态批处理与连续批处理在这 5 条请求上的槽位占用时间线。
 
-![静态批处理与迭代级调度的槽位占用对比](/images/inference/inference-engine/static-vs-iteration-batching.svg)
+![静态批处理与连续批处理的槽位占用对比](/images/inference/inference-engine/static-vs-iteration-batching.svg)
 
-*图 5：相同 3 槽位并发与 5 条变长请求下，静态批处理（上）与迭代级调度（下）的槽位占用与完成步数对比。*
+*图 5：相同 3 槽位并发与 5 条变长请求下，静态批处理（上）与连续批处理（下）的槽位占用与完成步数对比。*
 
 对照图 5 上下两个面板，差异一目了然：
 
 - **静态批处理（图 5 上半区）**：Batch 1 同时装入 Req A、Req B、Req C。Req A 在 Step 2 命中 EOS 结束，Req C 在 Step 3 命中 EOS 结束，但它们占用的槽位与显存无法提前释放，只能在红色斜线区持续做无意义的填充空等，直到最长的 Req B 在 Step 5 结束（红色虚线边界），Req D 与 Req E 才得以进入 Batch 2。完成全部 5 条请求共耗费 **7 个迭代步**，白白浪费了 5 个槽位步。
-- **迭代级调度（图 5 下半区）**：引擎调度器把调度粒度从「整条请求」细化到「单个解码步」（最早由 [Orca, OSDI 2022](https://www.usenix.org/conference/osdi22/presentation/yu) 系统化提出）。Req A 在 Step 2 结束后立刻释放 Slot 1，排队的 Req D 在 Step 3 即刻补位；Req C 在 Step 3 结束后，Req E 在 Step 4 立刻补位。全部 5 条请求仅用 **5 个迭代步**就执行完毕，空等槽位归零。
+- **连续批处理（图 5 下半区）**：引擎调度器把调度粒度从「整条请求」细化到「单个解码步」。Req A 在 Step 2 结束后立刻释放 Slot 1，排队的 Req D 在 Step 3 即刻补位；Req C 在 Step 3 结束后，Req E 在 Step 4 立刻补位。全部 5 条请求仅用 **5 个迭代步**就执行完毕，空等槽位归零。
 
-<mark>在引擎架构层面，迭代级调度只要求模型执行接口支持「每步传入动态变化的请求集合与各自独立的 KV Cache 索引」</mark>；至于高负载下的请求抢占（Preemption）、长提示词分块预填充（Chunked Prefill）以及多请求公共前缀复用，则留待《缓存与调度优化》深入展开。
+<mark>在引擎架构层面，连续批处理只要求模型执行接口支持「每步传入动态变化的请求集合与各自独立的 KV Cache 索引」</mark>；至于高负载下的请求抢占（Preemption）、长提示词分块预填充（Chunked Prefill）以及多请求公共前缀复用，则留待《缓存与调度优化》深入展开。
 
 ### 流式输出协议（SSE）
 
@@ -279,49 +251,209 @@ llama.cpp 走的是与数据中心服务端引擎截然不同的轻量路线：�
 
 ## 入门动手实战
 
-纸上理顺了多进程架构、显存预分配与流式协议后，最好立刻在本地 GPU 上把一套完整的 OpenAI 兼容推理服务跑起来，亲眼核对启动日志里的进程结构、KV Cache 块池容量、原始 SSE 帧以及并发批处理的耗时变化。本实战默认读者仅具备基础 Python 与 NVIDIA CUDA 驱动环境，从零安装 `vllm` 与 `openai` 客户端库开始，使用体积小巧、单卡即可轻松运行的 `Qwen/Qwen3-0.6B` 模型完成验证。
+理顺了推理引擎的分层骨架与主流定位后，最直接的建立体感方式是在同一台机器上亲手把 `llama.cpp`、`vLLM`、`SGLang` 三套开源引擎全部跑通。本实战只默认读者具备基础 Python（3.12）与 NVIDIA CUDA 工具链，选用体积小巧的 `Qwen3-0.6B`（全 BF16 精度）与网上可公开下载的真实指令语料 `alpaca-cleaned`（取前 20 条真实用户请求），用**完全同一份客户端脚本和相同并发设置**（4 并发、单条上限 128 词元、贪心解码）依次驱动三个引擎，完成一次同口径耗时对比。
 
-> **实验口径说明**：下文展示的实测终端输出采集自单卡 NVIDIA GeForce RTX 5070（12 GiB 显存）环境，软件版本为 Python `3.12.14`、PyTorch `2.14.0+cu130`、CUDA `13.0`、vLLM `0.35.0`、OpenAI Python SDK `3.66.0`。不同显卡与显存容量下，KV Cache 可分配块数与绝对毫秒耗时会有差异，但进程形态、SSE 协议结构与并发加速趋势完全一致。
+> **实验口径说明**：下文展示的实测输出采集自单卡 NVIDIA GeForce RTX 5070（12 GiB 显存）环境，软件版本为 CUDA `13.4`（PyTorch 运行时 CUDA `13.0`）、Python `3.12.14`、`llama.cpp` `1.1.1-dev`（CUDA 编译）、`vLLM` `0.35.0`、`SGLang` `1.0.0`。不同显卡型号下的绝对耗时会随显存带宽变化，但三款引擎的安装步骤、统一 OpenAI 接口调用方式以及相对趋势完全一致。
 
-### 环境搭建
+### 准备真实语料及评测脚本
 
-第一步先创建独立工作目录与 Python 虚拟环境，避免推理框架的大量依赖污染系统全局 Python 环境。以下示例使用通用的 `uv` 或标准 `venv` 流程，请按本机实际情况调整虚拟环境存放路径。
+第一步创建统一实验目录，并直接从 Hugging Face 公开仓库下载经典真实指令语料 `alpaca_data_cleaned.json`。
 
 ```bash
-# 创建独立实验目录（路径可按本机习惯自定义）
-mkdir -p ~/ai-infra-lab/inference-engine
+# 创建统一实验工作目录（路径可按本机习惯自定义）
+mkdir -p ~/ai-infra-lab/inference-engine/data
 cd ~/ai-infra-lab/inference-engine
 
-# 创建 Python 3.12 隔离虚拟环境并激活
-python3 -m venv .venv
-source .venv/bin/activate
+# 下载公开真实语料 alpaca_data_cleaned.json（约 43 MB）
+# 若访问 Hugging Face 较慢，可将域名替换为 https://hf-mirror.com
+curl -fL "https://huggingface.co/datasets/yahma/alpaca-cleaned/resolve/main/alpaca_data_cleaned.json" \
+  -o data/alpaca_data_cleaned.json
 ```
 
 要点说明：
-- 强烈建议为推理引擎单独建立虚拟环境，因为 `vllm` 会绑定特定版本的 `torch` 与 CUDA 运行时库，与已有训练环境混装容易引发动态库冲突。
-- 若本机已安装 `uv`，也可把创建命令替换为 `uv venv .venv --python 3.12`，后续依赖解析速度会快很多。
+- `alpaca_data_cleaned.json` 包含 5 万余条真实问答与指令数据，每条记录含 `instruction`（任务说明）和可选 `input`（补充上下文）。本实验固定抽取前 20 条作为统一测试集，确保三款引擎面对完全相同的真实负载。
 
-接下来在激活的虚拟环境中安装 `vllm` 推理引擎与官方 `openai` 客户端库：
+接着创建一个专用于运行评测脚本的轻量客户端虚拟环境，并安装官方 `openai` Python SDK：
 
 ```bash
-# 安装 vLLM 推理引擎与 OpenAI 兼容客户端（若使用 uv 可改为 uv pip install vllm openai）
-pip install -U vllm openai
-
-# 核对核心库版本与 CUDA 可用性
-python -c "import torch, vllm; print('PyTorch:', torch.__version__, 'CUDA:', torch.cuda.is_available(), 'vLLM:', vllm.__version__)"
+# 创建轻量客户端环境并安装 OpenAI 异步客户端
+python3 -m venv .venv-client
+source .venv-client/bin/activate
+pip install -U openai
 ```
 
 要点说明：
-- 安装完成后务必执行单行检查脚本，确认 `CUDA: True`；若显示 `False`，请先对照《开发环境与工具链》核查 NVIDIA 驱动与 PyTorch CUDA 版本是否匹配。
-- 如果网络环境访问 Hugging Face 较慢，可提前设置镜像环境变量 `export HF_ENDPOINT=https://hf-mirror.com`，或将模型权重预先下载到本地目录 `/path/to/models/Qwen3-0.6B`。
+- 三款推理引擎均兼容 OpenAI HTTP 协议，因此评测脚本只需依赖一个 `openai` 客户端包，无需与后端引擎耦合在同一个虚拟环境中。
 
-### 启动推理服务
+在工作目录 `~/ai-infra-lab/inference-engine/` 下新建文件 `bench_engines.py`，写入以下统一评测脚本：
 
-环境就绪后，在当前终端启动 `vllm serve`，对外暴露兼容 OpenAI 协议的 HTTP 服务。以下参数刻意将上下文上限设为 `2048`、显存配额设为 `0.70`，便于在 8 GiB 及以上显存的任意消费级或数据中心 GPU 上稳定运行。
+```python
+import argparse
+import asyncio
+import json
+import time
+from openai import AsyncOpenAI
+
+
+def load_prompts(path: str, limit: int) -> list[str]:
+    """从 alpaca_data_cleaned.json 读取前 limit 条真实用户指令。"""
+    with open(path, "r", encoding="utf-8") as f:
+        rows = json.load(f)
+    prompts = []
+    for item in rows[:limit]:
+        inst = item.get("instruction", "").strip()
+        inp = item.get("input", "").strip()
+        prompts.append(f"{inst}\n\n{inp}" if inp else inst)
+    return prompts
+
+
+async def run_bench(args: argparse.Namespace) -> None:
+    prompts = load_prompts(args.data, args.num_requests)
+    # 本地开源服务默认无需鉴权，api_key 填写任意占位符即可
+    client = AsyncOpenAI(base_url=args.base_url, api_key="EMPTY")
+    sem = asyncio.Semaphore(args.concurrency)
+
+    async def send_one(prompt: str) -> tuple[float, int, int, str]:
+        async with sem:
+            t0 = time.perf_counter()
+            resp = await client.chat.completions.create(
+                model=args.model,
+                messages=[{"role": "user", "content": prompt}],
+                temperature=0.0,  # 贪心解码，保证三款引擎生成路径一致
+                max_tokens=args.max_tokens,
+                # 关闭 Qwen3 默认思考标签，避免额外推理词元干扰对比
+                extra_body={"chat_template_kwargs": {"enable_thinking": False}},
+            )
+            dt_ms = (time.perf_counter() - t0) * 1000
+            usage = resp.usage
+            text = (resp.choices[0].message.content or "").strip()
+            return dt_ms, usage.prompt_tokens, usage.completion_tokens, text
+
+    # 先发 1 条预热请求，排除首次连接与内核冷启动波动
+    await send_one(prompts[0])
+
+    # 以固定并发数跑完 20 条真实语料并记录总挂钟耗时
+    t_start = time.perf_counter()
+    results = await asyncio.gather(*(send_one(p) for p in prompts))
+    wall_s = time.perf_counter() - t_start
+
+    latencies = [r[0] for r in results]
+    total_prompt = sum(r[1] for r in results)
+    total_comp = sum(r[2] for r in results)
+
+    print(f"engine_url       : {args.base_url}")
+    print(f"requests         : {len(prompts)} (concurrency={args.concurrency})")
+    print(f"total_wall_s     : {wall_s:.2f} s")
+    print(f"avg_req_ms       : {sum(latencies) / len(latencies):.1f} ms")
+    print(f"prompt_tokens    : {total_prompt}")
+    print(f"completion_tokens: {total_comp}")
+    print(f"output_throughput: {total_comp / wall_s:.1f} tok/s")
+    print(f"sample_reply[0]  : {results[0][3][:80]}...")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--base-url", default="http://127.0.0.1:8000/v1")
+    parser.add_argument("--model", default="qwen3-0.6b")
+    parser.add_argument("--data", default="data/alpaca_data_cleaned.json")
+    parser.add_argument("--num-requests", type=int, default=20)
+    parser.add_argument("--concurrency", type=int, default=4)
+    parser.add_argument("--max-tokens", type=int, default=128)
+    asyncio.run(run_bench(parser.parse_args()))
+```
+
+要点说明：
+- 后续切换测试 `llama.cpp`、`vLLM`、`SGLang` 时，**脚本代码一行不改**，只需通过 `--base-url` 指向对应引擎监听的本地端口即可。
+- 每次实测前请确保只运行当前被测的那一个引擎，跑完后按 `Ctrl+C` 关闭服务释放显存，再启动下一个引擎。
+
+### 跑通 llama.cpp 服务
+
+`llama.cpp` 基于纯 C/C++ 构建，运行服务端二进制 `llama-server` 无需 Python 依赖。第一步克隆源码并开启 CUDA 开关编译 `llama-server`（若本机尚未安装 `cmake`，可先通过系统包管理器或 `pip install cmake` 获取）：
 
 ```bash
-# 启动单卡 OpenAI 兼容推理服务
-# 若已提前下载本地权重，请将 Qwen/Qwen3-0.6B 替换为你的本地目录，例如 /path/to/models/Qwen3-0.6B
+# 在实验目录下拉取 llama.cpp 源码并启用 CUDA 编译 llama-server
+cd ~/ai-infra-lab/inference-engine
+git clone --depth 1 https://github.com/ggml-org/llama.cpp.git
+cd llama.cpp
+cmake -B build -DGGML_CUDA=ON -DLLAMA_CURL=OFF -DCMAKE_BUILD_TYPE=Release
+cmake --build build --target llama-server -j $(nproc)
+```
+
+要点说明：
+- `-DGGML_CUDA=ON` 用于开启 NVIDIA GPU 加速；`--target llama-server` 只编译服务端可执行文件，避免构建无关示例工具，编译产物位于 `llama.cpp/build/bin/llama-server`。
+
+第二步下载同源、未量化的 `Qwen3-0.6B` BF16 GGUF 权重文件（约 1.2 GB），确保与后续 vLLM 和 SGLang 加载的 BF16 权重保持相同精度：
+
+```bash
+# 回到实验目录，下载 Qwen3-0.6B 的 BF16 GGUF 权重
+cd ~/ai-infra-lab/inference-engine
+curl -fL "https://huggingface.co/unsloth/Qwen3-0.6B-GGUF/resolve/main/Qwen3-0.6B-BF16.gguf" \
+  -o data/Qwen3-0.6B-BF16.gguf
+```
+
+要点说明：
+- `llama.cpp` 消费 GGUF 格式权重文件；选择 `BF16` 版本而不是 4-bit 量化版，是为了让三款引擎在相同精度下做公平对比。
+
+第三步在当前终端启动 `llama-server`（全层加载到 GPU、开启 4 路并发槽位、总上下文 `8192` 即每槽位 `2048`）：
+
+```bash
+# 启动 llama.cpp OpenAI 兼容服务端，监听 8002 端口
+./llama.cpp/build/bin/llama-server \
+  -m data/Qwen3-0.6B-BF16.gguf \
+  --alias qwen3-0.6b \
+  --host 127.0.0.1 \
+  --port 8002 \
+  -ngl 99 \
+  -np 4 \
+  -c 8192 \
+  --jinja
+```
+
+要点说明：
+- `-ngl 99` 将全部网络层卸载到 GPU；`-np 4` 配置 4 个并发请求槽位；`--jinja` 启用模型自带聊天模板解析以支持 `chat_template_kwargs`。看到服务监听日志后，即可在第二个终端运行统一评测脚本：
+
+```bash
+# 在第二个终端激活客户端环境，向 llama-server 发送 20 条真实语料请求
+source ~/ai-infra-lab/inference-engine/.venv-client/bin/activate
+cd ~/ai-infra-lab/inference-engine
+python bench_engines.py --base-url http://127.0.0.1:8002/v1
+```
+
+实测输出如下：
+
+```text
+engine_url       : http://127.0.0.1:8002/v1
+requests         : 20 (concurrency=4)
+total_wall_s     : 2.16 s
+avg_req_ms       : 406.5 ms
+prompt_tokens    : 707
+completion_tokens: 1933
+output_throughput: 893.8 tok/s
+sample_reply[0]  : 1. **Eat a balanced diet** – Include fruits, vegetables, whole grains, lean prot...
+```
+
+要点分析：`llama-server` 冷启动仅耗时约 3 秒即就绪，在 4 并发下用 `2.16 s` 跑完 20 条真实指令，输出吞吐达到 `893.8 tok/s`。测试完成后，回到服务端终端按 `Ctrl+C` 关闭 `llama-server`。
+
+### 跑通 vLLM 服务
+
+`vLLM` 与 `SGLang` 各自绑定了不同版本的底层算子包，**强烈建议分别建立独立的 Python 虚拟环境**。第一步创建 `.venv-vllm` 并安装 `vllm`：
+
+```bash
+# 创建 vLLM 专属虚拟环境并安装（若使用 uv 可改为 uv pip install vllm）
+cd ~/ai-infra-lab/inference-engine
+python3 -m venv .venv-vllm
+source .venv-vllm/bin/activate
+pip install -U vllm
+```
+
+要点说明：
+- `vllm` 安装包会自动拉取匹配版本的 PyTorch 与 CUDA 运行时库，无需手动拼装依赖。
+
+第二步在同一终端启动 `vllm serve`（直接传入 Hugging Face 模型名 `Qwen/Qwen3-0.6B`，若已提前下载到本地请替换为 `/path/to/models/Qwen3-0.6B`）：
+
+```bash
+# 启动 vLLM OpenAI 兼容服务端，监听 8000 端口
+# 国内网络可在启动前执行：export HF_ENDPOINT=https://hf-mirror.com
 vllm serve Qwen/Qwen3-0.6B \
   --served-model-name qwen3-0.6b \
   --host 127.0.0.1 \
@@ -330,204 +462,97 @@ vllm serve Qwen/Qwen3-0.6B \
   --gpu-memory-utilization 0.70
 ```
 
-关键启动参数解释：
-- `--served-model-name qwen3-0.6b`：指定客户端请求 JSON 中填写的 `model` 字段别名，与底层磁盘目录解耦。
-- `--max-model-len 2048`：限制单条请求允许的最大总词元数（输入 + 输出），直接影响激活探测峰值与满长并发度核算。
-- `--gpu-memory-utilization 0.70`：控制图 4 中的配额比例 $u = 0.70$，引擎会把扣除权重与激活峰值后的剩余配额全部预分配为 KV Cache 块池。
+要点说明：
+- 等待终端打印 `Application startup complete.` 表示权重加载、显存探测与 KV Cache 预分配全部完成（模型已在本地缓存时实测约 28 秒就绪）。
 
-服务启动完成后，终端会打印出类似如下的关键初始化日志（已省略冗余的编译与环境探测刷屏行）：
-
-```text
-(EngineCore pid=67232) INFO ... Initializing a V1 LLM engine (v0.35.0) with config: ... dtype=torch.bfloat16, max_seq_len=2048, ... enable_prefix_caching=True, enable_chunked_prefill=True ...
-(EngineCore pid=67232) INFO ... Using FlashAttention version 2
-(EngineCore pid=67232) INFO ... Model loading took 1.12 GiB memory and 1.154286 seconds
-...
-(EngineCore pid=67232) INFO ... Free memory on device (11.02/11.5 GiB) on startup. Desired GPU memory utilization is (0.7, 8.05 GiB). Actual usage is 1.44 GiB for consumed memory (weights + non-torch), 0.23 GiB for peak activation, and 3.48 GiB for CUDAGraph memory. ...
-(EngineCore pid=67232) INFO ... 376 KV cache blocks (2.57 GiB) fit within the requested 8.05 GiB.
-(EngineCore pid=67232) INFO ... GPU KV cache size: 24,064 tokens, Maximum concurrency for 2,048 tokens per request: 11.75x
-INFO:     Application startup complete.
-```
-
-日志与前文原理的逐行对应：
-- 日志前缀 `(EngineCore pid=...)` 直观证实了引擎核心运行在独立子进程中；另开终端运行 `ps -ef | grep -E "vllm|EngineCore"` 可看到 `vllm serve`（API Server）与 `VLLM::EngineCore` 两个独立进程。
-- `Using FlashAttention version 2` 对应执行后端自动路由结果；`Model loading took 1.12 GiB` 对应步骤 1 加载只读权重；`0.23 GiB for peak activation` 对应步骤 2 虚拟前向探测峰值；`376 KV cache blocks (2.57 GiB)` 与 `24,064 tokens` 对应步骤 3 全量预分配出的 KV Cache 块池。
-
-### 请求验证脚本
-
-保持上一步的 `vllm serve` 终端运行，**新开第二个终端**并激活同一虚拟环境。在实验目录 `~/ai-infra-lab/inference-engine/` 下新建文件 `verify_engine.py`，写入以下带注释的验证脚本，一次完成三项核对：非流式 JSON 响应、原始 SSE 事件流帧、以及 4 条请求串行与并发耗时对比。
-
-```python
-import asyncio
-import json
-import time
-import urllib.request
-from openai import AsyncOpenAI, OpenAI
-
-# 本地 vLLM OpenAI 兼容服务地址（如修改了 --port 请同步修改）
-BASE_URL = "http://127.0.0.1:8000/v1"
-MODEL_NAME = "qwen3-0.6b"
-PROMPT = "请用一句话解释什么是 KV Cache。"
-
-
-def check_non_stream() -> None:
-    """验证 1：非流式请求，核对完整响应文本、词元用量与终止原因。"""
-    # vLLM 本地服务默认无需鉴权，api_key 填任意非空占位符即可
-    client = OpenAI(base_url=BASE_URL, api_key="EMPTY")
-    t0 = time.perf_counter()
-    resp = client.chat.completions.create(
-        model=MODEL_NAME,
-        messages=[{"role": "user", "content": PROMPT}],
-        temperature=0.0,  # 贪心解码，保证结果可复现
-        max_tokens=128,
-        # 关闭 Qwen3 默认思考标签，直接输出最终回答便于观察
-        extra_body={"chat_template_kwargs": {"enable_thinking": False}},
-    )
-    elapsed_ms = (time.perf_counter() - t0) * 1000
-    print("[NON-STREAM]")
-    print(f"elapsed_ms: {elapsed_ms:.1f}")
-    print("usage:", resp.usage.model_dump())
-    print("finish_reason:", resp.choices[0].finish_reason)
-    print("content:", resp.choices[0].message.content)
-
-
-def check_raw_sse() -> None:
-    """验证 2：直接用标准库发流式请求，观察原始 HTTP 响应头与 SSE 事件帧。"""
-    payload = json.dumps(
-        {
-            "model": MODEL_NAME,
-            "messages": [{"role": "user", "content": PROMPT}],
-            "temperature": 0.0,
-            "max_tokens": 128,
-            "stream": True,
-            "chat_template_kwargs": {"enable_thinking": False},
-        }
-    ).encode("utf-8")
-    req = urllib.request.Request(
-        f"{BASE_URL}/chat/completions",
-        data=payload,
-        headers={"Content-Type": "application/json"},
-    )
-    t_start = time.perf_counter()
-    first_delta_ms = None
-    raw_lines = []
-    with urllib.request.urlopen(req) as resp:
-        print("\n[SSE-HEADERS] Content-Type:", resp.headers.get("Content-Type"))
-        for raw in resp:
-            line = raw.decode("utf-8").strip()
-            if not line:
-                continue
-            raw_lines.append(line)
-            # 解析 data 帧，记录收到第一个非空增量文本的时间点
-            if line.startswith("data: ") and line != "data: [DONE]":
-                obj = json.loads(line[6:])
-                delta = obj["choices"][0]["delta"].get("content")
-                if delta and first_delta_ms is None:
-                    first_delta_ms = (time.perf_counter() - t_start) * 1000
-    total_ms = (time.perf_counter() - t_start) * 1000
-    print(
-        f"[STREAM-SUMMARY] first_delta_ms: {first_delta_ms:.1f} "
-        f"total_ms: {total_ms:.1f} total_sse_events: {len(raw_lines)}"
-    )
-    print("[SSE-FIRST-3]")
-    for line in raw_lines[:3]:
-        print(" ", line)
-    print("[SSE-LAST-2]")
-    for line in raw_lines[-2:]:
-        print(" ", line)
-
-
-async def check_serial_vs_concurrent() -> None:
-    """验证 3：对比 4 条请求串行发送与并发发送的总耗时，验证引擎动态批处理收益。"""
-    prompts = [
-        "请用两句话说明推理引擎中调度器的作用。",
-        "请用两句话说明什么是连续批处理。",
-        "请用两句话说明流式输出 SSE 的优点。",
-        "请用两句话说明模型加载到显存的过程。",
-    ]
-    aclient = AsyncOpenAI(base_url=BASE_URL, api_key="EMPTY")
-
-    async def call_once(text: str) -> int:
-        res = await aclient.chat.completions.create(
-            model=MODEL_NAME,
-            messages=[{"role": "user", "content": text}],
-            temperature=0.0,
-            max_tokens=96,
-            extra_body={"chat_template_kwargs": {"enable_thinking": False}},
-        )
-        return res.usage.completion_tokens
-
-    # 先执行一次预热请求，消除首次运行的冷启动波动
-    await call_once(prompts[0])
-
-    # 串行顺序发送 4 条请求（引擎每次只能服务 batch_size=1）
-    t_s0 = time.perf_counter()
-    serial_tokens = [await call_once(p) for p in prompts]
-    t_s1 = time.perf_counter()
-
-    # 并发同时发送 4 条请求（EngineCore 自动将它们合并进同一批次）
-    t_c0 = time.perf_counter()
-    concurrent_tokens = await asyncio.gather(*(call_once(p) for p in prompts))
-    t_c1 = time.perf_counter()
-
-    serial_ms = (t_s1 - t_s0) * 1000
-    concurrent_ms = (t_c1 - t_c0) * 1000
-    print("\n[BATCH-COMPARE]")
-    print(f"serial_4_ms: {serial_ms:.1f} total_tokens: {sum(serial_tokens)}")
-    print(f"concurrent_4_ms: {concurrent_ms:.1f} total_tokens: {sum(concurrent_tokens)}")
-    print(f"speedup: {serial_ms / concurrent_ms:.2f}x")
-
-
-if __name__ == "__main__":
-    check_non_stream()
-    check_raw_sse()
-    asyncio.run(check_serial_vs_concurrent())
-```
-
-脚本要点说明：
-- 脚本第 1 部分调用标准 `openai.OpenAI` 客户端，验证推理引擎与 OpenAI SDK 的无缝协议兼容；修改 `base_url` 即可对接任意兼容 OpenAI 规范的引擎（如 vLLM、SGLang、TensorRT-LLM）。
-- 脚本第 2 部分刻意绕过 SDK 封装、改用标准库 `urllib.request` 读取原始响应流，直接暴露底层的 `Content-Type: text/event-stream` 与逐行 `data: {...}` 帧结构。
-- 脚本第 3 部分在正式计时前安排了预热请求，避免把首次算子缓存或连接池建立耗时算进对比结果中。
-
-### 结果核对分析
-
-在第二个终端中运行验证脚本：
+第三步在第二个终端复用同一个 `bench_engines.py` 向 8000 端口发起评测：
 
 ```bash
-# 激活同一虚拟环境并运行验证脚本
-source .venv/bin/activate
-python verify_engine.py
+# 复用同一评测脚本，仅将端口指向 vLLM 的 8000 端口
+python bench_engines.py --base-url http://127.0.0.1:8000/v1
 ```
 
-在前述实测环境中，脚本返回的完整关键输出如下（为版面整洁，单行 JSON 字段保留核心键值）：
+实测输出如下：
 
 ```text
-[NON-STREAM]
-elapsed_ms: 142.9
-usage: {'completion_tokens': 31, 'prompt_tokens': 20, 'total_tokens': 51, ...}
-finish_reason: stop
-content: KV Cache 是一种用于缓存键值对（Key-Value）数据的内存结构，用于减少重复访问和提高数据访问效率。
-
-[SSE-HEADERS] Content-Type: text/event-stream; charset=utf-8
-[STREAM-SUMMARY] first_delta_ms: 31.5 total_ms: 136.9 total_sse_events: 33
-[SSE-FIRST-3]
-  data: {"id":"chatcmpl-...","object":"chat.completion.chunk",...,"choices":[{"index":0,"delta":{"role":"assistant","content":""},"finish_reason":null}]}
-  data: {"id":"chatcmpl-...","object":"chat.completion.chunk",...,"choices":[{"index":0,"delta":{"content":"KV"},"finish_reason":null}]}
-  data: {"id":"chatcmpl-...","object":"chat.completion.chunk",...,"choices":[{"index":0,"delta":{"content":" Cache"},"finish_reason":null}]}
-[SSE-LAST-2]
-  data: {"id":"chatcmpl-...","object":"chat.completion.chunk",...,"choices":[{"index":0,"delta":{"content":""},"finish_reason":"stop"}]}
-  data: [DONE]
-
-[BATCH-COMPARE]
-serial_4_ms: 431.7 total_tokens: 113
-concurrent_4_ms: 199.1 total_tokens: 124
-speedup: 2.17x
+engine_url       : http://127.0.0.1:8000/v1
+requests         : 20 (concurrency=4)
+total_wall_s     : 1.54 s
+avg_req_ms       : 290.6 ms
+prompt_tokens    : 707
+completion_tokens: 1905
+output_throughput: 1234.1 tok/s
+sample_reply[0]  : 1. **Eat a balanced diet** – Include fruits, vegetables, whole grains, lean prot...
 ```
 
-结合输出逐项核对，可以得到三条清晰的系统级印证：
+要点分析：总输入词元数同为 `707`，首条回答文本与 `llama.cpp` 完全一致，20 条请求总耗时缩短至 `1.54 s`，整体输出吞吐达到 `1234.1 tok/s`。测试完成后，按 `Ctrl+C` 关闭 `vllm serve` 释放显存。
 
-1. **流式首字感知延迟大幅提前**：面对完全相同的提示词与模型，非流式请求必须等满 `142.9 ms` 才吐出全部 31 个词元；开启 `stream=True` 后，客户端仅等 `31.5 ms` 就收到了首个非空增量文本 `"KV"`，用户首字等待时间压缩至非流式的约 1/4.5。33 条 SSE 事件帧正好对应「1 帧角色头 + 31 帧词元增量/结束标记 + 1 帧 `[DONE]`」。
-2. **动态批处理摊薄权重搬运成本**：顺序串行执行 4 条请求耗时 `431.7 ms`；通过 `asyncio.gather` 同时投递 4 条请求后，EngineCore 调度器自动将它们编排进同一执行批次，总耗时直接降至 `199.1 ms`（生成总词元数甚至略多，124 vs 113），整批完成速度提升至 **`2.17x`**。原因在于解码阶段受限于显存带宽，4 条请求合批后每步只需把 1.12 GiB 权重从显存读入芯片一次，即可同时推进 4 条序列。
-3. **常见排查方向**：若运行 `vllm serve` 时报错 `Engine core initialization failed` 并提示 `Initial free memory ... current free memory ...`，说明同一张 GPU 上有其他进程正在动态分配或释放显存，干扰了步骤 2 的显存探测；清空其他 GPU 进程或适当调低 `--gpu-memory-utilization` 后重启即可解决。验证完毕后，回到第一个终端按 `Ctrl+C` 即可优雅关闭推理服务并释放显存。
+### 跑通 SGLang 服务
+
+第一步为 `SGLang` 新建独立虚拟环境 `.venv-sglang` 并安装完整运行时包 `sglang[all]`：
+
+```bash
+# 创建 SGLang 专属虚拟环境并安装
+cd ~/ai-infra-lab/inference-engine
+python3 -m venv .venv-sglang
+source .venv-sglang/bin/activate
+pip install -U "sglang[all]"
+```
+
+要点说明：
+- 务必通过 `source .venv-sglang/bin/activate` 激活环境后再启动服务，确保底层即时编译（JIT）所需的 `ninja` 与系统 `nvcc` 均在 `PATH` 中。
+
+第二步启动 SGLang 服务，使用与 vLLM 对齐的上下文长度 `2048` 和显存配额 `0.70`：
+
+```bash
+# 启动 SGLang OpenAI 兼容服务端，监听 8001 端口
+python -m sglang.launch_server \
+  --model-path Qwen/Qwen3-0.6B \
+  --served-model-name qwen3-0.6b \
+  --host 127.0.0.1 \
+  --port 8001 \
+  --context-length 2048 \
+  --mem-fraction-static 0.70
+```
+
+要点说明：
+- 首次启动时 SGLang 会为当前 GPU 编译部分注意力内核，需要稍作等待；后续启动会直接复用本地缓存（实测二次启动约 21 秒就绪）。看到服务就绪日志后，在第二个终端再次运行同一评测脚本：
+
+```bash
+# 复用同一评测脚本，将端口指向 SGLang 的 8001 端口
+python bench_engines.py --base-url http://127.0.0.1:8001/v1
+```
+
+实测输出如下：
+
+```text
+engine_url       : http://127.0.0.1:8001/v1
+requests         : 20 (concurrency=4)
+total_wall_s     : 1.70 s
+avg_req_ms       : 318.0 ms
+prompt_tokens    : 707
+completion_tokens: 1890
+output_throughput: 1111.5 tok/s
+sample_reply[0]  : 1. **Eat a balanced diet** – Include fruits, vegetables, whole grains, lean prot...
+```
+
+要点分析：总输入词元数同样精确为 `707`，首条回复与前两款引擎完全一致，20 条并发请求耗时 `1.70 s`，整体输出吞吐达到 `1111.5 tok/s`。测试完成后按 `Ctrl+C` 关闭服务。
+
+### 三引擎耗时对比
+
+将三款引擎在完全相同的模型（`Qwen3-0.6B` BF16）、相同真实语料（`alpaca_data_cleaned.json` 前 20 条）与相同并发设置（4 并发、`max_tokens=128`）下的实测结果汇总如下：
+
+| 推理引擎 | 缓存后启动耗时 | 20 条总耗时 | 平均单请求耗时 | 总输入词元数 | 总输出词元数 | 整体输出吞吐 |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `llama.cpp`（CUDA） | 3 s | 2.16 s | 406.5 ms | 707 | 1933 | 893.8 tok/s |
+| `vLLM` | 28 s | 1.54 s | 290.6 ms | 707 | 1905 | 1234.1 tok/s |
+| `SGLang` | 21 s | 1.70 s | 318.0 ms | 707 | 1890 | 1111.5 tok/s |
+
+从这组实测结果可以直观看到三点工程结论：
+
+1. **协议层完全解耦**：三款底层实现截然不同的引擎，通过标准 `/v1/chat/completions` 接口都能被同一份 70 行 Python 脚本无缝驱动，且输入词元计数（`707`）与生成内容严格对齐。
+2. **启动速度与稳态吞吐的取舍**：`llama.cpp` 凭借纯 C/C++ 实现，冷启动只需 `3 s`，远快于两个 Python 服务端引擎；而 `vLLM` 与 `SGLang` 在启动阶段多花二十余秒完成显存探测与图捕获预热后，在 4 并发稳态下的总耗时分别比 `llama.cpp` 缩短了 `28.7%`（`1.54 s`）和 `21.3%`（`1.70 s`），输出吞吐突破 `1100–1230 tok/s`。
+3. **测试结果随负载形态变化**：本次 20 条语料彼此独立且并发度仅为 4，主要验证单卡跑通与基础并发性能；当并发度继续攀升或业务包含大量重复系统提示词前缀时，各引擎的差距还会进一步拉开，更系统的压测指标与定位方法将在下一章《测量与定位》中展开。
 
 ## 小结
 
@@ -535,7 +560,7 @@ speedup: 2.17x
 
 1. **职责分层与多进程隔离**：推理引擎把网络入口、队列调度、显存池化与算子执行拆分为独立层级；通过将 API Server、EngineCore 与 GPU Worker 拆成独立进程并用 ZMQ 异步通信，彻底避免 Python 前台预处理阻塞 GPU 内核发射。
 2. **启动期显存三区预分配**：Worker 在冷启动时按「加载只读权重 → 虚拟前向探测激活峰值 → 剩余配额全量切分为 KV Cache 块池」完成规划，以启动期占满配额为代价换取服务期零碎片与低抖动。
-3. **迭代级调度与 SSE 推流**：调度器按单个解码步重排活跃批次，消除了静态批处理中短请求空等长请求的槽位浪费；前端通过 HTTP SSE 协议配合增量反分词逐词元推送文本，把用户首字等待提前到 Prefill 结束瞬间。
+3. **连续批处理与 SSE 推流**：调度器按单个解码步重排活跃批次，消除了静态批处理中短请求空等长请求的槽位浪费；前端通过 HTTP SSE 协议配合增量反分词逐词元推送文本，把用户首字等待提前到 Prefill 结束瞬间。
 4. **向后续专题的衔接**：本章搭建起单机推理引擎的骨架与协作契约。接下来，《测量与定位》将用严谨的延迟、吞吐口径与 Profiler 工具回答「系统现在慢在哪」，《缓存与调度优化》则会深入 EngineCore 内部，拆解 PagedAttention、连续批处理抢占、Chunked Prefill 与前缀缓存的完整算法。
 
 ## 延伸阅读
@@ -544,5 +569,5 @@ speedup: 2.17x
 - **vLLM 深度剖析博文**：[Inside vLLM: Anatomy of a High-Throughput LLM Inference System](https://vllm-project.github.io/2025/09/05/anatomy-of-vllm.html) — 结合源码细节拆解 vLLM V1 请求生命周期与调度循环。
 - **推理引擎入门课程**：[Datawhale × RadixArk · zero-to-sglang（Part II 第 2 章：一个请求的旅程）](https://github.com/datawhalechina/zero-to-sglang/blob/main/course-material/ch/part2/第2章_一个请求的旅程.md) — 以单条请求视角串联 `TokenizerManager`、`Scheduler` 与 `DetokenizerManager` 的中文教学讲义。
 - **轻量源码走读仓库**：[Mini-SGLang](https://github.com/sgl-project/mini-sglang) 与 [nano-vLLM](https://github.com/GeeeekExplorer/nano-vllm) — 剥离庞杂特性、保留队列/调度/KV 块管理/执行器核心骨架的精简实现，适合逐行通读。
-- **迭代级调度奠基论文**：[Orca: A Distributed Serving System for Transformer-Based Generative Models (OSDI 2022)](https://www.usenix.org/conference/osdi22/presentation/yu) — 首次系统提出迭代级调度（Iteration-Level Scheduling）以突破静态批处理瓶颈。
+- **连续批处理奠基论文**：[Orca: A Distributed Serving System for Transformer-Based Generative Models (OSDI 2022)](https://www.usenix.org/conference/osdi22/presentation/yu) — 首次系统提出迭代级调度（工业界通称连续批处理）以突破静态批处理瓶颈。
 - **SGLang 官方文档**：[SGLang Documentation](https://docs.sglang.io/) — 查阅 SGLang 架构、服务启动参数与 OpenAI 兼容接口规范。

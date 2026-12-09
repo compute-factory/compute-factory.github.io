@@ -98,7 +98,7 @@ export const curriculum: Record<string, Chapter[]> = {
     },
     {
       slug: 'inference-engine',
-      title: '推理引擎与服务',
+      title: '推理引擎',
       summary: '拆解推理引擎从 HTTP 入口、多进程调度到 GPU 执行与流式返回的分工，并动手跑通第一个 OpenAI 兼容推理服务。',
       status: 'published',
       items: ['推理引擎的核心职责', '单个请求的完整旅程', 'Worker 执行端机制', '批处理与流式返回', '主流推理引擎定位对比', '入门动手实战'],
