@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620">
+  <defs>
+    <filter id="soft-shadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="10" flood-color="#222018" flood-opacity="0.05" />
+    </filter>
+    <marker id="arr-teal" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#0d9488" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#2563eb" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#b45309" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#7c3aed" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+  </defs>
+
+  <!-- 外圈暖黄光晕底板 + 白色圆角主卡 -->
+  <rect width="1120" height="620" fill="#fffdf7" />
+  <rect x="18" y="18" width="1084" height="584" rx="22" fill="#ffffff" stroke="#ebe3d0" stroke-width="1.5" filter="url(#soft-shadow)" />
+
+  <!-- 顶部标题区 -->
+  <text x="50" y="56" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="400" fill="#925b00" letter-spacing="0.3">Request Lifecycle · Multi-Process Dataflow</text>
+  <text x="50" y="88" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#222018" letter-spacing="-0.3">单条流式请求在推理引擎内的六阶段流转路径</text>
+
+  <!-- 左侧：Client -->
+  <rect x="46" y="210" width="118" height="190" rx="16" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.4" />
+  <rect x="58" y="224" width="94" height="28" rx="9" fill="#fef3c7" />
+  <text x="105" y="243" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#92400e">客户端</text>
+  <text x="105" y="284" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="400" fill="#44403c">curl / SDK</text>
+  <rect x="58" y="304" width="94" height="34" rx="9" fill="#fff8dc" stroke="#e6c665" stroke-width="1.2" />
+  <text x="105" y="325" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="400" fill="#5c430d">HTTP POST</text>
+  <rect x="58" y="350" width="94" height="34" rx="9" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2" />
+  <text x="105" y="371" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="400" fill="#166534">SSE Stream</text>
+
+  <!-- 进程 1：API Server 进程 -->
+  <rect x="218" y="116" width="248" height="444" rx="18" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.4" />
+  <rect x="234" y="132" width="216" height="34" rx="10" fill="#f0fdfa" />
+  <text x="342" y="154" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#0f766e">进程 1：API Server</text>
+
+  <!-- API Server 上半：入站 -->
+  <rect x="240" y="188" width="204" height="62" rx="13" fill="#fff8dc" stroke="#e6c665" stroke-width="1.3" />
+  <text x="342" y="213" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#5c430d">① 路由解析与校验</text>
+  <text x="342" y="236" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="400" fill="#78591c">/v1/chat/completions</text>
+
+  <rect x="240" y="274" width="204" height="66" rx="13" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.3" />
+  <text x="342" y="299" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#115e59">② 模板渲染与分词</text>
+  <text x="342" y="322" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="400" fill="#0f766e">prompt -&gt; token_ids[]</text>
+
+  <!-- 进程1内部向下箭头 -->
+  <path d="M 342 250 L 342 269" fill="none" stroke="#0d9488" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr-teal)" />
+
+  <!-- API Server 下半：出站 -->
+  <rect x="240" y="458" width="204" height="76" rx="13" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3" />
+  <text x="342" y="484" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#166534">⑥ 增量反分词与推流</text>
+  <text x="342" y="506" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="400" fill="#15803d">token_id -&gt; delta text</text>
+  <text x="342" y="523" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="400" fill="#15803d">SSE chunk / [DONE]</text>
+
+  <!-- 进程 2：EngineCore 进程 -->
+  <rect x="530" y="116" width="256" height="444" rx="18" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.4" />
+  <rect x="546" y="132" width="224" height="34" rx="10" fill="#eff6ff" />
+  <text x="658" y="154" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#1d4ed8">进程 2：EngineCore</text>
+
+  <rect x="554" y="188" width="208" height="62" rx="13" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3" />
+  <text x="658" y="213" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#1e3a8a">③ 请求队列与入队</text>
+  <text x="658" y="236" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="400" fill="#1d4ed8">waiting / running queue</text>
+
+  <rect x="554" y="274" width="208" height="82" rx="13" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3" />
+  <text x="658" y="299" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#1e3a8a">调度器与缓存管理器</text>
+  <text x="658" y="322" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="400" fill="#1d4ed8">Scheduler.schedule()</text>
+  <text x="658" y="341" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="400" fill="#1d4ed8">KV Block 分配与映射</text>
+
+  <rect x="554" y="458" width="208" height="76" rx="13" fill="#f8f5ff" stroke="#c4b5fd" stroke-width="1.3" />
+  <text x="658" y="484" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#5b21b6">⑤ 状态更新与终止判定</text>
+  <text x="658" y="506" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="400" fill="#6d28d9">check EOS / max_tokens</text>
+  <text x="658" y="523" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="400" fill="#6d28d9">释放已完成请求 KV 块</text>
+
+  <!-- EngineCore 内部向下箭头 -->
+  <path d="M 658 250 L 658 269" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr-blue)" />
+
+  <!-- 未终止循环回指箭头 -->
+  <path d="M 658 458 L 658 362" fill="none" stroke="#7c3aed" stroke-width="1.7" stroke-dasharray="5 4" stroke-linecap="round" marker-end="url(#arr-purple)" />
+  <rect x="606" y="394" width="104" height="24" rx="7" fill="#f8f5ff" stroke="#c4b5fd" stroke-width="1" />
+  <text x="658" y="410" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#5b21b6">未结束继续步进</text>
+
+  <!-- 进程 3：GPU Worker 进程 -->
+  <rect x="848" y="116" width="228" height="444" rx="18" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.4" />
+  <rect x="864" y="132" width="196" height="34" rx="10" fill="#f8f5ff" />
+  <text x="962" y="154" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#6d28d9">进程 3：GPU Worker</text>
+
+  <rect x="868" y="218" width="188" height="84" rx="13" fill="#f8f5ff" stroke="#c4b5fd" stroke-width="1.3" />
+  <text x="962" y="244" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#5b21b6">④ 模型前向执行</text>
+  <text x="962" y="267" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="400" fill="#6d28d9">ModelRunner.execute()</text>
+  <text x="962" y="286" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="400" fill="#6d28d9">Attention + FFN</text>
+
+  <rect x="868" y="346" width="188" height="72" rx="13" fill="#fff8dc" stroke="#e6c665" stroke-width="1.3" />
+  <text x="962" y="372" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#5c430d">词元采样器</text>
+  <text x="962" y="395" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="400" fill="#78591c">logits -&gt; next_token</text>
+
+  <!-- 显存驻留示意条 -->
+  <rect x="868" y="458" width="188" height="76" rx="13" fill="#f5f5f4" stroke="#d6d3d1" stroke-width="1.2" />
+  <text x="962" y="482" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#44403c">GPU 显存常驻区</text>
+  <rect x="880" y="494" width="76" height="26" rx="6" fill="#e0e7ff" stroke="#a5b4fc" stroke-width="1" />
+  <text x="918" y="511" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#3730a3">模型权重</text>
+  <rect x="964" y="494" width="80" height="26" rx="6" fill="#dcfce7" stroke="#86efac" stroke-width="1" />
+  <text x="1004" y="511" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#166534">KV 显存池</text>
+
+  <!-- Worker 内部箭头 -->
+  <path d="M 962 302 L 962 340" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr-purple)" />
+
+  <!-- 跨区连线 1：Client -> API Server -->
+  <path d="M 164 260 C 186 260, 194 219, 234 219" fill="none" stroke="#b45309" stroke-width="1.9" stroke-linecap="round" marker-end="url(#arr-amber)" />
+  <rect x="170" y="198" width="44" height="20" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="0.9" />
+  <text x="192" y="212" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="700" fill="#92400e">JSON</text>
+
+  <!-- 跨区连线 2：API Server -> EngineCore (ZMQ) -->
+  <path d="M 444 307 C 482 307, 496 219, 548 219" fill="none" stroke="#0d9488" stroke-width="1.9" stroke-linecap="round" marker-end="url(#arr-teal)" />
+  <rect x="470" y="242" width="54" height="22" rx="6" fill="#f0fdfa" stroke="#5eead4" stroke-width="1" />
+  <text x="497" y="257" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="700" fill="#0f766e">ZMQ</text>
+
+  <!-- 跨区连线 3：EngineCore -> GPU Worker (Batch Plan) -->
+  <path d="M 762 315 C 804 315, 814 260, 862 260" fill="none" stroke="#2563eb" stroke-width="1.9" stroke-linecap="round" marker-end="url(#arr-blue)" />
+  <rect x="786" y="268" width="58" height="22" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1" />
+  <text x="815" y="283" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="700" fill="#1d4ed8">Batch</text>
+
+  <!-- 跨区连线 4：GPU Worker Sampler -> EngineCore 状态更新 -->
+  <path d="M 868 386 C 824 386, 812 496, 768 496" fill="none" stroke="#7c3aed" stroke-width="1.9" stroke-linecap="round" marker-end="url(#arr-purple)" />
+  <rect x="786" y="422" width="60" height="22" rx="6" fill="#f8f5ff" stroke="#c4b5fd" stroke-width="1" />
+  <text x="816" y="437" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="700" fill="#5b21b6">TokenID</text>
+
+  <!-- 跨区连线 5：EngineCore -> API Server (ZMQ 回传) -->
+  <path d="M 554 496 L 450 496" fill="none" stroke="#0d9488" stroke-width="1.9" stroke-linecap="round" marker-end="url(#arr-teal)" />
+  <rect x="472" y="468" width="54" height="22" rx="6" fill="#f0fdfa" stroke="#5eead4" stroke-width="1" />
+  <text x="499" y="483" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="700" fill="#0f766e">ZMQ</text>
+
+  <!-- 跨区连线 6：API Server -> Client (SSE) -->
+  <path d="M 240 496 C 194 496, 186 368, 168 368" fill="none" stroke="#0d9488" stroke-width="1.9" stroke-linecap="round" marker-end="url(#arr-teal)" />
+  <rect x="170" y="422" width="44" height="20" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="0.9" />
+  <text x="192" y="436" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="700" fill="#166534">SSE</text>
+
+  <!-- 底部精简图注栏 -->
+  <text x="50" y="584" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#78716c">实线表示跨进程与模块的数据流转；虚线表示自回归解码阶段按迭代步重复执行，直至命中停止符或最大生成长度。</text>
+</svg>
