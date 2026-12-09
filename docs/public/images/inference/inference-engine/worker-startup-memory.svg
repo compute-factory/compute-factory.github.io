@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620">
+  <defs>
+    <filter id="soft-shadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="10" flood-color="#222018" flood-opacity="0.05" />
+    </filter>
+    <marker id="arr-warm" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#8c8270" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#0d9488" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <pattern id="soft-hatch-gray" width="10" height="10" patternTransform="rotate(38)" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#f5f5f4" />
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#e7e5e4" stroke-width="2.2" />
+    </pattern>
+  </defs>
+
+  <!-- 外圈暖黄光晕底板 + 白色圆角主卡 -->
+  <rect width="1120" height="620" fill="#fffdf7" />
+  <rect x="18" y="18" width="1084" height="584" rx="22" fill="#ffffff" stroke="#ebe3d0" stroke-width="1.5" filter="url(#soft-shadow)" />
+
+  <!-- 顶部标题 -->
+  <text x="50" y="56" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="400" fill="#925b00" letter-spacing="0.3">Worker Startup · GPU Memory Profiling &amp; Partitioning</text>
+  <text x="50" y="88" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#222018" letter-spacing="-0.3">Worker 启动阶段的显存探测与三区预分配机制</text>
+
+  <!-- 左栏：启动三阶段流程 -->
+  <rect x="48" y="118" width="440" height="444" rx="18" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.4" />
+  <rect x="68" y="136" width="400" height="34" rx="10" fill="#f0fdfa" />
+  <text x="268" y="158" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#0f766e">启动初始化三步骤</text>
+
+  <!-- Step 1 -->
+  <rect x="72" y="190" width="392" height="84" rx="13" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3" />
+  <text x="92" y="216" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#1e3a8a">步骤 1：加载模型权重</text>
+  <text x="92" y="240" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="400" fill="#1d4ed8">config.json + *.safetensors -&gt; HBM</text>
+  <text x="92" y="261" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#475569">按精度类型映射至显存，记录基线占用 M<tspan dy="3" font-size="9">weight</tspan><tspan dy="-3" font-size="12"></tspan></text>
+
+  <!-- Step 2 -->
+  <rect x="72" y="302" width="392" height="92" rx="13" fill="#fff8dc" stroke="#e6c665" stroke-width="1.3" />
+  <text x="92" y="328" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#5c430d">步骤 2：虚拟前向显存探测</text>
+  <text x="92" y="352" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="400" fill="#92400e">profile_run(max_num_batched_tokens)</text>
+  <text x="92" y="376" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#78591c">测量最坏批次下的激活峰值与工作区缓冲 M<tspan dy="3" font-size="9">act</tspan><tspan dy="-3" font-size="12"></tspan></text>
+
+  <!-- Step 3 -->
+  <rect x="72" y="422" width="392" height="114" rx="13" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3" />
+  <text x="92" y="448" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#166534">步骤 3：全量预分配 KV Cache 块池</text>
+  <text x="92" y="474" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="400" fill="#15803d">M_kv = u * M_total - M_weight - M_act</text>
+  <text x="92" y="498" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="400" fill="#15803d">num_blocks = floor(M_kv / block_bytes)</text>
+  <text x="92" y="520" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#166534">避免服务期频繁 cudaMalloc 造成碎片与抖动</text>
+
+  <!-- 左侧内部箭头 -->
+  <path d="M 268 274 L 268 296" fill="none" stroke="#8c8270" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr-warm)" />
+  <path d="M 268 394 L 268 416" fill="none" stroke="#8c8270" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr-warm)" />
+
+  <!-- 跨栏箭头 -->
+  <path d="M 488 340 L 538 340" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" marker-end="url(#arr-teal)" />
+
+  <!-- 右栏：单卡显存 HBM 切分视图 -->
+  <rect x="546" y="118" width="526" height="444" rx="18" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.4" />
+  <rect x="566" y="136" width="486" height="34" rx="10" fill="#eff6ff" />
+  <text x="809" y="158" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#1d4ed8">单卡 GPU 显存（HBM）布局示意</text>
+
+  <!-- 显存外框 -->
+  <rect x="580" y="196" width="210" height="332" rx="14" fill="#ffffff" stroke="#a8a29e" stroke-width="1.6" />
+
+  <!-- 区域 4（顶部）：系统余量 1 - u -->
+  <rect x="586" y="202" width="198" height="44" rx="9" fill="url(#soft-hatch-gray)" stroke="#d6d3d1" stroke-width="1.1" />
+  <text x="685" y="229" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#57534e">预留安全余量 (1 - u)</text>
+
+  <!-- 配额虚线标尺 u * M_total -->
+  <line x1="572" y1="252" x2="800" y2="252" stroke="#0d9488" stroke-width="1.6" stroke-dasharray="5 4" />
+
+  <!-- 区域 3：KV Cache 预分配池 -->
+  <rect x="586" y="258" width="198" height="128" rx="9" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3" />
+  <text x="685" y="282" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#166534">KV Cache 显存块池</text>
+  <!-- 块网格示意 -->
+  <rect x="598" y="294" width="38" height="22" rx="5" fill="#bbf7d0" stroke="#4ade80" stroke-width="1" />
+  <rect x="642" y="294" width="38" height="22" rx="5" fill="#bbf7d0" stroke="#4ade80" stroke-width="1" />
+  <rect x="686" y="294" width="38" height="22" rx="5" fill="#bbf7d0" stroke="#4ade80" stroke-width="1" />
+  <rect x="730" y="294" width="42" height="22" rx="5" fill="#dcfce7" stroke="#86efac" stroke-width="1" />
+  <rect x="598" y="322" width="38" height="22" rx="5" fill="#bbf7d0" stroke="#4ade80" stroke-width="1" />
+  <rect x="642" y="322" width="38" height="22" rx="5" fill="#dcfce7" stroke="#86efac" stroke-width="1" />
+  <rect x="686" y="322" width="38" height="22" rx="5" fill="#dcfce7" stroke="#86efac" stroke-width="1" />
+  <rect x="730" y="322" width="42" height="22" rx="5" fill="#dcfce7" stroke="#86efac" stroke-width="1" />
+  <text x="685" y="368" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="400" fill="#15803d">Block 0 ... Block N-1</text>
+
+  <!-- 区域 2：激活与图执行缓冲 -->
+  <rect x="586" y="394" width="198" height="50" rx="9" fill="#fff8dc" stroke="#e6c665" stroke-width="1.3" />
+  <text x="685" y="424" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#5c430d">激活峰值与运行时缓冲</text>
+
+  <!-- 区域 1（底部）：只读模型权重 -->
+  <rect x="586" y="452" width="198" height="70" rx="9" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3" />
+  <text x="685" y="483" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#1e3a8a">只读模型权重区</text>
+  <text x="685" y="505" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="400" fill="#1d4ed8">BF16 / FP16 / Quant</text>
+
+  <!-- 右侧说明标注卡 -->
+  <rect x="814" y="200" width="238" height="48" rx="10" fill="#fafaf9" stroke="#e7e5e4" stroke-width="1.1" />
+  <text x="828" y="220" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#57534e">gpu_memory_utilization = u</text>
+  <text x="828" y="238" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#78716c">默认 0.90，留 10% 给驱动与通信</text>
+
+  <rect x="814" y="278" width="238" height="84" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.1" />
+  <text x="828" y="300" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#166534">动态并发容量上限</text>
+  <text x="828" y="322" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#15803d">可同时容纳的上下文总词元数</text>
+  <text x="828" y="342" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#15803d">直接由空闲块数 N 决定</text>
+
+  <rect x="814" y="392" width="238" height="54" rx="10" fill="#fff8dc" stroke="#e6c665" stroke-width="1.1" />
+  <text x="828" y="414" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#5c430d">按最坏批次探测预留</text>
+  <text x="828" y="434" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#78591c">覆盖前向临时张量与 CUDA 上下文</text>
+
+  <rect x="814" y="460" width="238" height="58" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.1" />
+  <text x="828" y="482" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#1e3a8a">所有请求共享只读权重</text>
+  <text x="828" y="502" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#1d4ed8">加载完成后常驻，不再变动</text>
+
+  <!-- 底部注记 -->
+  <text x="50" y="584" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#78716c">配额比例 u 由启动参数 gpu_memory_utilization 控制；启动后显存占用即接近目标上限属于正常预分配行为。</text>
+</svg>
