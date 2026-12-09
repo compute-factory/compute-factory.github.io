@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 980" width="780" height="980">
+  <defs>
+    <filter id="soft-shadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="10" flood-color="#222018" flood-opacity="0.05" />
+    </filter>
+    <marker id="arr-warm" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#8c8270" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#0d9488" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#d97706" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+  </defs>
+
+  <!-- 暖象牙黄底板 + 圆角白卡 -->
+  <rect width="780" height="980" fill="#fffdf7" />
+  <rect x="18" y="18" width="744" height="944" rx="22" fill="#ffffff" stroke="#ebe3d0" stroke-width="1.5" filter="url(#soft-shadow)" />
+
+  <!-- 顶部标题 -->
+  <text x="52" y="56" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="400" fill="#925b00" letter-spacing="0.3">Single-GPU Training Loop · Vertical Overview</text>
+  <text x="52" y="88" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#222018" letter-spacing="-0.3">单卡模型训练全流程五步闭环</text>
+
+  <!-- 中央主链路外框 (x=52..540, w=488, y=116..926) -->
+  <rect x="52" y="116" width="488" height="810" rx="18" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.4" />
+
+  <!-- 步骤 ①：数据准备 DataLoader (y=138..244, h=106) -->
+  <rect x="76" y="138" width="440" height="106" rx="14" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.5" />
+  <rect x="94" y="152" width="32" height="24" rx="7" fill="#0d9488" />
+  <text x="110" y="168" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="700" fill="#ffffff">1</text>
+  <text x="138" y="169" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#0f766e">数据准备（DataLoader）</text>
+  <text x="94" y="196" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="400" fill="#134e4a">切分文本为词元序列，构造对齐输入与目标答案</text>
+  <rect x="94" y="208" width="196" height="24" rx="6" fill="#ffffff" stroke="#99f6e4" stroke-width="1.1" />
+  <text x="192" y="224" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f766e">inputs [B, T]</text>
+  <rect x="302" y="208" width="196" height="24" rx="6" fill="#ffffff" stroke="#99f6e4" stroke-width="1.1" />
+  <text x="400" y="224" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f766e">targets [B, T]</text>
+
+  <!-- 箭头 1 -> 2 -->
+  <path d="M 296 244 L 296 292" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" marker-end="url(#arr-teal)" />
+  <rect x="310" y="256" width="108" height="22" rx="6" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1" />
+  <text x="364" y="271" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#0f766e">送入 GPU 张量</text>
+
+  <!-- 步骤 ②：前向传播 Forward (y=298..404, h=106) -->
+  <rect x="76" y="298" width="440" height="106" rx="14" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" />
+  <rect x="94" y="312" width="32" height="24" rx="7" fill="#2563eb" />
+  <text x="110" y="328" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="700" fill="#ffffff">2</text>
+  <text x="138" y="329" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#1e3a8a">前向传播（Forward Pass）</text>
+  <text x="94" y="356" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="400" fill="#1e3a8a">逐层执行矩阵运算并暂存各层中间激活值</text>
+  <rect x="94" y="368" width="196" height="24" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.1" />
+  <text x="192" y="384" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="400" fill="#1d4ed8">logits [B, T, V]</text>
+  <rect x="302" y="368" width="196" height="24" rx="6" fill="#fef3c7" stroke="#e6c665" stroke-width="1.1" />
+  <text x="400" y="384" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#92400e">暂存中间激活值</text>
+
+  <!-- 箭头 2 -> 3 -->
+  <path d="M 296 404 L 296 452" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" marker-end="url(#arr-blue)" />
+  <rect x="310" y="416" width="108" height="22" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1" />
+  <text x="364" y="431" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#1d4ed8">预测得分 logits</text>
+
+  <!-- 步骤 ③：计算损失及初始梯度 Loss (y=458..564, h=106) -->
+  <rect x="76" y="458" width="440" height="106" rx="14" fill="#f8f5ff" stroke="#c4b5fd" stroke-width="1.5" />
+  <rect x="94" y="472" width="32" height="24" rx="7" fill="#7c3aed" />
+  <text x="110" y="488" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="700" fill="#ffffff">3</text>
+  <text x="138" y="489" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#5b21b6">计算损失及输出梯度（Loss）</text>
+  <text x="94" y="516" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="400" fill="#4c1d95">比对预测概率与目标答案，计算误差及起点梯度</text>
+  <rect x="94" y="528" width="196" height="24" rx="6" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.1" />
+  <text x="192" y="544" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="400" fill="#6d28d9">loss = -ln(p_target)</text>
+  <rect x="302" y="528" width="196" height="24" rx="6" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.1" />
+  <text x="400" y="544" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="400" fill="#6d28d9">dL/dlogits = p - y*</text>
+
+  <!-- 箭头 3 -> 4 -->
+  <path d="M 296 564 L 296 612" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" marker-end="url(#arr-amber)" />
+  <rect x="310" y="576" width="108" height="22" rx="6" fill="#fff8dc" stroke="#e6c665" stroke-width="1" />
+  <text x="364" y="591" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#92400e">起点误差信号</text>
+
+  <!-- 步骤 ④：反向传播 Backward (y=618..724, h=106) -->
+  <rect x="76" y="618" width="440" height="106" rx="14" fill="#fff8dc" stroke="#e6c665" stroke-width="1.5" />
+  <rect x="94" y="632" width="32" height="24" rx="7" fill="#d97706" />
+  <text x="110" y="648" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="700" fill="#ffffff">4</text>
+  <text x="138" y="649" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#92400e">反向传播（Backward Pass）</text>
+  <text x="94" y="676" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="400" fill="#78350f">逆序应用链式法则算参数梯度，同时释放激活</text>
+  <rect x="94" y="688" width="196" height="24" rx="6" fill="#ffffff" stroke="#e6c665" stroke-width="1.1" />
+  <text x="192" y="704" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="400" fill="#92400e">param.grad = dL / dW</text>
+  <rect x="302" y="688" width="196" height="24" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.1" />
+  <text x="400" y="704" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#166534">逐层释放激活值</text>
+
+  <!-- 箭头 4 -> 5 -->
+  <path d="M 296 724 L 296 772" fill="none" stroke="#8c8270" stroke-width="2" stroke-linecap="round" marker-end="url(#arr-warm)" />
+  <rect x="310" y="736" width="108" height="22" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+  <text x="364" y="751" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#475569">各层参数梯度</text>
+
+  <!-- 步骤 ⑤：更新权重 Optimizer (y=778..896, h=118) -->
+  <rect x="76" y="778" width="440" height="118" rx="14" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5" />
+  <rect x="94" y="792" width="32" height="24" rx="7" fill="#16a34a" />
+  <text x="110" y="808" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="700" fill="#ffffff">5</text>
+  <text x="138" y="809" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#166534">更新权重（Optimizer Step）</text>
+  <text x="94" y="836" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="400" fill="#14532d">结合梯度与动量状态改写权重，清零梯度迎下步</text>
+  <rect x="94" y="852" width="196" height="24" rx="6" fill="#ffffff" stroke="#86efac" stroke-width="1.1" />
+  <text x="192" y="868" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="400" fill="#166534">W_new = step(W, grad)</text>
+  <rect x="302" y="852" width="196" height="24" rx="6" fill="#ffffff" stroke="#86efac" stroke-width="1.1" />
+  <text x="400" y="868" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="400" fill="#166534">zero_grad()</text>
+
+  <!-- 右侧专用反馈与迭代轨道 (x=540..728) -->
+  <!-- 1) 激活值跨步传递：从 ② 前向 (516, 378) 到 ④ 反向 (516, 654) -->
+  <path d="M 516 378 C 584 378, 584 654, 522 654" fill="none" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5,4" stroke-linecap="round" marker-end="url(#arr-amber)" />
+  <rect x="546" y="502" width="84" height="36" rx="8" fill="#fff8dc" stroke="#e6c665" stroke-width="1.1" />
+  <text x="588" y="518" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#92400e">激活暂存</text>
+  <text x="588" y="532" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="400" fill="#78350f">供反向求导</text>
+
+  <!-- 2) 权重更新回环：从 ⑤ 更新权重 (516, 836) 沿最外侧轨道回到 ② 前向传播 (522, 348) -->
+  <path d="M 516 836 C 686 836, 686 348, 522 348" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" marker-end="url(#arr-teal)" />
+  <rect x="614" y="576" width="114" height="44" rx="9" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2" />
+  <text x="671" y="595" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#166534">更新后权重</text>
+  <text x="671" y="611" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#15803d">用于下一轮前向</text>
+</svg>

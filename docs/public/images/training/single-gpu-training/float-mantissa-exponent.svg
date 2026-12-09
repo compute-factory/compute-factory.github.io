@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 440" width="1120" height="440">
+  <defs>
+    <filter id="soft-shadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="10" flood-color="#222018" flood-opacity="0.05" />
+    </filter>
+    <marker id="arr-blue" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#2563eb" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#d97706" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+  </defs>
+
+  <!-- 外圈暖黄底板 + 圆角白卡 -->
+  <rect width="1120" height="440" fill="#fffdf7" />
+  <rect x="18" y="18" width="1084" height="404" rx="22" fill="#ffffff" stroke="#ebe3d0" stroke-width="1.5" filter="url(#soft-shadow)" />
+
+  <!-- 顶部标题 -->
+  <text x="52" y="54" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="400" fill="#925b00" letter-spacing="0.3">Floating-Point Anatomy · Mantissa &amp; Exponent</text>
+  <text x="52" y="86" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#222018" letter-spacing="-0.3">科学计数法拆解：尾数决定精度，指数决定数量级下限</text>
+
+  <!-- 中央数字展示：1.0976 × 10^-9 -->
+  <!-- 尾数高亮框 -->
+  <rect x="330" y="118" width="210" height="62" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="2" />
+  <text x="435" y="162" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="38" font-weight="700" fill="#1d4ed8">1.0976</text>
+
+  <!-- 底数 10 -->
+  <text x="598" y="162" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="34" font-weight="700" fill="#334155">× 10</text>
+
+  <!-- 指数高亮框 -->
+  <rect x="652" y="112" width="76" height="44" rx="10" fill="#fff8dc" stroke="#d97706" stroke-width="2" />
+  <text x="690" y="143" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="28" font-weight="700" fill="#b45309">-9</text>
+
+  <!-- 指向箭头：从下方说明卡片指向对应部分 -->
+  <path d="M 302 256 C 302 216, 435 224, 435 186" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr-blue)" />
+  <path d="M 818 256 C 818 206, 690 212, 690 162" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr-amber)" />
+
+  <!-- 左卡：尾数 -->
+  <rect x="76" y="256" width="452" height="106" rx="14" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" />
+  <rect x="96" y="274" width="72" height="24" rx="6" fill="#2563eb" />
+  <text x="132" y="291" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#ffffff">尾数</text>
+  <text x="180" y="291" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="15.5" font-weight="700" fill="#1e3a8a">有效数字部分 · 决定相对精度</text>
+  <text x="96" y="321" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="400" fill="#1e40af">决定同一数量级下可区分的小数精细度</text>
+  <text x="96" y="345" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="400" fill="#2563eb">例：BF16 仅 7 位尾数，大权重加微更新须转交 FP32</text>
+
+  <!-- 右卡：指数 -->
+  <rect x="592" y="256" width="452" height="106" rx="14" fill="#fff8dc" stroke="#e6c665" stroke-width="1.5" />
+  <rect x="612" y="274" width="72" height="24" rx="6" fill="#d97706" />
+  <text x="648" y="291" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#ffffff">指数</text>
+  <text x="696" y="291" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="15.5" font-weight="700" fill="#92400e">底数幂次部分 · 决定范围与下限</text>
+  <text x="612" y="321" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="400" fill="#78350f">指数位越宽，负幂越深、最小非零正数越接近零</text>
+  <text x="612" y="345" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="400" fill="#b45309">例：BF16 含 8 位指数，正规数下限达 2^(-126) ≈ 1.18e-38</text>
+
+  <!-- 底部统一归结条 -->
+  <rect x="76" y="376" width="968" height="28" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" />
+  <text x="560" y="395" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="400" fill="#475569">二进制浮点 (-1)^s × (1.尾数) × 2^指数 同理：决定极小梯度是否归零的是「指数位宽」，而非「尾数位数」。</text>
+</svg>

@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620">
+  <defs>
+    <filter id="soft-shadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="10" flood-color="#222018" flood-opacity="0.05" />
+    </filter>
+    <marker id="arr-green" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 2 2.5 L 9.5 6 L 2 9.5" fill="none" stroke="#15803d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+  </defs>
+
+  <!-- 暖象牙黄底板 + 白卡 -->
+  <rect width="1120" height="620" fill="#fffdf7" />
+  <rect x="18" y="18" width="1084" height="584" rx="22" fill="#ffffff" stroke="#ebe3d0" stroke-width="1.5" filter="url(#soft-shadow)" />
+
+  <!-- 顶部标题 -->
+  <text x="52" y="56" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="400" fill="#925b00" letter-spacing="0.3">GPU Memory Ledger · Static States vs Dynamic Activations</text>
+  <text x="52" y="88" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#222018" letter-spacing="-0.3">单卡训练显存四块构成与单步时间线水位</text>
+
+  <!-- 左栏：静态模型状态 16N / 18N 比例堆叠图 -->
+  <rect x="52" y="118" width="496" height="452" rx="18" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.4" />
+  <rect x="72" y="136" width="456" height="32" rx="10" fill="#f0fdfa" />
+  <text x="300" y="157" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#0f766e">静态模型状态占比（每参数字节数）</text>
+
+  <line x1="88" y1="516" x2="526" y2="516" stroke="#cbd5e1" stroke-width="1.5" />
+
+  <!-- 柱 1：纯 BF16 推理 (2N = 36px) -->
+  <rect x="102" y="480" width="84" height="36" rx="6" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.4" />
+  <text x="144" y="503" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#1e3a8a">2N 权重</text>
+  <text x="144" y="468" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#1e40af">2N</text>
+  <text x="144" y="538" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#334155">推理只读</text>
+  <text x="144" y="555" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#64748b">(不含 KV)</text>
+
+  <!-- 柱 2：纯 FP32 AdamW -->
+  <rect x="208" y="444" width="84" height="72" rx="6" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.4" />
+  <text x="250" y="484" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#1e3a8a">4N 权重</text>
+  <rect x="208" y="370" width="84" height="72" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4" />
+  <text x="250" y="410" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#92400e">4N 梯度</text>
+  <rect x="208" y="224" width="84" height="144" rx="6" fill="#dcfce7" stroke="#4ade80" stroke-width="1.4" />
+  <text x="250" y="288" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700" fill="#166534">8N AdamW</text>
+  <text x="250" y="306" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="400" fill="#15803d">(m_t + v_t)</text>
+  <text x="250" y="212" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#166534">16N</text>
+  <text x="250" y="538" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#334155">纯 FP32</text>
+  <text x="250" y="555" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="400" fill="#64748b">AdamW</text>
+
+  <!-- 柱 3：混合精度 BF16 + BF16 梯度 -->
+  <rect x="314" y="480" width="84" height="36" rx="6" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.4" />
+  <text x="356" y="502" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#1e3a8a">2N BF16</text>
+  <rect x="314" y="442" width="84" height="36" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4" />
+  <text x="356" y="464" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#92400e">2N 梯度</text>
+  <rect x="314" y="368" width="84" height="72" rx="6" fill="#ede9fe" stroke="#a78bfa" stroke-width="1.4" />
+  <text x="356" y="408" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#5b21b6">4N 主权重</text>
+  <rect x="314" y="222" width="84" height="144" rx="6" fill="#dcfce7" stroke="#4ade80" stroke-width="1.4" />
+  <text x="356" y="288" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700" fill="#166534">8N AdamW</text>
+  <text x="356" y="306" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="400" fill="#15803d">(FP32)</text>
+  <text x="356" y="210" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#0f766e">16N</text>
+  <text x="356" y="538" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#334155">混合精度</text>
+  <text x="356" y="555" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#64748b">BF16 梯度</text>
+
+  <!-- 柱 4：混合精度 + FP32 梯度 -->
+  <rect x="420" y="480" width="88" height="36" rx="6" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.4" />
+  <text x="464" y="502" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#1e3a8a">2N BF16</text>
+  <rect x="420" y="406" width="88" height="72" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4" />
+  <text x="464" y="438" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#92400e">4N 梯度</text>
+  <text x="464" y="456" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="400" fill="#92400e">(FP32)</text>
+  <rect x="420" y="332" width="88" height="72" rx="6" fill="#ede9fe" stroke="#a78bfa" stroke-width="1.4" />
+  <text x="464" y="372" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#5b21b6">4N 主权重</text>
+  <rect x="420" y="186" width="88" height="144" rx="6" fill="#dcfce7" stroke="#4ade80" stroke-width="1.4" />
+  <text x="464" y="252" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700" fill="#166534">8N AdamW</text>
+  <text x="464" y="270" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="400" fill="#15803d">(FP32)</text>
+  <text x="464" y="177" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#92400e">18N</text>
+  <text x="464" y="538" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#334155">混合精度</text>
+  <text x="464" y="555" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#64748b">FP32 梯度</text>
+
+  <!-- 右栏：训练前两步的动态显存水位时间线 -->
+  <rect x="572" y="118" width="496" height="452" rx="18" fill="#fffefb" stroke="#d9d0bd" stroke-width="1.4" />
+  <rect x="592" y="136" width="456" height="32" rx="10" fill="#eff6ff" />
+  <text x="820" y="157" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#1d4ed8">单卡训练两步的显存水位演化</text>
+
+  <!-- 坐标轴 -->
+  <line x1="616" y1="506" x2="1044" y2="506" stroke="#94a3b8" stroke-width="1.5" />
+  <line x1="616" y1="202" x2="616" y2="506" stroke="#94a3b8" stroke-width="1.5" />
+  <text x="608" y="212" text-anchor="end" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#64748b">显存</text>
+
+  <line x1="826" y1="184" x2="826" y2="506" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4,4" />
+  <text x="721" y="194" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#475569">Step 1（优化器懒初始化）</text>
+  <text x="935" y="194" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#0f766e">Step 2（稳态真实峰值）</text>
+
+  <!-- 底座：权重常驻区 (y=462..506) -->
+  <rect x="617" y="462" width="424" height="44" fill="#dbeafe" opacity="0.68" />
+  <text x="628" y="489" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#1e3a8a">常驻权重 Weights</text>
+
+  <!-- 优化器状态区 (Step 1 optimizer.step() 才诞生: x=778..1041, y=354..462) -->
+  <rect x="778" y="354" width="263" height="108" fill="#dcfce7" opacity="0.72" />
+  <text x="910" y="414" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#166534">优化器状态 m_t, v_t (常驻)</text>
+
+  <!-- 梯度与激活填充区 -->
+  <polygon points="710,462 752,418 778,418 778,462" fill="#fef3c7" opacity="0.88" />
+  <polygon points="908,354 958,310 1002,310 1002,354" fill="#fef3c7" opacity="0.88" />
+  <polygon points="640,462 710,336 752,418 710,462" fill="#ffedd5" opacity="0.88" />
+  <polygon points="840,354 908,246 958,310 908,354" fill="#ffedd5" opacity="0.88" />
+
+  <!-- 总水位折线 -->
+  <polyline points="620,462 640,462 710,336 752,418 778,418 778,354 826,354 840,354 908,246 958,310 1002,310 1002,354 1038,354"
+    fill="none" stroke="#1d4ed8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- 关键点标注（错开斜坡与连线） -->
+  <circle cx="710" cy="336" r="5" fill="#ea580c" stroke="#ffffff" stroke-width="1.5" />
+  <text x="710" y="320" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#c2410c">首步激活峰</text>
+
+  <circle cx="778" cy="354" r="5" fill="#16a34a" stroke="#ffffff" stroke-width="1.5" />
+  <path d="M 806 318 L 784 346" fill="none" stroke="#15803d" stroke-width="1.4" stroke-linecap="round" marker-end="url(#arr-green)" />
+  <rect x="786" y="294" width="96" height="22" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1" />
+  <text x="834" y="309" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#15803d">Step 懒分配</text>
+
+  <circle cx="908" cy="246" r="5.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5" />
+  <rect x="842" y="210" width="152" height="22" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1" />
+  <text x="918" y="225" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#991b1b">稳态总峰值 (易 OOM 点)</text>
+
+  <!-- X 轴阶段刻度 -->
+  <text x="646" y="526" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="400" fill="#475569">Init</text>
+  <text x="708" y="526" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="400" fill="#475569">Fwd1</text>
+  <text x="752" y="526" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="400" fill="#475569">Bwd1</text>
+  <text x="790" y="526" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="400" fill="#475569">Opt1</text>
+  <text x="908" y="526" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="400" fill="#475569">Fwd2</text>
+  <text x="958" y="526" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="400" fill="#475569">Bwd2</text>
+  <text x="1008" y="526" text-anchor="middle" font-family="JetBrains Mono, Cascadia Code, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="400" fill="#475569">Opt2</text>
+
+  <!-- 底部注解胶囊 -->
+  <rect x="616" y="542" width="424" height="22" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" />
+  <text x="828" y="557" text-anchor="middle" font-family="Inter, HarmonyOS Sans SC, PingFang SC, Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#334155">激活随微批次 b 线性增长；第 2 步起叠加上优化器状态触发最高峰值</text>
+</svg>
