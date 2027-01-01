@@ -13,8 +13,8 @@
     "verify": "npm run check && npm run build"
   },
   "devDependencies": {
-    "@lucide/vue": "1.84.0",
-    "markdown-it-footnote": "^4.0.0",
+    "@lucide/vue": "1.96.0",
+    "markdown-it-footnote": "^4.2.0",
     "markdown-it-mathjax3": "^4.3.2",
     "vitepress": "1.6.4"
   }
